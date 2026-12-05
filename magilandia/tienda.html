@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Toda la tienda · Magilandia</title>
+<meta name="description" content="Tienda de magia online y física en Dos Hermanas: cartomagia, mentalismo, monedas, barajas, libros y cartas personalizadas. Envío gratis desde 65 €.">
+<meta name="theme-color" content="#030642">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://ggelcano.github.io/demos/magilandia/tienda.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Magilandia">
+<meta property="og:title" content="Toda la tienda · Magilandia">
+<meta property="og:description" content="Tienda de magia online y física en Dos Hermanas: cartomagia, mentalismo, monedas, barajas, libros y cartas personalizadas. Envío gratis desde 65 €.">
+<meta property="og:url" content="https://ggelcano.github.io/demos/magilandia/tienda.html">
+<meta property="og:image" content="https://ggelcano.github.io/demos/magilandia/assets/portada.webp">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo-magilandia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tienda.css">
+
+<style>
+:root{
+  --crema:#FBF7EE; --hueso:#FFFFFF; --tierra:#0D4F96;
+  --tierra-2:#030642; --carbon:#02042E; --tinta:#1E2433;
+  --gris:#5B6272; --linea:#ECE5DC; --brasa:#A92C35;
+  --brasa-clara:#FFE2A8; --brasa-2:#8A1F28;
+  --f-titulo:'Karla',system-ui,sans-serif; --f-texto:'Karla',system-ui,sans-serif;
+}
+/* colores de su web: barra roja, cabecera crema, menú azul y pie azul noche */
+.topbar{background:#A92C35;color:#fff;letter-spacing:.08em}
+.topbar b{color:#FFE2A8;font-weight:700}
+nav{background:#FFF6E8;border-bottom:3px solid #0D4F96}
+.nav-links a,.drop-label{font-weight:700}
+.brand-logo{display:block}
+.nav-cta{background:var(--brasa)!important;border-color:var(--brasa)!important;color:#fff!important}
+.nav-cta:hover{background:var(--brasa-2)!important;border-color:var(--brasa-2)!important}
+.gg-paginas{background:#0D4F96}
+.gg-paginas a{color:#fff}
+.hero h1{font-weight:800;letter-spacing:-.01em;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.hero h1 em{display:block;font-style:normal;font-weight:500;color:#fff;letter-spacing:.01em;font-size:.42em;margin-top:.55em;opacity:.95}
+.gg-mitad-txt b,.gg-baldosa-txt b,.gg-bloque-cab h2,.gg-listado-cab h1,.gg-relacionados h2{font-weight:800;letter-spacing:-.01em}
+.gg-ficha h1{font-weight:800;line-height:1.08}
+.gg-prenda-foto{background:#fff}
+.gg-ficha-foto{background:#fff}
+.gg-variante-bola{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.gg-variante[disabled]{opacity:.45;text-decoration:line-through}
+.gg-prenda-etq{background:var(--brasa);color:#fff}
+/* cabecera con su foto y botones a la DERECHA */
+.hero-min{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
+@media(min-width:901px){.hero-content-min{padding-bottom:84px}}
+.hero-overlay-min{background:linear-gradient(180deg,rgba(3,6,66,0) 0%,rgba(3,6,66,.05) 38%,rgba(3,6,66,.78) 100%)}
+.hero-content-min{width:100%;max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero-content-min h1{margin-bottom:0;max-width:16ch}
+.hero-min .quick-actions{justify-content:flex-end;flex-wrap:nowrap;margin-left:auto}
+@media(max-width:900px){.hero-content-min{flex-direction:column;align-items:stretch;gap:22px}.hero-min .quick-actions{flex-wrap:wrap}}
+@media(max-width:600px){.gg-prenda-nombre{font-size:15px;line-height:1.28}.gg-prenda-precio{font-size:14px}.hero h1{font-size:clamp(32px,9.5vw,42px)}}
+.gg-mitades{display:none}
+/* bloques propios de la portada */
+.mg-caja{max-width:1320px;margin:44px auto 0;padding:0 20px}
+.mg-caja h2{font-family:var(--f-titulo);font-weight:800;font-size:clamp(22px,3vw,32px);margin:0 0 6px;color:var(--tinta)}
+.mg-caja>p{color:var(--gris);margin:0 0 18px;font-size:15px}
+.mg-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mg-tarjeta{display:flex;gap:18px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:18px;background:#fff;color:var(--tinta)}
+.mg-tarjeta:hover{border-color:#0D4F96}
+.mg-tarjeta img{width:120px;height:120px;object-fit:contain;flex:none}
+.mg-tarjeta b{font-family:var(--f-titulo);font-size:19px;display:block;margin-bottom:6px}
+.mg-tarjeta span{font-size:14px;color:var(--gris);display:block;line-height:1.45}
+.mg-gotas{display:flex!important;flex-wrap:wrap;gap:5px;margin-top:10px}
+.mg-gotas i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media(max-width:800px){.mg-dos{grid-template-columns:1fr}.mg-tarjeta img{width:88px;height:88px}}
+.mg-imprime{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:16px;overflow:hidden;background:#030642;color:#fff}
+.mg-imprime img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-imprime div{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mg-imprime small{letter-spacing:.16em;text-transform:uppercase;color:#FFE2A8;font-weight:700;font-size:12px}
+.mg-imprime h2{color:#fff;margin:0}
+.mg-imprime p{margin:0;color:#DCE3F2;line-height:1.55}
+.mg-imprime .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:800px){.mg-imprime{grid-template-columns:1fr}.mg-imprime div{padding:24px 20px}}
+.mg-ayuda{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#FFF6E8;border:1px solid #F1E2C6;border-radius:14px;padding:22px 24px}
+.mg-ayuda b{font-family:var(--f-titulo);font-size:20px;display:block}
+.mg-ayuda span{color:var(--gris);font-size:15px}
+.mg-ayuda a{background:#199F4B;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;white-space:nowrap}
+/* página Cómo comprar */
+.mg-info{max-width:920px;padding:10px 0 60px}
+.mg-info h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(30px,4.2vw,46px);margin:0 0 10px}
+.mg-info>p{font-size:17px;color:var(--gris);line-height:1.55;margin:0 0 26px}
+.mg-info section{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px 24px;margin:0 0 16px;scroll-margin-top:120px}
+.mg-info h2{font-family:var(--f-titulo);font-size:21px;font-weight:800;margin:0 0 10px;color:#0D4F96}
+.mg-info ul{margin:0;padding-left:20px;line-height:1.65}
+.mg-info p{line-height:1.6;margin:8px 0 0}
+.mg-pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mg-pagos span{border:1px solid var(--linea);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;background:#FBF7EE}
+.mg-horario{border-collapse:collapse;margin-top:10px;font-size:15px}
+.mg-horario td{padding:5px 18px 5px 0;border-bottom:1px solid var(--linea)}
+/* barra del envío gratis y el regalo en el carrito */
+.mg-envio{margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#FFF6E8;font-size:14px;border:1px solid #F1E2C6}
+.mg-envio-barra{height:8px;border-radius:99px;background:#F1E2C6;margin-top:8px;overflow:hidden}
+.mg-envio-barra i{display:block;height:100%;background:#A92C35;border-radius:99px;transition:width .4s}
+@media(max-width:600px){.gg-cesta-tabla{display:block;max-width:100%;overflow-x:auto;font-size:14px}.gg-cesta-tabla th{font-size:10px;letter-spacing:.04em;white-space:nowrap}.gg-cesta-tabla td,.gg-cesta-tabla th{padding:10px 6px}.gg-cesta-tabla td:nth-child(n+3){white-space:nowrap}.gg-cesta-tabla th:nth-child(2),.gg-cesta-tabla td:nth-child(2){display:none}.gg-cesta-tabla img{width:44px;height:auto}.gg-cesta-prod{gap:8px}.gg-cesta-prod b{font-size:14px;line-height:1.3;font-family:var(--f-texto)}.gg-cesta-quitar{font-size:0!important;padding:6px!important}.gg-cesta-quitar::after{content:"×";font-size:22px;line-height:1}}
+/* pie en el azul noche de su web */
+footer{background:#030642}
+.foot-legal,.foot-bottom{border-color:rgba(255,255,255,.12)}
+@media(max-width:600px){.topbar{letter-spacing:.03em;font-size:10.5px}}
+@media(max-width:600px){.topbar span:nth-child(3){display:none}}
+
+@media (max-width: 768px){ .hero{ min-height: auto; height: auto; align-items: flex-start; } .hero-min{ min-height: 62vh; } }
+</style>
+
+<script>(function(){function c(){var s=document.createElement('script');s.src='https://gg-vistas.ggelcano.workers.dev/v.js';s.async=true;document.head.appendChild(s)}if(document.readyState==='complete')c();else addEventListener('load',c)})();</script>
+</head>
+<body>
+<a class="gg-saltar" href="#gg-contenido">Ir al contenido</a>
+<div class="topbar"><span>Envío <b>gratis</b> desde 65 €</span><span>Envíos en <b>24-48 h</b></span><span>¿Dudas? Llámanos <b>641 35 10 39</b></span></div>
+<div class="gg-paginas"><div class="gg-paginas-in"><a href="como-comprar.html">Cómo comprar</a><a href="como-comprar.html#tienda">Tienda física</a><a href="cartas.html">Cartas personalizadas</a><a href="https://www.magilandia.es/mercadillo-magico/" target="_blank" rel="noopener">Mercadillo Mágico</a></div></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-magilandia.webp" alt="Logotipo de Magilandia" class="brand-logo" style="height:56px;width:auto">
+      
+    </a>
+    <div class="nav-links">
+      <div class="dropdown">
+        <a href="tienda.html" class="drop-label">Trucos de magia</a>
+        <div class="drop-panel"><a href="tienda.html#cartomagia">Cartomagia</a><a href="tienda.html#mentalismo">Mentalismo</a><a href="tienda.html#monedas">Magia con monedas</a><a href="tienda.html#cerca">Magia de cerca</a><a href="tienda.html#salon">Salón y escenario</a><a href="tienda.html#ninos">Magia para niños</a><a href="tienda.html#accesorios">Accesorios</a></div>
+      </div>
+<div class="dropdown">
+        <a href="tienda.html#barajas" class="drop-label">Barajas</a>
+        <div class="drop-panel"><a href="tienda.html#barajas" class="drop-todo">Todo Barajas</a><a href="tienda.html#colores">Barajas por colores</a><a href="cartas.html">Cartas personalizadas</a></div>
+      </div>
+<a href="tienda.html#libros" class="">Libros</a>
+<a href="tienda.html#exclusivos" class="">Exclusivos</a>
+<a href="tienda.html#novedades" class="">Novedades</a>
+
+      <button type="button" class="gg-nav-icono" id="ggBuscarBtn" aria-controls="ggBuscador" aria-expanded="false" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+    </div>
+    <a class="gg-nav-cesta" href="cesta.html">Carrito<b class="gg-cesta-n" data-cesta-n hidden>0</b></a>
+    <a href="cartas.html" class="nav-cta">Imprime tus cartas</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="gg-search-bar" id="ggBuscador" hidden>
+    <div class="gg-search-inner"><form class="gg-buscador" action="tienda.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar en la tienda" aria-label="Buscar"><button type="submit">Buscar</button></form></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose" aria-label="Cerrar menú">&times;</button>
+  <div class="mm-group"><div class="mm-group-title">Trucos de magia</div><div class="mm-sub"><a href="tienda.html#cartomagia">Cartomagia</a><a href="tienda.html#mentalismo">Mentalismo</a><a href="tienda.html#monedas">Magia con monedas</a><a href="tienda.html#cerca">Magia de cerca</a><a href="tienda.html#salon">Salón y escenario</a><a href="tienda.html#ninos">Magia para niños</a><a href="tienda.html#accesorios">Accesorios</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Barajas</div><div class="mm-sub"><a href="tienda.html#barajas">Todo Barajas</a><a href="tienda.html#colores">Barajas por colores</a><a href="cartas.html">Cartas personalizadas</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Libros</div><div class="mm-sub"><a href="tienda.html#libros">Libros</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Exclusivos</div><div class="mm-sub"><a href="tienda.html#exclusivos">Exclusivos</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Novedades</div><div class="mm-sub"><a href="tienda.html#novedades">Novedades</a></div></div>
+<div class="mm-group mm-group--paginas"><div class="mm-group-title">Información</div><div class="mm-sub"><a href="como-comprar.html">Cómo comprar</a><a href="como-comprar.html#tienda">Tienda física</a><a href="cartas.html">Cartas personalizadas</a><a href="https://www.magilandia.es/mercadillo-magico/" target="_blank" rel="noopener">Mercadillo Mágico</a></div></div>
+
+  <a href="cesta.html">Carrito</a>
+  <div class="mm-buscador"><form class="gg-buscador" action="tienda.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar en la tienda" aria-label="Buscar"><button type="submit">Buscar</button></form></div>
+  <a href="cartas.html" class="mm-cta">Imprime tus cartas personalizadas</a>
+</div>
+
+<main id="gg-contenido" tabindex="-1" class="gg-main">
+  <div class="wrap">
+    <p class="gg-migas"><a href="index.html">Inicio</a> / La tienda</p>
+    <div class="gg-listado-cab"><h1 data-listado-titulo>Toda la tienda</h1><span class="gg-listado-n"><span data-listado-n>315</span> productos</span></div>
+    <div class="gg-chips" data-chips><button type="button" class="gg-chip gg-chip-on" data-cat="">Todo</button><button type="button" class="gg-chip" data-cat="novedades">Novedades</button><button type="button" class="gg-chip" data-cat="exclusivos">Exclusivos Magilandia</button><button type="button" class="gg-chip" data-cat="cartomagia">Cartomagia</button><button type="button" class="gg-chip" data-cat="mentalismo">Mentalismo</button><button type="button" class="gg-chip" data-cat="monedas">Magia con monedas</button><button type="button" class="gg-chip" data-cat="cerca">Magia de cerca</button><button type="button" class="gg-chip" data-cat="barajas">Barajas</button><button type="button" class="gg-chip" data-cat="colores">Barajas por colores</button><button type="button" class="gg-chip" data-cat="salon">Salón y escenario</button><button type="button" class="gg-chip" data-cat="ninos">Magia para niños</button><button type="button" class="gg-chip" data-cat="libros">Libros de magia</button><button type="button" class="gg-chip" data-cat="accesorios">Accesorios</button></div>
+    <div class="gg-rejilla" data-rejilla><article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="real man&#x27;s wallet - cartera mágica de steve draun">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/real-man-s-wallet-cartera-magica-de-steve-draun.html"><img src="assets/p/1883.webp" alt="Real Man&#x27;s Wallet - Cartera mágica de Steve Draun" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/real-man-s-wallet-cartera-magica-de-steve-draun.html">Real Man&#x27;s Wallet - Cartera mágica de Steve Draun</a>
+  <div class="gg-prenda-precio">49,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia" data-nombre="baraja bicycle special surtida (con 11 efectos)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-special-surtida-con-11-efectos-cardsbicspe.html"><img src="assets/p/31.webp" alt="Baraja Bicycle Special Surtida (con 11 Efectos)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-special-surtida-con-11-efectos-cardsbicspe.html">Baraja Bicycle Special Surtida (con 11 Efectos)</a>
+  <div class="gg-prenda-precio">12,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia colores" data-nombre="baraja biselada bicycle, cortada y sellada de fábrica (stripper)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-biselada-bicycle-cortada-y-sellada-de-fabrica-stripper.html"><img src="assets/p/30.webp" alt="Baraja biselada Bicycle, cortada y sellada de fábrica (Stripper)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-biselada-bicycle-cortada-y-sellada-de-fabrica-stripper.html">Baraja biselada Bicycle, cortada y sellada de fábrica (Stripper)</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="ultimate ambitious card - la carta ambiciosa de jt - roja">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/ultimate-ambitious-card-la-carta-ambiciosa-de-jt-roja.html"><img src="assets/p/1887.webp" alt="Ultimate Ambitious Card - La carta ambiciosa de JT - Roja" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/ultimate-ambitious-card-la-carta-ambiciosa-de-jt-roja.html">Ultimate Ambitious Card - La carta ambiciosa de JT - Roja</a>
+  <div class="gg-prenda-precio">36,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja bicycle de números - special numbers roja">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-de-numeros-special-numbers-roja.html"><img src="assets/p/1875.webp" alt="Baraja Bicycle de números - Special Numbers roja" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-de-numeros-special-numbers-roja.html">Baraja Bicycle de números - Special Numbers roja</a>
+  <div class="gg-prenda-precio">16,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja bicycle mirror deck - cartas de doble cara idéntica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-mirror-deck-cartas-de-doble-cara-identica.html"><img src="assets/p/1874.webp" alt="Baraja Bicycle Mirror Deck - Cartas de doble cara idéntica" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-mirror-deck-cartas-de-doble-cara-identica.html">Baraja Bicycle Mirror Deck - Cartas de doble cara idéntica</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="bicycle paradox de vincenzo di fatta">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bicycle-paradox-de-vincenzo-di-fatta.html"><img src="assets/p/1786.webp" alt="Bicycle Paradox de Vincenzo Di Fatta" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bicycle-paradox-de-vincenzo-di-fatta.html">Bicycle Paradox de Vincenzo Di Fatta</a>
+  <div class="gg-prenda-precio">11,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="bolígrafo con carta extensible loong card pen">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/boligrafo-con-carta-extensible-loong-card-pen.html"><img src="assets/p/1782.webp" alt="Bolígrafo con carta extensible Loong Card Pen" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/boligrafo-con-carta-extensible-loong-card-pen.html">Bolígrafo con carta extensible Loong Card Pen</a>
+  <div class="gg-prenda-precio">6,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="alladin de dominique duvivier">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/alladin-de-dominique-duvivier.html"><img src="assets/p/1781.webp" alt="Alladin de Dominique Duvivier" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/alladin-de-dominique-duvivier.html">Alladin de Dominique Duvivier</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="painting card de mickaël chatelain">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/painting-card-de-micka-l-chatelain.html"><img src="assets/p/1775.webp" alt="Painting Card de Mickaël Chatelain" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/painting-card-de-micka-l-chatelain.html">Painting Card de Mickaël Chatelain</a>
+  <div class="gg-prenda-precio">32,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja al koran (bicycle)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-al-koran-bicycle.html"><img src="assets/p/1643.webp" alt="Baraja Al Koran (Bicycle)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-al-koran-bicycle.html">Baraja Al Koran (Bicycle)</a>
+  <div class="gg-prenda-precio">11,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja mene tekel (bicycle)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-mene-tekel-bicycle.html"><img src="assets/p/1642.webp" alt="Baraja Mene Tekel (Bicycle)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-mene-tekel-bicycle.html">Baraja Mene Tekel (Bicycle)</a>
+  <div class="gg-prenda-precio">14,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="marco houdini doble predicción (rising card)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/marco-houdini-doble-prediccion-rising-card.html"><img src="assets/p/1640.webp" alt="Marco Houdini doble predicción (Rising Card)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/marco-houdini-doble-prediccion-rising-card.html">Marco Houdini doble predicción (Rising Card)</a>
+  <div class="gg-prenda-precio">59,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="pañuelo de carta (qh) - 45 cm (18 pulgadas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/panuelo-de-carta-qh-45-cm-18-pulgadas.html"><img src="assets/p/1638.webp" alt="Pañuelo de Carta (QH) - 45 cm (18 pulgadas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/panuelo-de-carta-qh-45-cm-18-pulgadas.html">Pañuelo de Carta (QH) - 45 cm (18 pulgadas)</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="pañuelo de carta (blanco) - 45 cm (18 pulgadas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/panuelo-de-carta-blanco-45-cm-18-pulgadas.html"><img src="assets/p/1637.webp" alt="Pañuelo de Carta (Blanco) - 45 cm (18 pulgadas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/panuelo-de-carta-blanco-45-cm-18-pulgadas.html">Pañuelo de Carta (Blanco) - 45 cm (18 pulgadas)</a>
+  <div class="gg-prenda-precio">8,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="lupa fantasma">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/lupa-fantasma.html"><img src="assets/p/1636.webp" alt="Lupa Fantasma" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/lupa-fantasma.html">Lupa Fantasma</a>
+  <div class="gg-prenda-precio">19,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="carta que se eleva (chinese rising card) bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-que-se-eleva-chinese-rising-card-bicycle.html"><img src="assets/p/1634.webp" alt="Carta que se eleva (chinese rising card) Bicycle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-que-se-eleva-chinese-rising-card-bicycle.html">Carta que se eleva (chinese rising card) Bicycle</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="fusion by mickael chatelain">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/fusion-mickael-chatelain.html"><img src="assets/p/1631.webp" alt="Fusion by Mickael Chatelain" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/fusion-mickael-chatelain.html">Fusion by Mickael Chatelain</a>
+  <div class="gg-prenda-precio">29,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="carta ascendente (rising card) mickaël chatelain">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-ascendente-rising-card-mickael-chatelain.html"><img src="assets/p/1626.webp" alt="Carta Ascendente (Rising Card) Mickaël Chatelain" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-ascendente-rising-card-mickael-chatelain.html">Carta Ascendente (Rising Card) Mickaël Chatelain</a>
+  <div class="gg-prenda-precio">35,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="the bound deck de juan luis rubiales y bacon magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/the-bound-deck-juan-luis-rubiales-bacon-magic.html"><img src="assets/p/1625.webp" alt="The Bound Deck de Juan Luis Rubiales y Bacon Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/the-bound-deck-juan-luis-rubiales-bacon-magic.html">The Bound Deck de Juan Luis Rubiales y Bacon Magic</a>
+  <div class="gg-prenda-precio">52,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="castillo de cartas ascendentes by mr. magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/castillo-cartas-ascendentes-mr-magic.html"><img src="assets/p/1624.webp" alt="Castillo de Cartas Ascendentes by Mr. Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/castillo-cartas-ascendentes-mr-magic.html">Castillo de Cartas Ascendentes by Mr. Magic</a>
+  <div class="gg-prenda-precio">26,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja fantasma (ghost deck) murphys magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-fantasma-ghost-deck-murphys-magic.html"><img src="assets/p/1623.webp" alt="Baraja fantasma (Ghost Deck) Murphys Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-fantasma-ghost-deck-murphys-magic.html">Baraja fantasma (Ghost Deck) Murphys Magic</a>
+  <div class="gg-prenda-precio">15,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="caja mágica para cambios - cartas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-magica-para-cambios-cartas.html"><img src="assets/p/1617.webp" alt="Caja Mágica para Cambios - Cartas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-magica-para-cambios-cartas.html">Caja Mágica para Cambios - Cartas</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="card frame jumbo carta en el marco">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/card-frame-jumbo-carta-en-el-marco.html"><img src="assets/p/1616.webp" alt="Card Frame Jumbo Carta en el Marco" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/card-frame-jumbo-carta-en-el-marco.html">Card Frame Jumbo Carta en el Marco</a>
+  <div class="gg-prenda-precio">39,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="cartas 4d by tora magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cartas-4d-tora-magic.html"><img src="assets/p/1614.webp" alt="Cartas 4D by Tora Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cartas-4d-tora-magic.html">Cartas 4D by Tora Magic</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="predicción de alambre">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/prediccion-de-alambre.html"><img src="assets/p/1612.webp" alt="Predicción de Alambre" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/prediccion-de-alambre.html">Predicción de Alambre</a>
+  <div class="gg-prenda-precio">16,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="caja de madera para cambios de cartas (magnética)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-madera-cambios-cartas-magnetica.html"><img src="assets/p/1601.webp" alt="Caja de Madera para cambios de Cartas (Magnética)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-madera-cambios-cartas-magnetica.html">Caja de Madera para cambios de Cartas (Magnética)</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="caja misteriosa - viaje imposible carta firmada a la caja">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-misteriosa-viaje-imposible-carta-firmada-a-la-caja.html"><img src="assets/p/1592.webp" alt="Caja Misteriosa - Viaje Imposible Carta Firmada a la Caja" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-misteriosa-viaje-imposible-carta-firmada-a-la-caja.html">Caja Misteriosa - Viaje Imposible Carta Firmada a la Caja</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="caja de cambios de cartas super magnética">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-cambios-cartas-super-magnetica.html"><img src="assets/p/1566.webp" alt="Caja de cambios de Cartas Super Magnética" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-cambios-cartas-super-magnetica.html">Caja de cambios de Cartas Super Magnética</a>
+  <div class="gg-prenda-precio">22,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="carta blendo sitta – rey de tréboles">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-blendo-sitta-rey-de-treboles.html"><img src="assets/p/1455.webp" alt="Carta Blendo Sitta – rey de tréboles" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-blendo-sitta-rey-de-treboles.html">Carta Blendo Sitta – rey de tréboles</a>
+  <div class="gg-prenda-precio">49,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="transformación de póker vdf">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/transformacion-de-poker.html"><img src="assets/p/1450.webp" alt="Transformación de póker VDF" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/transformacion-de-poker.html">Transformación de póker VDF</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="carta a la botella">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-a-la-botella.html"><img src="assets/p/1437.webp" alt="Carta a la botella" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-a-la-botella.html">Carta a la botella</a>
+  <div class="gg-prenda-precio">23,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="maravillas del mundo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/maravillas-del-mundo.html"><img src="assets/p/1436.webp" alt="Maravillas del mundo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/maravillas-del-mundo.html">Maravillas del mundo</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="payaso mágico">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/payaso-magico.html"><img src="assets/p/1433.webp" alt="Payaso mágico" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/payaso-magico.html">Payaso mágico</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="carta instantánea">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-instantanea.html"><img src="assets/p/1432.webp" alt="Carta instantánea" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-instantanea.html">Carta instantánea</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="baraja bicycle svengali roja">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-svengali.html"><img src="assets/p/1427.webp" alt="Baraja Bicycle Svengali Roja" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-svengali.html">Baraja Bicycle Svengali Roja</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="tinta fantasma por red dragon">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tinta-fantasma-por-red-dragon.html"><img src="assets/p/1425.webp" alt="Tinta fantasma por Red Dragon" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tinta-fantasma-por-red-dragon.html">Tinta fantasma por Red Dragon</a>
+  <div class="gg-prenda-precio">13,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="cerilla flotante">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cerilla-flotante.html"><img src="assets/p/1424.webp" alt="Cerilla flotante" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cerilla-flotante.html">Cerilla flotante</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="mono hambriento – bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mono-hambriento-bicycle.html"><img src="assets/p/1423.webp" alt="Mono hambriento – Bicycle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mono-hambriento-bicycle.html">Mono hambriento – Bicycle</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="castillo de cartas desde bolsa vacía">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/castillo-de-cartas-desde-bolsa-vacia.html"><img src="assets/p/1420.webp" alt="Castillo de cartas desde bolsa vacía" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/castillo-de-cartas-desde-bolsa-vacia.html">Castillo de cartas desde bolsa vacía</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="cuchara doblada (cartas bicycle)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cuchara-doblada-cartas-bicycle.html"><img src="assets/p/1409.webp" alt="Cuchara doblada (cartas Bicycle)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cuchara-doblada-cartas-bicycle.html">Cuchara doblada (cartas Bicycle)</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="pin por flat base &amp; tcc magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pin-por-flat-base-tcc-magic.html"><img src="assets/p/1402.webp" alt="PIN por Flat Base &amp; TCC Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pin-por-flat-base-tcc-magic.html">PIN por Flat Base &amp; TCC Magic</a>
+  <div class="gg-prenda-precio">38,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia" data-nombre="double crossed – truco con instrucciones online por daryl">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/double-crossed-truco-con-instrucciones-online-por-daryl.html"><img src="assets/p/1392.webp" alt="Double Crossed – truco con instrucciones online por Daryl" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/double-crossed-truco-con-instrucciones-online-por-daryl.html">Double Crossed – truco con instrucciones online por Daryl</a>
+  <div class="gg-prenda-precio">31,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cartomagia colores" data-nombre="baraja bicycle forzaje, una sola dirección (joker blanco y negro)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-forzaje-una-sola-direccion-joker-blanco-y-negro.html"><img src="assets/p/1391.webp" alt="Baraja Bicycle forzaje, una sola dirección (joker blanco y negro)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-forzaje-una-sola-direccion-joker-blanco-y-negro.html">Baraja Bicycle forzaje, una sola dirección (joker blanco y negro)</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia" data-nombre="cambio en el aire - vincenzo di fatta">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cambio-en-el-aire-vincenzo-di-fatta.html"><img src="assets/p/1365.webp" alt="Cambio en el aire - Vincenzo Di Fatta" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cambio-en-el-aire-vincenzo-di-fatta.html">Cambio en el aire - Vincenzo Di Fatta</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia" data-nombre="baraja bicycle split - cartas cortadas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-split-deck-cartas-divididas.html"><img src="assets/p/1362.webp" alt="Baraja Bicycle Split - Cartas cortadas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-split-deck-cartas-divididas.html">Baraja Bicycle Split - Cartas cortadas</a>
+  <div class="gg-prenda-precio">12,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia" data-nombre="la única reina - truco de cartas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-unica-reina-truco-de-cartas.html"><img src="assets/p/1360.webp" alt="La única reina - truco de cartas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-unica-reina-truco-de-cartas.html">La única reina - truco de cartas</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia" data-nombre="predicción divertida - 10 de corazones">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/prediccion-divertida-10-de-corazones.html"><img src="assets/p/1357.webp" alt="Predicción Divertida - 10 de Corazones" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/prediccion-divertida-10-de-corazones.html">Predicción Divertida - 10 de Corazones</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="sobres tyvek negros verticales - alan wong - 10 unidades">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/sobres-tyvek-negros-verticales-alan-wong-10-unidades.html"><img src="assets/p/1886.webp" alt="Sobres Tyvek negros verticales - Alan Wong - 10 unidades" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/sobres-tyvek-negros-verticales-alan-wong-10-unidades.html">Sobres Tyvek negros verticales - Alan Wong - 10 unidades</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="final destination - murphy&#x27;s magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/final-destination-murphy-s-magic.html"><img src="assets/p/1878.webp" alt="Final Destination - Murphy&#x27;s Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/final-destination-murphy-s-magic.html">Final Destination - Murphy&#x27;s Magic</a>
+  <div class="gg-prenda-precio">24,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="la llave misteriosa davy jones key - murphy&#x27;s magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-llave-misteriosa-davy-jones-key-murphy-s-magic.html"><img src="assets/p/1877.webp" alt="La llave misteriosa Davy Jones Key - Murphy&#x27;s Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-llave-misteriosa-davy-jones-key-murphy-s-magic.html">La llave misteriosa Davy Jones Key - Murphy&#x27;s Magic</a>
+  <div class="gg-prenda-precio">16,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="die vision - dado de colores para mentalismo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/die-vision-dado-colores-mentalismo.html"><img src="assets/p/1800.webp" alt="Die Vision - Dado de colores para mentalismo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/die-vision-dado-colores-mentalismo.html">Die Vision - Dado de colores para mentalismo</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="impress ii po kevin li y hanson chien">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/impress-ii-kevin-li-hanson-chien.html"><img src="assets/p/1639.webp" alt="Impress II po Kevin Li y Hanson Chien" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/impress-ii-kevin-li-hanson-chien.html">Impress II po Kevin Li y Hanson Chien</a>
+  <div class="gg-prenda-precio">36,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="tablero de predicción esp - cartas bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tablero-prediccion-esp-cartas-bicycle.html"><img src="assets/p/1620.webp" alt="Tablero de Predicción ESP - Cartas Bicycle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tablero-prediccion-esp-cartas-bicycle.html">Tablero de Predicción ESP - Cartas Bicycle</a>
+  <div class="gg-prenda-precio">24,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="pizarra espiritista mini magnéticas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pizarra-espiritista-mini-magneticas.html"><img src="assets/p/1607.webp" alt="Pizarra Espiritista Mini Magnéticas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pizarra-espiritista-mini-magneticas.html">Pizarra Espiritista Mini Magnéticas</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="el disco de houdini">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-disco-de-houdini.html"><img src="assets/p/1593.webp" alt="El disco de Houdini" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-disco-de-houdini.html">El disco de Houdini</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="magreel by joão miranda – itr avanzado oculto en cartera magsafe">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/magreel-joao-miranda.html"><img src="assets/p/1457.webp" alt="MagReel by João Miranda – ITR Avanzado Oculto en Cartera MagSafe" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/magreel-joao-miranda.html">MagReel by João Miranda – ITR Avanzado Oculto en Cartera MagSafe</a>
+  <div class="gg-prenda-precio">249,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="candado y llaves (candado de gravedad)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cerradura-de-gravedad.html"><img src="assets/p/1451.webp" alt="Candado y llaves (candado de gravedad)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cerradura-de-gravedad.html">Candado y llaves (candado de gravedad)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="loops dvd vol. 1 &amp; 2 – yigal mesika &amp; finn jon (inglés) + innercircle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/yigal-mesika-finn-jon-dvd-loops.html"><img src="assets/p/1414.webp" alt="Loops DVD Vol. 1 &amp; 2 – Yigal Mesika &amp; Finn Jon (Inglés) + Innercircle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/yigal-mesika-finn-jon-dvd-loops.html">Loops DVD Vol. 1 &amp; 2 – Yigal Mesika &amp; Finn Jon (Inglés) + Innercircle</a>
+  <div class="gg-prenda-precio">24,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="loops legends (gimmick + nuevo tutorial) por yigal mesika">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/loops-legends-gimmick-nuevo-tutorial-por-yigal-mesika.html"><img src="assets/p/1413.webp" alt="Loops Legends (gimmick + nuevo tutorial) por Yigal Mesika" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/loops-legends-gimmick-nuevo-tutorial-por-yigal-mesika.html">Loops Legends (gimmick + nuevo tutorial) por Yigal Mesika</a>
+  <div class="gg-prenda-precio">24,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="llave embrujada deluxe por murphy&#x27;s magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/llave-embrujada-deluxe-por-murphys-magic.html"><img src="assets/p/1396.webp" alt="Llave embrujada deluxe por Murphy&#x27;s Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/llave-embrujada-deluxe-por-murphys-magic.html">Llave embrujada deluxe por Murphy&#x27;s Magic</a>
+  <div class="gg-prenda-precio">15,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades mentalismo" data-nombre="astonishments – dedos falsos por joshua jay (murphy&#x27;s magic)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/astonishments-dedos-falsos-por-joshua-jay-murphys-magic.html"><img src="assets/p/1395.webp" alt="Astonishments – dedos falsos por Joshua Jay (Murphy&#x27;s Magic)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/astonishments-dedos-falsos-por-joshua-jay-murphys-magic.html">Astonishments – dedos falsos por Joshua Jay (Murphy&#x27;s Magic)</a>
+  <div class="gg-prenda-precio">26,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="la nuez loca - magia divertida">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-nuez-loca-magia-divertida.html"><img src="assets/p/1361.webp" alt="La nuez loca - magia divertida" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-nuez-loca-magia-divertida.html">La nuez loca - magia divertida</a>
+  <div class="gg-prenda-precio">9,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="doblando la cuchara">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/doblando-cucharas.html"><img src="assets/p/1348.webp" alt="Doblando la Cuchara" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/doblando-cucharas.html">Doblando la Cuchara</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="lápiz mental - magic makers (mind reading pencils)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/lapiz-mental-magic-makers-mind-reading-pencils.html"><img src="assets/p/1201.webp" alt="Lápiz mental - Magic Makers (Mind reading pencils)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/lapiz-mental-magic-makers-mind-reading-pencils.html">Lápiz mental - Magic Makers (Mind reading pencils)</a>
+  <div class="gg-prenda-precio">19,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="tubo telepático de coleccionista con caja negra - magic markers">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tubo-telepatico-coleccionista-magic-markers.html"><img src="assets/p/1199.webp" alt="Tubo telepático de coleccionista con caja negra - Magic Markers" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tubo-telepatico-coleccionista-magic-markers.html">Tubo telepático de coleccionista con caja negra - Magic Markers</a>
+  <div class="gg-prenda-precio">38,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="calcetines (socks) michel huot">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/calcetines-socks-michel-huot.html"><img src="assets/p/1165.webp" alt="Calcetines (Socks) Michel Huot" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/calcetines-socks-michel-huot.html">Calcetines (Socks) Michel Huot</a>
+  <div class="gg-prenda-precio">45,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="distancia (euro) - les french twins">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/distancia-euro-les-french-twins.html"><img src="assets/p/1126.webp" alt="Distancia (Euro) - Les French Twins" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/distancia-euro-les-french-twins.html">Distancia (Euro) - Les French Twins</a>
+  <div class="gg-prenda-precio">164,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="magnetoide sphere - jarri marquerie">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/magnetoide-sphere-jarri-marquerie.html"><img src="assets/p/909.webp" alt="Magnetoide Sphere - Jarri Marquerie" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/magnetoide-sphere-jarri-marquerie.html">Magnetoide Sphere - Jarri Marquerie</a>
+  <div class="gg-prenda-precio">10,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="mental die - deluxe">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mental-die-deluxe-vdf.html"><img src="assets/p/762.webp" alt="Mental Die - Deluxe" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mental-die-deluxe-vdf.html">Mental Die - Deluxe</a>
+  <div class="gg-prenda-precio">19,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="el misterio de las momias">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-misterio-de-las-momias.html"><img src="assets/p/761.webp" alt="El Misterio de las Momias" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-misterio-de-las-momias.html">El Misterio de las Momias</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="pictiomagic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pictiomagic.html"><img src="assets/p/618.webp" alt="Pictiomagic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pictiomagic.html">Pictiomagic</a>
+  <div class="gg-prenda-precio">29,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="lacamagic (david cortés y magic jordi)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/lacamagic-david-cortes-y-magic-jordi.html"><img src="assets/p/611.webp" alt="Lacamagic (David Cortés y Magic Jordi)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/lacamagic-david-cortes-y-magic-jordi.html">Lacamagic (David Cortés y Magic Jordi)</a>
+  <div class="gg-prenda-precio">25,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="mentalismo" data-nombre="bola zombie aluminio (profesional)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bola-zombie-aluminio-profesional.html"><img src="assets/p/585.webp" alt="Bola Zombie Aluminio (Profesional)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bola-zombie-aluminio-profesional.html">Bola Zombie Aluminio (Profesional)</a>
+  <div class="gg-prenda-precio">28,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="el gato ladrón (cat burglar) por davio wu">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-gato-ladron-cat-burglar-davio-wu.html"><img src="assets/p/1615.webp" alt="El gato Ladrón (Cat Burglar) por Davio Wu" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-gato-ladron-cat-burglar-davio-wu.html">El gato Ladrón (Cat Burglar) por Davio Wu</a>
+  <div class="gg-prenda-precio">24,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="rattle box - teca">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/rattle-box-teca.html"><img src="assets/p/1605.webp" alt="Rattle Box - Teca" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/rattle-box-teca.html">Rattle Box - Teca</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="flipper coin medio dólar">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/flipper-coin-medio-dolar.html"><img src="assets/p/1599.webp" alt="Flipper Coin Medio Dólar" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/flipper-coin-medio-dolar.html">Flipper Coin Medio Dólar</a>
+  <div class="gg-prenda-precio">7,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="bolsa moneda (coin bag) ¡con moneda jumbo!">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolsa-moneda-coin-bag-moneda-jumbo.html"><img src="assets/p/1598.webp" alt="Bolsa moneda (Coin Bag) ¡Con moneda jumbo!" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolsa-moneda-coin-bag-moneda-jumbo.html">Bolsa moneda (Coin Bag) ¡Con moneda jumbo!</a>
+  <div class="gg-prenda-precio">7,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="no way! coin to nest of boxes – moneda al nido de cajas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/no-way-coin-to-nest-of-boxes-moneda-al-nido-de-cajas.html"><img src="assets/p/1422.webp" alt="No Way! Coin to Nest of Boxes – moneda al nido de cajas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/no-way-coin-to-nest-of-boxes-moneda-al-nido-de-cajas.html">No Way! Coin to Nest of Boxes – moneda al nido de cajas</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="puncture por alex linian &amp; murphy&#x27;s magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/puncture-por-alex-linian-murphys-magic.html"><img src="assets/p/1404.webp" alt="Puncture por Alex Linian &amp; Murphy&#x27;s Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/puncture-por-alex-linian-murphys-magic.html">Puncture por Alex Linian &amp; Murphy&#x27;s Magic</a>
+  <div class="gg-prenda-precio">37,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="ptc pro réplica morgan por n2g &amp; ken tsoi">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/ptc-pro-replica-morgan-por-n2g-ken-tsoi.html"><img src="assets/p/1403.webp" alt="PTC Pro réplica Morgan por N2G &amp; Ken Tsoi" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/ptc-pro-replica-morgan-por-n2g-ken-tsoi.html">PTC Pro réplica Morgan por N2G &amp; Ken Tsoi</a>
+  <div class="gg-prenda-precio">78,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="moneda que atraviesa el vaso">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-que-atraviesa-el-vaso.html"><img src="assets/p/1366.webp" alt="Moneda que atraviesa el vaso" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-que-atraviesa-el-vaso.html">Moneda que atraviesa el vaso</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="moneda a la botella 50 cents. plegable cortada laser - sistema externo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-a-la-botella-50-cents-plegable-sistema-externo.html"><img src="assets/p/1196.webp" alt="Moneda a la Botella 50 Cents. Plegable cortada Laser - Sistema externo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-a-la-botella-50-cents-plegable-sistema-externo.html">Moneda a la Botella 50 Cents. Plegable cortada Laser - Sistema externo</a>
+  <div class="gg-prenda-precio">25,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="needle thru coin (aguja a través de la moneda) nathan kranzo y tcc magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/needle-thru-coin-nathan-kranzo-y-tcc-magic.html"><img src="assets/p/1187.webp" alt="Needle Thru Coin (Aguja a través de la moneda) Nathan Kranzo y TCC Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/needle-thru-coin-nathan-kranzo-y-tcc-magic.html">Needle Thru Coin (Aguja a través de la moneda) Nathan Kranzo y TCC Magic</a>
+  <div class="gg-prenda-precio">31,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="hopping half half dollar y english penny – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/hopping-half-half-dollar-y-english-penny.html"><img src="assets/p/1162.webp" alt="Hopping Half Half Dollar y English Penny – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/hopping-half-half-dollar-y-english-penny.html">Hopping Half Half Dollar y English Penny – Tango Magic</a>
+  <div class="gg-prenda-precio">69,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="leap+ de agus tjiu">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/leap-plus-de-agus-tjiu.html"><img src="assets/p/1128.webp" alt="LEAP+ de Agus Tjiu" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/leap-plus-de-agus-tjiu.html">LEAP+ de Agus Tjiu</a>
+  <div class="gg-prenda-precio">129,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="monedas fantásticas – 0.50 euro">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/monedas-fantasticas-0-50-euros.html"><img src="assets/p/1022.webp" alt="Monedas Fantásticas – 0.50 Euro" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/monedas-fantasticas-0-50-euros.html">Monedas Fantásticas – 0.50 Euro</a>
+  <div class="gg-prenda-precio">13,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="monedas voladoras">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/monedas-voladoras.html"><img src="assets/p/1020.webp" alt="Monedas Voladoras" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/monedas-voladoras.html">Monedas Voladoras</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="aguja a través de caja (needle box) set deluxe - oliver magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aguja-a-traves-de-caja-needle-box-set-deluxe-oliver-magic.html"><img src="assets/p/661.webp" alt="Aguja a través de caja (Needle box) Set Deluxe - Oliver Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aguja-a-traves-de-caja-needle-box-set-deluxe-oliver-magic.html">Aguja a través de caja (Needle box) Set Deluxe - Oliver Magic</a>
+  <div class="gg-prenda-precio">49,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="space box 2.0 oliver magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/space-box-2-0-oliver-magic.html"><img src="assets/p/608.webp" alt="Space Box 2.0 Oliver Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/space-box-2-0-oliver-magic.html">Space Box 2.0 Oliver Magic</a>
+  <div class="gg-prenda-precio">28,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="set monedas chinas y cinta (4 monedas + 1 cascarilla, tamaño morgan) oliver magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/set-monedas-chinas-y-cinta-morgan-oliver-magic.html"><img src="assets/p/607.webp" alt="Set Monedas Chinas y Cinta (4 Monedas + 1 Cascarilla, Tamaño Morgan) Oliver Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/set-monedas-chinas-y-cinta-morgan-oliver-magic.html">Set Monedas Chinas y Cinta (4 Monedas + 1 Cascarilla, Tamaño Morgan) Oliver Magic</a>
+  <div class="gg-prenda-precio">39,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="set monedas chinas rojas y cinta (4 monedas + 1 cascarilla, tamaño morgan) oliver magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/set-monedas-chinas-rojas-y-cinta-morgan-oliver-magic.html"><img src="assets/p/605.webp" alt="Set Monedas Chinas Rojas y Cinta (4 Monedas + 1 Cascarilla, Tamaño Morgan) Oliver Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/set-monedas-chinas-rojas-y-cinta-morgan-oliver-magic.html">Set Monedas Chinas Rojas y Cinta (4 Monedas + 1 Cascarilla, Tamaño Morgan) Oliver Magic</a>
+  <div class="gg-prenda-precio">45,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="boligrafo o cigarrillo a través moneda 2 euro (2 caras) tango">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/boligrafo-cigarrillo-a-traves-moneda-2-euro-2-caras-tango.html"><img src="assets/p/450.webp" alt="Boligrafo o Cigarrillo a Través moneda 2 Euro (2 Caras) Tango" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/boligrafo-cigarrillo-a-traves-moneda-2-euro-2-caras-tango.html">Boligrafo o Cigarrillo a Través moneda 2 Euro (2 Caras) Tango</a>
+  <div class="gg-prenda-precio">49,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="cigarrillo a través moneda 1 euro (2 caras) tango">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cigarrillo-a-traves-moneda-1-euro-2-caras-tango.html"><img src="assets/p/449.webp" alt="Cigarrillo a Través moneda 1 Euro (2 Caras) Tango" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cigarrillo-a-traves-moneda-1-euro-2-caras-tango.html">Cigarrillo a Través moneda 1 Euro (2 Caras) Tango</a>
+  <div class="gg-prenda-precio">49,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="monedas" data-nombre="coin squeeze - oliver magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/coin-squeeze-oliver-magic.html"><img src="assets/p/426.webp" alt="Coin squeeze - Oliver Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/coin-squeeze-oliver-magic.html">Coin squeeze - Oliver Magic</a>
+  <div class="gg-prenda-precio">21,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="juego de cajas chinas con desaparición de moneda">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/juego-de-cajas-chinas-con-desaparicion-de-moneda.html"><img src="assets/p/1793.webp" alt="Juego de cajas chinas con desaparición de moneda" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/juego-de-cajas-chinas-con-desaparicion-de-moneda.html">Juego de cajas chinas con desaparición de moneda</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="cascarilla expandida de medio dólar - estándar">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cascarilla-expandida-de-medio-dolar-estandar.html"><img src="assets/p/1788.webp" alt="Cascarilla expandida de medio dólar - estándar" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cascarilla-expandida-de-medio-dolar-estandar.html">Cascarilla expandida de medio dólar - estándar</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="scotch and soda - medio dólar y centavos mexicanos">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/scotch-and-soda-medio-dolar-y-centavos-mexicanos.html"><img src="assets/p/1784.webp" alt="Scotch and Soda - medio dólar y centavos mexicanos" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/scotch-and-soda-medio-dolar-y-centavos-mexicanos.html">Scotch and Soda - medio dólar y centavos mexicanos</a>
+  <div class="gg-prenda-precio">12,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="tuc de 50 céntimos – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tuc-de-50-centimos.html"><img src="assets/p/1763.webp" alt="TUC de 50 céntimos – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tuc-de-50-centimos.html">TUC de 50 céntimos – Tango Magic</a>
+  <div class="gg-prenda-precio">59,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="balancing coin de 50 céntimos – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/balancing-coin-de-50-centimos.html"><img src="assets/p/1762.webp" alt="Balancing Coin de 50 céntimos – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/balancing-coin-de-50-centimos.html">Balancing Coin de 50 céntimos – Tango Magic</a>
+  <div class="gg-prenda-precio">14,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="balancing coin de 1 euro – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/balancing-coin-de-1-euro.html"><img src="assets/p/1761.webp" alt="Balancing Coin de 1 euro – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/balancing-coin-de-1-euro.html">Balancing Coin de 1 euro – Tango Magic</a>
+  <div class="gg-prenda-precio">16,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="moneda plegable de 50 céntimos – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-plegable-de-50-centimos.html"><img src="assets/p/1760.webp" alt="Moneda plegable de 50 céntimos – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-plegable-de-50-centimos.html">Moneda plegable de 50 céntimos – Tango Magic</a>
+  <div class="gg-prenda-precio">29,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="moneda plegable de 2 euros – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-plegable-de-2-euros.html"><img src="assets/p/1759.webp" alt="Moneda plegable de 2 euros – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-plegable-de-2-euros.html">Moneda plegable de 2 euros – Tango Magic</a>
+  <div class="gg-prenda-precio">49,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades monedas" data-nombre="moneda plegable de 50 céntimos a dos caras – tango magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-plegable-de-50-centimos-a-dos-caras.html"><img src="assets/p/1758.webp" alt="Moneda plegable de 50 céntimos a dos caras – Tango Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-plegable-de-50-centimos-a-dos-caras.html">Moneda plegable de 50 céntimos a dos caras – Tango Magic</a>
+  <div class="gg-prenda-precio">32,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="mini-knife explosion - navajas mágicas de rodger lovins">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mini-knife-explosion-navajas-magicas-de-rodger-lovins.html"><img src="assets/p/1882.webp" alt="Mini-Knife Explosion - Navajas mágicas de Rodger Lovins" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mini-knife-explosion-navajas-magicas-de-rodger-lovins.html">Mini-Knife Explosion - Navajas mágicas de Rodger Lovins</a>
+  <div class="gg-prenda-precio">32,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="magic bones - hueso que cruje de leonardo arvelaez">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/magic-bones-hueso-que-cruje-de-leonardo-arvelaez.html"><img src="assets/p/1879.webp" alt="Magic Bones - Hueso que cruje de Leonardo Arvelaez" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/magic-bones-hueso-que-cruje-de-leonardo-arvelaez.html">Magic Bones - Hueso que cruje de Leonardo Arvelaez</a>
+  <div class="gg-prenda-precio">26,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="cajas chinas para aparición de objetos">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cajas-chinas-para-aparicion-de-objetos.html"><img src="assets/p/1794.webp" alt="Cajas chinas para aparición de objetos" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cajas-chinas-para-aparicion-de-objetos.html">Cajas chinas para aparición de objetos</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="easy power pull">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/easy-power-pull.html"><img src="assets/p/1600.webp" alt="Easy Power Pull" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/easy-power-pull.html">Easy Power Pull</a>
+  <div class="gg-prenda-precio">8,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="rompe cuellos (crujidor de cuello)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/rompe-cuello-crujidor-de-cuello.html"><img src="assets/p/1363.webp" alt="Rompe Cuellos (Crujidor de cuello)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/rompe-cuello-crujidor-de-cuello.html">Rompe Cuellos (Crujidor de cuello)</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="imperdibles non safety pins de juan colás">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/imperdibles-non-safety-pins-de-juan-colas.html"><img src="assets/p/1329.webp" alt="Imperdibles Non Safety Pins de Juan Colás" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/imperdibles-non-safety-pins-de-juan-colas.html">Imperdibles Non Safety Pins de Juan Colás</a>
+  <div class="gg-prenda-precio">35,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="bolígrafo misterioso deluxe magic markers">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/boligrafo-misterioso-deluxe-magic-markers.html"><img src="assets/p/1200.webp" alt="Bolígrafo Misterioso Deluxe Magic Markers" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/boligrafo-misterioso-deluxe-magic-markers.html">Bolígrafo Misterioso Deluxe Magic Markers</a>
+  <div class="gg-prenda-precio">19,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="genio matematico (mathematical genius)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/genio-matematico-mathematical-genius.html"><img src="assets/p/1177.webp" alt="Genio Matematico (Mathematical Genius)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/genio-matematico-mathematical-genius.html">Genio Matematico (Mathematical Genius)</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="the gifted pen de joshua kaufmann">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/the-gifted-pen-de-joshua-kaufmann.html"><img src="assets/p/1167.webp" alt="The Gifted Pen De Joshua Kaufmann" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/the-gifted-pen-de-joshua-kaufmann.html">The Gifted Pen De Joshua Kaufmann</a>
+  <div class="gg-prenda-precio">24,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="liquid spectrum - tobias dostal">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/liquid-spectrum-tobias-dostal.html"><img src="assets/p/1129.webp" alt="Liquid Spectrum - Tobias Dostal" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/liquid-spectrum-tobias-dostal.html">Liquid Spectrum - Tobias Dostal</a>
+  <div class="gg-prenda-precio">79,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="firefly - titanas (luz super brillante)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/firefly-titanas-luz-super-brillante.html"><img src="assets/p/1127.webp" alt="Firefly - Titanas (Luz super brillante)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/firefly-titanas-luz-super-brillante.html">Firefly - Titanas (Luz super brillante)</a>
+  <div class="gg-prenda-precio">66,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="set magia con imperdibles - imperdiworld &quot;platinum series&quot; 2020 - jarri marquerie">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/set-magia-con-imperdibles-imperdiworld-platinum-jarri-marquerie.html"><img src="assets/p/912.webp" alt="Set magia con imperdibles - Imperdiworld &quot;Platinum Series&quot; 2020 - Jarri Marquerie" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/set-magia-con-imperdibles-imperdiworld-platinum-jarri-marquerie.html">Set magia con imperdibles - Imperdiworld &quot;Platinum Series&quot; 2020 - Jarri Marquerie</a>
+  <div class="gg-prenda-precio">39,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="cubiletes premium con chop cup y bolas (acabado cuero) by david villaverde">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cubiletes-premium-con-chop-cup-y-bolas-cuero-david-villaverde.html"><img src="assets/p/787.webp" alt="Cubiletes Premium con Chop Cup y Bolas (Acabado Cuero) by David Villaverde" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cubiletes-premium-con-chop-cup-y-bolas-cuero-david-villaverde.html">Cubiletes Premium con Chop Cup y Bolas (Acabado Cuero) by David Villaverde</a>
+  <div class="gg-prenda-precio">89,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="el billete animado por vincenzo di fatta">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-billete-animado-por-vincenzo-di-fatta.html"><img src="assets/p/754.webp" alt="El Billete Animado por Vincenzo Di Fatta" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-billete-animado-por-vincenzo-di-fatta.html">El Billete Animado por Vincenzo Di Fatta</a>
+  <div class="gg-prenda-precio">5,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="billete flotante (floating currency) por vincenzo di fatta">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/billete-flotante-floating-currency-por-vincenzo-di-fatta.html"><img src="assets/p/753.webp" alt="Billete Flotante (Floating Currency) por Vincenzo Di Fatta" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/billete-flotante-floating-currency-por-vincenzo-di-fatta.html">Billete Flotante (Floating Currency) por Vincenzo Di Fatta</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="aro misterioso">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/anillo-misterioso-vdf.html"><img src="assets/p/752.webp" alt="Aro Misterioso" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/anillo-misterioso-vdf.html">Aro Misterioso</a>
+  <div class="gg-prenda-precio">3,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="x dice - tcc magic (fantastica rutina con dados de dai vernon)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/x-dice-tcc-magic-dados.html"><img src="assets/p/681.webp" alt="X Dice - TCC Magic (Fantastica Rutina con Dados de Dai Vernon)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/x-dice-tcc-magic-dados.html">X Dice - TCC Magic (Fantastica Rutina con Dados de Dai Vernon)</a>
+  <div class="gg-prenda-precio">21,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="papel acordeón (troublewit) de pepe pedrosa">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/1-tamano-pequeno.html"><img src="assets/p/669.webp" alt="Papel acordeón (Troublewit) de Pepe Pedrosa" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/1-tamano-pequeno.html">Papel acordeón (Troublewit) de Pepe Pedrosa</a>
+  <div class="gg-prenda-precio">15,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="set navajas manipulación magia (chroma color-changing knives set) tcc">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/set-navajas-manipulacion-magia-chroma-color-changing-knives-set-tcc.html"><img src="assets/p/662.webp" alt="Set Navajas Manipulación Magia (Chroma Color-Changing Knives Set) TCC" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/set-navajas-manipulacion-magia-chroma-color-changing-knives-set-tcc.html">Set Navajas Manipulación Magia (Chroma Color-Changing Knives Set) TCC</a>
+  <div class="gg-prenda-precio">64,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="invisible zone - tenyo magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/invisible-zone-tenyo-magic.html"><img src="assets/p/658.webp" alt="Invisible Zone - Tenyo Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/invisible-zone-tenyo-magic.html">Invisible Zone - Tenyo Magic</a>
+  <div class="gg-prenda-precio">22,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="linking dice 2.0 - nobuyuki nojima presented y hanson chien (dados enlazados)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/linking-dice-2-0-nobuyuki-nojima-presented-y-hanson-chien.html"><img src="assets/p/652.webp" alt="Linking Dice 2.0 - Nobuyuki Nojima Presented y Hanson Chien (Dados Enlazados)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/linking-dice-2-0-nobuyuki-nojima-presented-y-hanson-chien.html">Linking Dice 2.0 - Nobuyuki Nojima Presented y Hanson Chien (Dados Enlazados)</a>
+  <div class="gg-prenda-precio">36,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="aparición estatua libertad (4-d surprise) tenyo magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aparicion-estatua-libertad-4-d-surprise-tenyo-magic.html"><span class="gg-prenda-etq">-5,10 €</span><img src="assets/p/649.webp" alt="Aparición Estatua Libertad (4-D Surprise) Tenyo Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aparicion-estatua-libertad-4-d-surprise-tenyo-magic.html">Aparición Estatua Libertad (4-D Surprise) Tenyo Magic</a>
+  <div class="gg-prenda-precio">29,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="conejos de esponja (magic sponge bunny rabbit) - murphys magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/conejos-de-esponja-magic-sponge-bunny-rabbit-murphys-magic.html"><img src="assets/p/648.webp" alt="Conejos de esponja (Magic Sponge Bunny Rabbit) - Murphys Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/conejos-de-esponja-magic-sponge-bunny-rabbit-murphys-magic.html">Conejos de esponja (Magic Sponge Bunny Rabbit) - Murphys Magic</a>
+  <div class="gg-prenda-precio">6,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="bolígrafo retorcido">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/boligrafo-retorcido.html"><img src="assets/p/641.webp" alt="Bolígrafo Retorcido" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/boligrafo-retorcido.html">Bolígrafo Retorcido</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="aros chinos deluxe 11,5 cm (set de 4 cromados) j.c magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aros-chinos-deluxe-11-cm-set-de-4-cromados-jc-magic.html"><img src="assets/p/604.webp" alt="Aros Chinos Deluxe 11,5 cm (Set de 4 Cromados) J.C Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aros-chinos-deluxe-11-cm-set-de-4-cromados-jc-magic.html">Aros Chinos Deluxe 11,5 cm (Set de 4 Cromados) J.C Magic</a>
+  <div class="gg-prenda-precio">18,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="el pañuelo bailarín tenyo (ballerina hank)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/seda-bailarin-tenyo-ballerina-hank.html"><img src="assets/p/588.webp" alt="El Pañuelo Bailarín Tenyo (Ballerina hank)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/seda-bailarin-tenyo-ballerina-hank.html">El Pañuelo Bailarín Tenyo (Ballerina hank)</a>
+  <div class="gg-prenda-precio">24,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="piramide de cristal tenyo (crystal pyramid)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/piramide-de-cristal-tenyo-crystal-pyramid.html"><img src="assets/p/587.webp" alt="Piramide de Cristal Tenyo (Crystal Pyramid)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/piramide-de-cristal-tenyo-crystal-pyramid.html">Piramide de Cristal Tenyo (Crystal Pyramid)</a>
+  <div class="gg-prenda-precio">22,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca exclusivos" data-nombre="gancho del cielo (skyhook) magia equilibrio cinturón">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/gancho-del-cielo-skyhook-magia.html"><img src="assets/p/574.webp" alt="Gancho del cielo (Skyhook) Magia equilibrio Cinturón" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/gancho-del-cielo-skyhook-magia.html">Gancho del cielo (Skyhook) Magia equilibrio Cinturón</a>
+  <div class="gg-prenda-precio">6,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="la historia del anciano mago - vampiro - luis h. trueba">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-historia-del-anciano-mago-vampiro-luis-h-trueba.html"><img src="assets/p/499.webp" alt="La Historia Del Anciano Mago - Vampiro - Luis H. Trueba" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-historia-del-anciano-mago-vampiro-luis-h-trueba.html">La Historia Del Anciano Mago - Vampiro - Luis H. Trueba</a>
+  <div class="gg-prenda-precio">25,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="aros chinos (cromados) tcc 4&quot; (10,5cm)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aros-chinos-cromados-tcc-4-10-5cm.html"><img src="assets/p/440.webp" alt="Aros Chinos (Cromados) TCC 4&quot; (10,5cm)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aros-chinos-cromados-tcc-4-10-5cm.html">Aros Chinos (Cromados) TCC 4&quot; (10,5cm)</a>
+  <div class="gg-prenda-precio">18,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="penetración de caja de cerillas por j.c magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/penetracion-de-caja-de-cerillas-por-jc-magic.html"><img src="assets/p/436.webp" alt="Penetración de caja de cerillas por J.C Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/penetracion-de-caja-de-cerillas-por-jc-magic.html">Penetración de caja de cerillas por J.C Magic</a>
+  <div class="gg-prenda-precio">22,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca" data-nombre="moneda de medio dólar sin estrenar para magia (nuevas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/moneda-de-medio-dolar-sin-estrenar-para-magia.html"><img src="assets/p/1175.webp" alt="Moneda de Medio Dólar Sin Estrenar para magia (Nuevas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/moneda-de-medio-dolar-sin-estrenar-para-magia.html">Moneda de Medio Dólar Sin Estrenar para magia (Nuevas)</a>
+  <div class="gg-prenda-precio">2,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="cuerda de mago para magia color azul eléctrico 10 mm by david villaverde (con alma)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cuerda-magia-10-mm-azul-electrico-por-metros.html"><img src="assets/p/1853.webp" alt="Cuerda de Mago para Magia Color Azul Eléctrico 10 mm by David Villaverde (Con Alma)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cuerda-magia-10-mm-azul-electrico-por-metros.html">Cuerda de Mago para Magia Color Azul Eléctrico 10 mm by David Villaverde (Con Alma)</a>
+  <div class="gg-prenda-precio">1,10 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cerca colores" data-nombre="cuerda de mago para magia 10 mm by david villaverde (con alma)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cuerda-de-mago-para-magia-10-mm-by-david-villaverde-con-alma.html"><img src="assets/p/784.webp" alt="Cuerda de mago para magia 10 mm by David Villaverde (con alma)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cuerda-de-mago-para-magia-10-mm-by-david-villaverde-con-alma.html">Cuerda de mago para magia 10 mm by David Villaverde (con alma)</a>
+  <div class="gg-prenda-precio">1,10 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="zanahorias multiplicadoras de esponja">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/zanahorias-multiplicadoras-de-esponja.html"><img src="assets/p/1796.webp" alt="Zanahorias multiplicadoras de esponja" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/zanahorias-multiplicadoras-de-esponja.html">Zanahorias multiplicadoras de esponja</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades cerca" data-nombre="blendo de cuatro pañuelos - 90 cm aprox.">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/blendo-de-cuatro-panuelos-90-cm-aprox.html"><img src="assets/p/1792.webp" alt="Blendo de cuatro pañuelos - 90 cm aprox." width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/blendo-de-cuatro-panuelos-90-cm-aprox.html">Blendo de cuatro pañuelos - 90 cm aprox.</a>
+  <div class="gg-prenda-precio">37,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="mini baraja bicycle gold">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mini-baraja-bicycle-gold.html"><img src="assets/p/1881.webp" alt="Mini baraja Bicycle Gold" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mini-baraja-bicycle-gold.html">Mini baraja Bicycle Gold</a>
+  <div class="gg-prenda-precio">5,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="baraja española gigante fournier 111 - 40 cartas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-espanola-gigante-fournier-111-40-cartas.html"><img src="assets/p/1860.webp" alt="Baraja española gigante Fournier 111 - 40 cartas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-espanola-gigante-fournier-111-40-cartas.html">Baraja española gigante Fournier 111 - 40 cartas</a>
+  <div class="gg-prenda-precio">19,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas exclusivos" data-nombre="protector de baraja con compartimento secreto (pinza 3d personalizada magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pinza-de-baraja-personalizada-magilandia-compartimento-secreto-3d.html"><span class="gg-prenda-etq">-4,90 €</span><img src="assets/p/581.webp" alt="Protector de Baraja con Compartimento Secreto (Pinza 3D Personalizada Magilandia)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pinza-de-baraja-personalizada-magilandia-compartimento-secreto-3d.html">Protector de Baraja con Compartimento Secreto (Pinza 3D Personalizada Magilandia)</a>
+  <div class="gg-prenda-precio">10,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="pack 12 barajas phoenix (6 rojas / 6 azules)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pack-12-barajas-phoenix-6-rojas-6-azules.html"><span class="gg-prenda-etq">-4,91 €</span><img src="assets/p/576.webp" alt="Pack 12 Barajas Phoenix (6 rojas / 6 azules)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pack-12-barajas-phoenix-6-rojas-6-azules.html">Pack 12 Barajas Phoenix (6 rojas / 6 azules)</a>
+  <div class="gg-prenda-precio">54,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="pack 12 baraja tally ho n9 (6 rojas / 6 azules)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pack-12-baraja-tally-ho-9-6-rojas-6-azules.html"><span class="gg-prenda-etq">-11,88 €</span><img src="assets/p/575.webp" alt="Pack 12 Baraja Tally Ho N9 (6 rojas / 6 azules)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pack-12-baraja-tally-ho-9-6-rojas-6-azules.html">Pack 12 Baraja Tally Ho N9 (6 rojas / 6 azules)</a>
+  <div class="gg-prenda-precio">48,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="pack 12 baraja bicycle poker 808 rider back - originales uspcc (estuche antiguo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pack-12-baraja-bicycle-poker-808-rider-Back.html"><span class="gg-prenda-etq">-4,89 €</span><img src="assets/p/535.webp" alt="Pack 12 Baraja Bicycle Poker 808 Rider Back - Originales USPCC (Estuche antiguo)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pack-12-baraja-bicycle-poker-808-rider-Back.html">Pack 12 Baraja Bicycle Poker 808 Rider Back - Originales USPCC (Estuche antiguo)</a>
+  <div class="gg-prenda-precio">36,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="pack 12 baraja bicycle poker standard - originales uspcc">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pack-12-baraja-bicycle-poker-standard-originales-uspcc.html"><span class="gg-prenda-etq">-4,89 €</span><img src="assets/p/192.webp" alt="Pack 12 Baraja Bicycle Poker Standard - Originales USPCC" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pack-12-baraja-bicycle-poker-standard-originales-uspcc.html">Pack 12 Baraja Bicycle Poker Standard - Originales USPCC</a>
+  <div class="gg-prenda-precio">36,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja bicycle poker originales uspcc de colores">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-poker-originales-uspcc-de-colores.html"><img src="assets/p/17.webp" alt="Baraja Bicycle Poker Originales USPCC de colores" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-poker-originales-uspcc-de-colores.html">Baraja Bicycle Poker Originales USPCC de colores</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja phoenix poker standard">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-phoenix-poker-standard.html"><img src="assets/p/3.webp" alt="Baraja Phoenix Poker Standard" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-phoenix-poker-standard.html">Baraja Phoenix Poker Standard</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja bicycle poker standard uspcc">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-poker-standard-uspcc.html"><img src="assets/p/1.webp" alt="Baraja Bicycle Poker Standard USPCC" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-poker-standard-uspcc.html">Baraja Bicycle Poker Standard USPCC</a>
+  <div class="gg-prenda-precio">3,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="baraja maverick índice estándar">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-maverick-indice-estandar.html"><img src="assets/p/1774.webp" alt="Baraja Maverick índice estándar" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-maverick-indice-estandar.html">Baraja Maverick índice estándar</a>
+  <div class="gg-prenda-precio">3,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="baraja gilded no.13 table players vol.39 por kings wild project">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-gilded-no13-table-players-vol39-por-kings-wild-project.html"><img src="assets/p/1394.webp" alt="Baraja Gilded No.13 Table Players Vol.39 por Kings Wild Project" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-gilded-no13-table-players-vol39-por-kings-wild-project.html">Baraja Gilded No.13 Table Players Vol.39 por Kings Wild Project</a>
+  <div class="gg-prenda-precio">32,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja phoenix poker índice grande">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-phoenix-poker-indice-grande.html"><img src="assets/p/1155.webp" alt="Baraja Phoenix Poker índice grande" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-phoenix-poker-indice-grande.html">Baraja Phoenix Poker índice grande</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja oeste lone star poker (dorsos fantasia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-oeste-lone-star-poker-dorsos-fantasia.html"><img src="assets/p/1050.webp" alt="Baraja Oeste Lone Star Poker (Dorsos Fantasia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-oeste-lone-star-poker-dorsos-fantasia.html">Baraja Oeste Lone Star Poker (Dorsos Fantasia)</a>
+  <div class="gg-prenda-precio">8,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja supreme line bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/10-color-rojo.html"><img src="assets/p/1028.webp" alt="Baraja Supreme Line Bicycle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/10-color-rojo.html">Baraja Supreme Line Bicycle</a>
+  <div class="gg-prenda-precio">4,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja aviator poker">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-aviator-poker.html"><img src="assets/p/1021.webp" alt="Baraja Aviator Poker" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-aviator-poker.html">Baraja Aviator Poker</a>
+  <div class="gg-prenda-precio">2,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja española nº20 fournier, 55 cartas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-espanola-n-20-fournier-55-cartas.html"><img src="assets/p/945.webp" alt="Baraja española Nº20 Fournier, 55 cartas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-espanola-n-20-fournier-55-cartas.html">Baraja española Nº20 Fournier, 55 cartas</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja española nº1 fournier, 50 cartas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-espanola-n-1-fournier-50-cartas.html"><img src="assets/p/943.webp" alt="Baraja española Nº1 Fournier, 50 cartas" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-espanola-n-1-fournier-50-cartas.html">Baraja española Nº1 Fournier, 50 cartas</a>
+  <div class="gg-prenda-precio">4,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle duo - pack 12 barajas 6 rojas/azules (indice jumbo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-duo-pack-2-unidades-indice-jumbo.html"><img src="assets/p/942.webp" alt="Baraja Bicycle Duo - Pack 12 Barajas 6 Rojas/Azules (Indice Jumbo)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-duo-pack-2-unidades-indice-jumbo.html">Baraja Bicycle Duo - Pack 12 Barajas 6 Rojas/Azules (Indice Jumbo)</a>
+  <div class="gg-prenda-precio">47,40 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja tally ho fan back">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-tally-ho-fan-back.html"><img src="assets/p/940.webp" alt="Baraja Tally Ho Fan Back" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-tally-ho-fan-back.html">Baraja Tally Ho Fan Back</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle metalluxe con el dorsocrimson ride (azul)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-metalluxe-azul.html"><img src="assets/p/939.webp" alt="Baraja Bicycle MetalLuxe con el dorsoCrimson Ride (Azul)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-metalluxe-azul.html">Baraja Bicycle MetalLuxe con el dorsoCrimson Ride (Azul)</a>
+  <div class="gg-prenda-precio">13,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle metalluxe con el dorsocrimson rider (rojo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-metalluxe-rojo.html"><img src="assets/p/938.webp" alt="Baraja Bicycle MetalLuxe con el dorsoCrimson Rider (Rojo)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-metalluxe-rojo.html">Baraja Bicycle MetalLuxe con el dorsoCrimson Rider (Rojo)</a>
+  <div class="gg-prenda-precio">13,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja bicycle jumbo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-jumbo.html"><img src="assets/p/542.webp" alt="Baraja Bicycle Jumbo" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-jumbo.html">Baraja Bicycle Jumbo</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bee - tamaño poker">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bee-poker-roja-azul.html"><img src="assets/p/763.webp" alt="Baraja Bee - Tamaño Poker" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bee-poker-roja-azul.html">Baraja Bee - Tamaño Poker</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja prestige de plástico - bicycle (dorso azul o rojo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/10-color-rojo-2.html"><img src="assets/p/637.webp" alt="Baraja Prestige de Plástico - Bicycle (Dorso azul o rojo)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/10-color-rojo-2.html">Baraja Prestige de Plástico - Bicycle (Dorso azul o rojo)</a>
+  <div class="gg-prenda-precio">8,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="pack barajas fournier 505 poker premium (6 rojas/6azules)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/pack-barajas-fournier-505-poker-premium-6-rojas-6-azules.html"><img src="assets/p/625.webp" alt="Pack Barajas Fournier 505 Poker Premium (6 Rojas/6Azules)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/pack-barajas-fournier-505-poker-premium-6-rojas-6-azules.html">Pack Barajas Fournier 505 Poker Premium (6 Rojas/6Azules)</a>
+  <div class="gg-prenda-precio">49,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja fournier 505 (poker premium)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-fournier-505-poker-premium.html"><img src="assets/p/623.webp" alt="Baraja Fournier 505 (Poker Premium)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-fournier-505-poker-premium.html">Baraja Fournier 505 (Poker Premium)</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle duo standard - pack 2 unidades">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-duo-pack-2-unidades.html"><span class="gg-prenda-etq">-1,10 €</span><img src="assets/p/564.webp" alt="Baraja Bicycle Duo Standard - Pack 2 Unidades" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-duo-pack-2-unidades.html">Baraja Bicycle Duo Standard - Pack 2 Unidades</a>
+  <div class="gg-prenda-precio">6,40 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle - league back (asimétrica)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-league-back-asimetrica.html"><img src="assets/p/563.webp" alt="Baraja Bicycle - League back (Asimétrica)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-league-back-asimetrica.html">Baraja Bicycle - League back (Asimétrica)</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bridge bicycle - azul o roja (ideal para manos pequeñas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bridge-bicycle-azul-o-roja-ideal-para-manos-pequenas.html"><img src="assets/p/552.webp" alt="Baraja Bridge Bicycle - Azul o Roja (Ideal para manos pequeñas)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bridge-bicycle-azul-o-roja-ideal-para-manos-pequenas.html">Baraja Bridge Bicycle - Azul o Roja (Ideal para manos pequeñas)</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="barajas bicycle prestige - dorada y plateada (set de 2)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/barajas-bicycle-prestige-dorada-y-plateada-set-de-2.html"><img src="assets/p/550.webp" alt="Barajas Bicycle Prestige - Dorada y Plateada (Set de 2)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/barajas-bicycle-prestige-dorada-y-plateada-set-de-2.html">Barajas Bicycle Prestige - Dorada y Plateada (Set de 2)</a>
+  <div class="gg-prenda-precio">24,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja bicycle poker rider back (estuche antiguo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-poker-rider-back-estuche-antiguo.html"><img src="assets/p/533.webp" alt="Baraja Bicycle Poker Rider Back (estuche antiguo)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-poker-rider-back-estuche-antiguo.html">Baraja Bicycle Poker Rider Back (estuche antiguo)</a>
+  <div class="gg-prenda-precio">3,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja harry houdini bicycle de collectible playing cards">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-harry-houdini-bicycle-de-collectible-playing-cards.html"><img src="assets/p/397.webp" alt="Baraja Harry Houdini Bicycle de Collectible Playing Cards" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-harry-houdini-bicycle-de-collectible-playing-cards.html">Baraja Harry Houdini Bicycle de Collectible Playing Cards</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas colores" data-nombre="baraja tally ho circle back">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-tally-ho-circle-back.html"><img src="assets/p/381.webp" alt="Baraja Tally Ho Circle Back" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-tally-ho-circle-back.html">Baraja Tally Ho Circle Back</a>
+  <div class="gg-prenda-precio">4,39 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle spectrum">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-spectrum.html"><img src="assets/p/195.webp" alt="Baraja Bicycle Spectrum" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-spectrum.html">Baraja Bicycle Spectrum</a>
+  <div class="gg-prenda-precio">16,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja star wars - the light side">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-star-wars-the-light-side.html"><img src="assets/p/339.webp" alt="Baraja Star Wars - The Light Side" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-star-wars-the-light-side.html">Baraja Star Wars - The Light Side</a>
+  <div class="gg-prenda-precio">16,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja elvis">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-elvis.html"><img src="assets/p/305.webp" alt="Baraja Elvis" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-elvis.html">Baraja Elvis</a>
+  <div class="gg-prenda-precio">16,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="bicycle 140 aniversario - baraja cartas poker">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bicycle-140-aniversario-baraja-poker.html"><img src="assets/p/1622.webp" alt="Bicycle 140 Aniversario - Baraja cartas Poker" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bicycle-140-aniversario-baraja-poker.html">Bicycle 140 Aniversario - Baraja cartas Poker</a>
+  <div class="gg-prenda-precio">12,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="baraja bicycle disney pixar toy story">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-disney-pixar-toy-story.html"><img src="assets/p/1421.webp" alt="Baraja Bicycle Disney Pixar Toy Story" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-disney-pixar-toy-story.html">Baraja Bicycle Disney Pixar Toy Story</a>
+  <div class="gg-prenda-precio">11,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="cartas de manipulación tamaño póker – reverso color carne por trevor duffy">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cartas-de-manipulacion-tamano-poker-reverso-color-carne-por-trevor-duffy.html"><img src="assets/p/1401.webp" alt="Cartas de manipulación tamaño póker – reverso color carne por Trevor Duffy" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cartas-de-manipulacion-tamano-poker-reverso-color-carne-por-trevor-duffy.html">Cartas de manipulación tamaño póker – reverso color carne por Trevor Duffy</a>
+  <div class="gg-prenda-precio">15,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades barajas" data-nombre="cartas de manipulación – reverso color carne por trevor duffy">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cartas-de-manipulacion-reverso-color-carne-por-trevor-duffy.html"><img src="assets/p/1400.webp" alt="Cartas de manipulación – reverso color carne por Trevor Duffy" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cartas-de-manipulacion-reverso-color-carne-por-trevor-duffy.html">Cartas de manipulación – reverso color carne por Trevor Duffy</a>
+  <div class="gg-prenda-precio">13,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja harry potter amarillo de theory11 (hufflepuff)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-harry-potter-amarillo-de-theory11-hufflepuff.html"><img src="assets/p/375.webp" alt="Baraja Harry Potter Amarillo de theory11 (HufflePuff)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-harry-potter-amarillo-de-theory11-hufflepuff.html">Baraja Harry Potter Amarillo de theory11 (HufflePuff)</a>
+  <div class="gg-prenda-precio">14,39 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja harry potter - verde (slytherin)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-harry-potter-verde-slytherin.html"><img src="assets/p/373.webp" alt="Baraja Harry Potter - Verde (Slytherin)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-harry-potter-verde-slytherin.html">Baraja Harry Potter - Verde (Slytherin)</a>
+  <div class="gg-prenda-precio">16,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja harry potter azul de theory11 (raven claw)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-harry-potter-azul-de-theory11-raven-claw.html"><img src="assets/p/372.webp" alt="Baraja Harry Potter Azul de theory11 (Raven Claw)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-harry-potter-azul-de-theory11-raven-claw.html">Baraja Harry Potter Azul de theory11 (Raven Claw)</a>
+  <div class="gg-prenda-precio">14,39 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja superman">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-superman.html"><img src="assets/p/346.webp" alt="Baraja Superman" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-superman.html">Baraja Superman</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja star trek - dark">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-star-trek-dark.html"><img src="assets/p/338.webp" alt="Baraja Star Trek - Dark" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-star-trek-dark.html">Baraja Star Trek - Dark</a>
+  <div class="gg-prenda-precio">15,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja star trek - light">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-star-trek-light.html"><img src="assets/p/337.webp" alt="Baraja Star Trek - Light" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-star-trek-light.html">Baraja Star Trek - Light</a>
+  <div class="gg-prenda-precio">15,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja spider-man playing cards">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-spider-man-playing-cards.html"><img src="assets/p/336.webp" alt="Baraja Spider-Man Playing Cards" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-spider-man-playing-cards.html">Baraja Spider-Man Playing Cards</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="baraja bicycle - disney princess naipes inspirados en las princesas disney (mixed)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-bicycle-disney-princess-naipes-princesas.html"><img src="assets/p/277.webp" alt="Baraja Bicycle - Disney Princess Naipes Inspirados en las Princesas Disney (Mixed)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-bicycle-disney-princess-naipes-princesas.html">Baraja Bicycle - Disney Princess Naipes Inspirados en las Princesas Disney (Mixed)</a>
+  <div class="gg-prenda-precio">12,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="la predicción del tarot">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-prediccion-del-tarot.html"><img src="assets/p/613.webp" alt="La predicción del Tarot" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-prediccion-del-tarot.html">La predicción del Tarot</a>
+  <div class="gg-prenda-precio">25,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="tarot español fournier (baraja de 78 cartas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tarot-espanol-fournier-baraja-de-cartas.html"><img src="assets/p/622.webp" alt="Tarot Español Fournier (Baraja de 78 Cartas)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tarot-espanol-fournier-baraja-de-cartas.html">Tarot Español Fournier (Baraja de 78 Cartas)</a>
+  <div class="gg-prenda-precio">17,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barajas" data-nombre="tarot de marsella fournier (baraja de 78 cartas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tarot-de-marsella-fournier-baraja-de-cartas-marseille.html"><img src="assets/p/621.webp" alt="Tarot de Marsella Fournier (Baraja de 78 Cartas)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tarot-de-marsella-fournier-baraja-de-cartas-marseille.html">Tarot de Marsella Fournier (Baraja de 78 Cartas)</a>
+  <div class="gg-prenda-precio">17,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades accesorios" data-nombre="billetes flash de 50 euros panda magic - pack de 10">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/billetes-flash-de-50-euros-panda-magic-pack-de-10.html"><img src="assets/p/1906.webp" alt="Billetes flash de 50 euros Panda Magic - Pack de 10" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/billetes-flash-de-50-euros-panda-magic-pack-de-10.html">Billetes flash de 50 euros Panda Magic - Pack de 10</a>
+  <div class="gg-prenda-precio">10,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="accesorios" data-nombre="soporte para leviosa - joão miranda magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/soporte-para-leviosa-joao-miranda-magic.html"><img src="assets/p/933.webp" alt="Soporte para Leviosa - João Miranda Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/soporte-para-leviosa-joao-miranda-magic.html">Soporte para Leviosa - João Miranda Magic</a>
+  <div class="gg-prenda-precio">45,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="accesorios" data-nombre="tubo manicolor de vernet (dye tube)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tubo-manicolor-de-vernet-dye-tube.html"><img src="assets/p/655.webp" alt="Tubo Manicolor de Vernet (Dye Tube)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tubo-manicolor-de-vernet-dye-tube.html">Tubo Manicolor de Vernet (Dye Tube)</a>
+  <div class="gg-prenda-precio">10,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="accesorios" data-nombre="antiderrapante spray a 2 cara undermagic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/antiderrapante-spray-a-dos-cara-undermagic.html"><img src="assets/p/378.webp" alt="Antiderrapante Spray a 2 cara Undermagic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/antiderrapante-spray-a-dos-cara-undermagic.html">Antiderrapante Spray a 2 cara Undermagic</a>
+  <div class="gg-prenda-precio">20,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="accesorios" data-nombre="antiderrapante spray a 1 cara undermagic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/antiderrapante-spray-a-una-cara-undermagic.html"><img src="assets/p/377.webp" alt="Antiderrapante Spray a 1 cara Undermagic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/antiderrapante-spray-a-una-cara-undermagic.html">Antiderrapante Spray a 1 cara Undermagic</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="recambio de hilo gitano fluorescente uv verde - wgm">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/recambio-de-hilo-gitano-fluorescente-uv-verde-wgm.html"><img src="assets/p/1889.webp" alt="Recambio de hilo gitano fluorescente UV verde - WGM" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/recambio-de-hilo-gitano-fluorescente-uv-verde-wgm.html">Recambio de hilo gitano fluorescente UV verde - WGM</a>
+  <div class="gg-prenda-precio">16,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="hilo gitano fluorescente uv - wgm gypsy thread">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/hilo-gitano-fluorescente-uv-wgm-gypsy-thread.html"><img src="assets/p/1888.webp" alt="Hilo gitano fluorescente UV - WGM Gypsy Thread" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/hilo-gitano-fluorescente-uv-wgm-gypsy-thread.html">Hilo gitano fluorescente UV - WGM Gypsy Thread</a>
+  <div class="gg-prenda-precio">28,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="el hilo de la vida lite - wayne dobson y alan wong">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-hilo-de-la-vida-lite-wayne-dobson-y-alan-wong.html"><img src="assets/p/1885.webp" alt="El hilo de la vida LITE - Wayne Dobson y Alan Wong" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-hilo-de-la-vida-lite-wayne-dobson-y-alan-wong.html">El hilo de la vida LITE - Wayne Dobson y Alan Wong</a>
+  <div class="gg-prenda-precio">26,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="pañuelo en la botella">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/panuelo-en-la-botella.html"><img src="assets/p/1632.webp" alt="Pañuelo en la Botella" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/panuelo-en-la-botella.html">Pañuelo en la Botella</a>
+  <div class="gg-prenda-precio">26,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="espada a través del cuello (madera) set deluxe completo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/espada-a-traves-del-cuello-madera-set-deluxe.html"><img src="assets/p/1611.webp" alt="Espada a través del Cuello (Madera) Set Deluxe Completo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/espada-a-traves-del-cuello-madera-set-deluxe.html">Espada a través del Cuello (Madera) Set Deluxe Completo</a>
+  <div class="gg-prenda-precio">51,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="espada a través del cuello - solo espada">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/espada-a-traves-del-cuello-solo-espada.html"><img src="assets/p/1606.webp" alt="Espada a través del Cuello - Solo Espada" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/espada-a-traves-del-cuello-solo-espada.html">Espada a través del Cuello - Solo Espada</a>
+  <div class="gg-prenda-precio">18,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="anillo volador – truco por gaetan bloom">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/anillo-volador-truco-por-gaetan-bloom.html"><img src="assets/p/1393.webp" alt="Anillo volador – truco por Gaetan Bloom" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/anillo-volador-truco-por-gaetan-bloom.html">Anillo volador – truco por Gaetan Bloom</a>
+  <div class="gg-prenda-precio">42,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon colores" data-nombre="chop cup de cuero, bon lee ms magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/chop-cup-de-cuero-bon-lee-ms-magic.html"><img src="assets/p/1299.webp" alt="Chop Cup de cuero, Bon Lee MS Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/chop-cup-de-cuero-bon-lee-ms-magic.html">Chop Cup de cuero, Bon Lee MS Magic</a>
+  <div class="gg-prenda-precio">68,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="pañuelo desaparición de anillo y billete de amor magic (double kill hanky)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/double-kill-hanky-panuelo-magia-desaparicion-anillo-billete.html"><img src="assets/p/1297.webp" alt="Pañuelo desaparición de anillo y billete de Amor Magic (Double Kill Hanky)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/double-kill-hanky-panuelo-magia-desaparicion-anillo-billete.html">Pañuelo desaparición de anillo y billete de Amor Magic (Double Kill Hanky)</a>
+  <div class="gg-prenda-precio">21,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="set dedales oro vernet">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/set-dedales-oro-vernet.html"><img src="assets/p/1185.webp" alt="Set Dedales Oro Vernet" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/set-dedales-oro-vernet.html">Set Dedales Oro Vernet</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="dedales viajeros de vernet (the flying thimbles)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/dedales-viajeros-de-vernet-the-flying-thimbles.html"><img src="assets/p/1184.webp" alt="Dedales Viajeros de Vernet (The Flying Thimbles)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/dedales-viajeros-de-vernet-the-flying-thimbles.html">Dedales Viajeros de Vernet (The Flying Thimbles)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="muñeco vudú misterioso">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/vudu-misterioso.html"><img src="assets/p/1174.webp" alt="Muñeco Vudú Misterioso" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/vudu-misterioso.html">Muñeco Vudú Misterioso</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="espada de fakir - truco de magia">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/espada-de-fakir-truco-de-magia.html"><img src="assets/p/1141.webp" alt="Espada de Fakir - Truco de magia" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/espada-de-fakir-truco-de-magia.html">Espada de Fakir - Truco de magia</a>
+  <div class="gg-prenda-precio">11,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="la pesadilla del profesor de apprentice magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-pesadilla-del-profesor-apprentice-magic.html"><img src="assets/p/778.webp" alt="La Pesadilla del Profesor de Apprentice Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-pesadilla-del-profesor-apprentice-magic.html">La Pesadilla del Profesor de Apprentice Magic</a>
+  <div class="gg-prenda-precio">8,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="anillo volador a la cartera por vicenzo di fatta (nueva cartera)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/anillo-volador-a-la-cartera-por-vicenzo-di-fatta-nueva-cartera.html"><img src="assets/p/768.webp" alt="Anillo Volador a la Cartera por Vicenzo Di Fatta (Nueva Cartera)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/anillo-volador-a-la-cartera-por-vicenzo-di-fatta-nueva-cartera.html">Anillo Volador a la Cartera por Vicenzo Di Fatta (Nueva Cartera)</a>
+  <div class="gg-prenda-precio">17,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="ticket a billete (buyers remorse) por twister magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/ticket-a-billete-buyers-remorse-twister-magic.html"><img src="assets/p/755.webp" alt="Ticket a Billete (Buyers Remorse) por Twister Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/ticket-a-billete-buyers-remorse-twister-magic.html">Ticket a Billete (Buyers Remorse) por Twister Magic</a>
+  <div class="gg-prenda-precio">26,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="el sorprendente nudo acrobatico con cuerdas roja y blanca - daryl (amazing acrobatic knot)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/nudo-acrobatico-roja-y-blanca-daryl-amazing-acrobatic-knot.html"><img src="assets/p/651.webp" alt="El Sorprendente Nudo Acrobatico con Cuerdas Roja y Blanca - Daryl (Amazing Acrobatic Knot)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/nudo-acrobatico-roja-y-blanca-daryl-amazing-acrobatic-knot.html">El Sorprendente Nudo Acrobatico con Cuerdas Roja y Blanca - Daryl (Amazing Acrobatic Knot)</a>
+  <div class="gg-prenda-precio">43,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="remix de cuerdas arcoiris de daryl - blanca, roja y azul (rainbow ropes)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cuerdas-arcoiris-de-daryl-blanca-roja-y-azul-rainbow-ropes.html"><img src="assets/p/650.webp" alt="Remix de Cuerdas Arcoiris de Daryl - Blanca, roja y azul (Rainbow Ropes)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cuerdas-arcoiris-de-daryl-blanca-roja-y-azul-rainbow-ropes.html">Remix de Cuerdas Arcoiris de Daryl - Blanca, roja y azul (Rainbow Ropes)</a>
+  <div class="gg-prenda-precio">33,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="astro sphere mini">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/astro-sphere-mini.html"><img src="assets/p/639.webp" alt="Astro Sphere Mini" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/astro-sphere-mini.html">Astro Sphere Mini</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="revista sin filtros - adrián carratalá">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/revista-sin-filtros-adrian-carratala.html"><img src="assets/p/557.webp" alt="Revista Sin Filtros - Adrián Carratalá" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/revista-sin-filtros-adrian-carratala.html">Revista Sin Filtros - Adrián Carratalá</a>
+  <div class="gg-prenda-precio">49,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="mesika ring flight - yigal mesika (anillo al llavero)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mesika-ring-flight-yigal-mesika-anillo-al-llavero.html"><img src="assets/p/474.webp" alt="Mesika Ring Flight - Yigal Mesika (Anillo al llavero)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mesika-ring-flight-yigal-mesika-anillo-al-llavero.html">Mesika Ring Flight - Yigal Mesika (Anillo al llavero)</a>
+  <div class="gg-prenda-precio">44,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="copa mágica the magic grail">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/copa-magica-the-magic-grail.html"><img src="assets/p/1785.webp" alt="Copa mágica The Magic Grail" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/copa-magica-the-magic-grail.html">Copa mágica The Magic Grail</a>
+  <div class="gg-prenda-precio">29,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades salon" data-nombre="mesa para magia de conejo - tora magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/mesa-magia-conejo-tora-magic.html"><img src="assets/p/1621.webp" alt="Mesa para magia de Conejo - Tora Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/mesa-magia-conejo-tora-magic.html">Mesa para magia de Conejo - Tora Magic</a>
+  <div class="gg-prenda-precio">109,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="bolas de manipulación perfectas profesional 4 cm 1,7&quot; rojo - bond lee (4 bolas + 2 cascarillas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolas-de-manipulacion-perfectas-profesional-4-cm-1-7-rojo-bond-lee.html"><img src="assets/p/1131.webp" alt="Bolas de Manipulación Perfectas Profesional 4 cm 1,7&quot; Rojo - Bond Lee (4 Bolas + 2 Cascarillas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolas-de-manipulacion-perfectas-profesional-4-cm-1-7-rojo-bond-lee.html">Bolas de Manipulación Perfectas Profesional 4 cm 1,7&quot; Rojo - Bond Lee (4 Bolas + 2 Cascarillas)</a>
+  <div class="gg-prenda-precio">85,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="bolas de manipulación perfectas profesional 4 cm 1,7&quot; multi color - bond lee (4 bolas + 4 cascarillas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolas-de-manipulacion-perfectas-profesional-4-cm-1-7-multi-color-bond-lee.html"><img src="assets/p/1130.webp" alt="Bolas de Manipulación Perfectas Profesional 4 cm 1,7&quot; Multi Color - Bond Lee (4 Bolas + 4 Cascarillas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolas-de-manipulacion-perfectas-profesional-4-cm-1-7-multi-color-bond-lee.html">Bolas de Manipulación Perfectas Profesional 4 cm 1,7&quot; Multi Color - Bond Lee (4 Bolas + 4 Cascarillas)</a>
+  <div class="gg-prenda-precio">91,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="bastón aparición profesional (metal arcoiris multicolor)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baston-aparicion-profesional-metal-arcoiris-multicolor.html"><img src="assets/p/635.webp" alt="Bastón Aparición Profesional (Metal Arcoiris Multicolor)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baston-aparicion-profesional-metal-arcoiris-multicolor.html">Bastón Aparición Profesional (Metal Arcoiris Multicolor)</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="bastón desaparición profesional (metal arcoiris multicolor)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baston-desaparicion-profesional-metal-arcoiris-multicolor.html"><img src="assets/p/634.webp" alt="Bastón Desaparición Profesional (Metal Arcoiris Multicolor)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baston-desaparicion-profesional-metal-arcoiris-multicolor.html">Bastón Desaparición Profesional (Metal Arcoiris Multicolor)</a>
+  <div class="gg-prenda-precio">13,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="bastón bailarín vdf (elegante)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baston-bailarin-vdf-elegante.html"><img src="assets/p/633.webp" alt="Bastón Bailarín VDF (Elegante)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baston-bailarin-vdf-elegante.html">Bastón Bailarín VDF (Elegante)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="cubos infinitos - tora magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cubos-infinitos-tora-magic.html"><img src="assets/p/477.webp" alt="Cubos Infinitos - Tora Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cubos-infinitos-tora-magic.html">Cubos Infinitos - Tora Magic</a>
+  <div class="gg-prenda-precio">39,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="salon" data-nombre="clonador de cubos con 7 cubos - tora magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/clonador-de-cubos-con-7-cubos-tora-magic.html"><img src="assets/p/476.webp" alt="Clonador de Cubos con 7 Cubos - Tora Magic" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/clonador-de-cubos-con-7-cubos-tora-magic.html">Clonador de Cubos con 7 Cubos - Tora Magic</a>
+  <div class="gg-prenda-precio">66,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="the egg - huevo mágico de murphy&#x27;s magic">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/the-egg-huevo-magico-de-murphy-s-magic.html"><img src="assets/p/1884.webp" alt="The Egg - Huevo mágico de Murphy&#x27;s Magic" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/the-egg-huevo-magico-de-murphy-s-magic.html">The Egg - Huevo mágico de Murphy&#x27;s Magic</a>
+  <div class="gg-prenda-precio">15,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="tijeras corta y no corta para magia">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tijeras-corta-y-no-corta-magia.html"><img src="assets/p/1608.webp" alt="Tijeras Corta y no Corta para Magia" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tijeras-corta-y-no-corta-magia.html">Tijeras Corta y no Corta para Magia</a>
+  <div class="gg-prenda-precio">44,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="bola y vaso - nuevo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bola-y-vaso-nuevo.html"><img src="assets/p/1641.webp" alt="Bola y Vaso - Nuevo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bola-y-vaso-nuevo.html">Bola y Vaso - Nuevo</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="guillotina de dedo transparente">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/guillotina-dedo-transparente.html"><img src="assets/p/1635.webp" alt="Guillotina de Dedo Transparente" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/guillotina-dedo-transparente.html">Guillotina de Dedo Transparente</a>
+  <div class="gg-prenda-precio">6,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="aparición rosa instantánea">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aparicion-rosa-instantanea.html"><img src="assets/p/1630.webp" alt="Aparición Rosa Instantánea" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aparicion-rosa-instantanea.html">Aparición Rosa Instantánea</a>
+  <div class="gg-prenda-precio">12,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita hot rod - cristal">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-hot-rod-cristal.html"><img src="assets/p/1629.webp" alt="Varita Hot Rod - Cristal" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-hot-rod-cristal.html">Varita Hot Rod - Cristal</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="lengua falsa">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/lengua-falsa.html"><img src="assets/p/1627.webp" alt="Lengua Falsa" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/lengua-falsa.html">Lengua Falsa</a>
+  <div class="gg-prenda-precio">3,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="flor que aparece mágicamente">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/flor-que-aparece-magicamente.html"><img src="assets/p/1619.webp" alt="Flor que aparece Mágicamente" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/flor-que-aparece-magicamente.html">Flor que aparece Mágicamente</a>
+  <div class="gg-prenda-precio">6,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="bolsa de cambio o desapariciones">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolsa-de-cambio-o-desapariciones.html"><img src="assets/p/1618.webp" alt="Bolsa de Cambio o desapariciones" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolsa-de-cambio-o-desapariciones.html">Bolsa de Cambio o desapariciones</a>
+  <div class="gg-prenda-precio">9,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita palitos chinos">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-palitos-chinos.html"><img src="assets/p/1613.webp" alt="Varita Palitos Chinos" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-palitos-chinos.html">Varita Palitos Chinos</a>
+  <div class="gg-prenda-precio">9,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita que cambia de color">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-que-cambia-de-color.html"><img src="assets/p/1610.webp" alt="Varita que Cambia de Color" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-que-cambia-de-color.html">Varita que Cambia de Color</a>
+  <div class="gg-prenda-precio">4,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="pañuelo conejo-pato - 45 cm (set de 2 unidades rojo y amarillo)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/panuelo-conejo-pato-45-cm-set-de-2-unidades-rojo-y-amarillo.html"><img src="assets/p/1609.webp" alt="Pañuelo Conejo-Pato - 45 cm (Set de 2 unidades rojo y amarillo)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/panuelo-conejo-pato-45-cm-set-de-2-unidades-rojo-y-amarillo.html">Pañuelo Conejo-Pato - 45 cm (Set de 2 unidades rojo y amarillo)</a>
+  <div class="gg-prenda-precio">11,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="fábrica de caramelos">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/fabrica-de-caramelos.html"><img src="assets/p/1604.webp" alt="Fábrica de Caramelos" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/fabrica-de-caramelos.html">Fábrica de Caramelos</a>
+  <div class="gg-prenda-precio">19,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita climax - confeti plateado (pack 6 varitas)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-climax-confeti-plateado-pack-6.html"><img src="assets/p/1603.webp" alt="Varita Climax - Confeti Plateado (Pack 6 Varitas)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-climax-confeti-plateado-pack-6.html">Varita Climax - Confeti Plateado (Pack 6 Varitas)</a>
+  <div class="gg-prenda-precio">7,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="imp bottle - madera">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/imp-bottle-madera.html"><img src="assets/p/1602.webp" alt="Imp Bottle - Madera" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/imp-bottle-madera.html">Imp Bottle - Madera</a>
+  <div class="gg-prenda-precio">17,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="desaparición instantánea de pañuelo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/desaparicion-instantanea-de-panuelo.html"><img src="assets/p/1596.webp" alt="Desaparición Instantánea de Pañuelo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/desaparicion-instantanea-de-panuelo.html">Desaparición Instantánea de Pañuelo</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="flor en maceta - deluxe">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/flor-en-maceta-deluxe.html"><img src="assets/p/1594.webp" alt="Flor en maceta - Deluxe" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/flor-en-maceta-deluxe.html">Flor en maceta - Deluxe</a>
+  <div class="gg-prenda-precio">13,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita que se dobla (spring wand) – varita muelle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-que-se-dobla-spring-wand-varita-muelle.html"><img src="assets/p/1573.webp" alt="Varita que se dobla (Spring Wand) – Varita muelle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-que-se-dobla-spring-wand-varita-muelle.html">Varita que se dobla (Spring Wand) – Varita muelle</a>
+  <div class="gg-prenda-precio">10,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="caja del tesoro">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-del-tesoro.html"><img src="assets/p/1456.webp" alt="Caja del tesoro" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-del-tesoro.html">Caja del tesoro</a>
+  <div class="gg-prenda-precio">4,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="varita que chilla sonora – gag mágico divertido">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/varita-que-chilla.html"><img src="assets/p/1454.webp" alt="Varita que chilla Sonora – Gag mágico divertido" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/varita-que-chilla.html">Varita que chilla Sonora – Gag mágico divertido</a>
+  <div class="gg-prenda-precio">7,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="galleta mágica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/galleta-magica.html"><img src="assets/p/1453.webp" alt="Galleta mágica" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/galleta-magica.html">Galleta mágica</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="corte visible de la cuerda">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/corte-visible.html"><img src="assets/p/1452.webp" alt="Corte Visible de la Cuerda" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/corte-visible.html">Corte Visible de la Cuerda</a>
+  <div class="gg-prenda-precio">5,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="pañuelos que cambian de color – poliéster 30 cm">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/panuelos-que-cambian-de-color-poliester-30-cm.html"><img src="assets/p/1434.webp" alt="Pañuelos que cambian de color – poliéster 30 cm" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/panuelos-que-cambian-de-color-poliester-30-cm.html">Pañuelos que cambian de color – poliéster 30 cm</a>
+  <div class="gg-prenda-precio">5,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="tenyo – bolígrafo impactante definitivo">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tenyo-boligrafo-impactante-definitivo.html"><img src="assets/p/1428.webp" alt="Tenyo – bolígrafo impactante definitivo" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tenyo-boligrafo-impactante-definitivo.html">Tenyo – bolígrafo impactante definitivo</a>
+  <div class="gg-prenda-precio">22,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="tenyo erase away – borrado">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tenyo-erase-away-borrado.html"><img src="assets/p/1419.webp" alt="Tenyo Erase Away – borrado" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tenyo-erase-away-borrado.html">Tenyo Erase Away – borrado</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="tenyo jailbreak – fuga">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tenyo-jailbreak-fuga.html"><img src="assets/p/1418.webp" alt="Tenyo Jailbreak – fuga" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tenyo-jailbreak-fuga.html">Tenyo Jailbreak – fuga</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades ninos" data-nombre="caja de ceras que desaparecen">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/caja-de-ceras-que-desaparecen.html"><img src="assets/p/1415.webp" alt="Caja de ceras que desaparecen" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/caja-de-ceras-que-desaparecen.html">Caja de ceras que desaparecen</a>
+  <div class="gg-prenda-precio">4,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="ninos" data-nombre="misterio bolas esponjas a cubo (vdf)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/misterio-bolas-de-esponjas-a-cubo.html"><img src="assets/p/1355.webp" alt="Misterio Bolas Esponjas a Cubo (VDF)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/misterio-bolas-de-esponjas-a-cubo.html">Misterio Bolas Esponjas a Cubo (VDF)</a>
+  <div class="gg-prenda-precio">7,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="ninos" data-nombre="bolas de esponja 50 mm (vdf)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolas-de-esponja-50-mm.html"><img src="assets/p/1342.webp" alt="Bolas de Esponja 50 mm (VDF)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolas-de-esponja-50-mm.html">Bolas de Esponja 50 mm (VDF)</a>
+  <div class="gg-prenda-precio">6,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="ninos" data-nombre="bolas de esponja 40 mm (vdf)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bolas-de-esponja-40-mm.html"><img src="assets/p/1341.webp" alt="Bolas de Esponja 40 mm (VDF)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bolas-de-esponja-40-mm.html">Bolas de Esponja 40 mm (VDF)</a>
+  <div class="gg-prenda-precio">5,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="descubriendo la baraja abc">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/descubriendo-la-baraja-abc-libros-de-magia-pablo-basterrechea.html"><img src="assets/p/59.webp" alt="Descubriendo la baraja Abc" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/descubriendo-la-baraja-abc-libros-de-magia-pablo-basterrechea.html">Descubriendo la baraja Abc</a>
+  <div class="gg-prenda-precio">30,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="técnica cartomágica avanzada">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tecnica-cartomagica-avanzada-libros-de-magia-frederick-braue.html"><img src="assets/p/102.webp" alt="Técnica cartomágica avanzada" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tecnica-cartomagica-avanzada-libros-de-magia-frederick-braue.html">Técnica cartomágica avanzada</a>
+  <div class="gg-prenda-precio">66,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="obras completas de alex elmsley tomo 2">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/obras-completas-de-alex-elmsley-tomo-2-libros-de-magia.html"><img src="assets/p/94.webp" alt="Obras completas de Alex Elmsley Tomo 2" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/obras-completas-de-alex-elmsley-tomo-2-libros-de-magia.html">Obras completas de Alex Elmsley Tomo 2</a>
+  <div class="gg-prenda-precio">70,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="obras completas de alex elmsley tomo 1">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/obras-completas-de-alex-elmsley-tomo-1-libros-de-magia.html"><img src="assets/p/93.webp" alt="Obras completas de Alex Elmsley Tomo 1" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/obras-completas-de-alex-elmsley-tomo-1-libros-de-magia.html">Obras completas de Alex Elmsley Tomo 1</a>
+  <div class="gg-prenda-precio">70,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="la magia clásica de larry jennings">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-magia-clasica-de-larry-jennings-libros-de-magia.html"><img src="assets/p/105.webp" alt="La magia clásica de Larry Jennings" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-magia-clasica-de-larry-jennings-libros-de-magia.html">La magia clásica de Larry Jennings</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="gran escuela cartomágica v">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/gran-escuela-cartomagica-5-libros-de-magia-roberto-giobbi.html"><img src="assets/p/79.webp" alt="Gran escuela cartomágica V" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/gran-escuela-cartomagica-5-libros-de-magia-roberto-giobbi.html">Gran escuela cartomágica V</a>
+  <div class="gg-prenda-precio">40,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="gran escuela cartomágica iv">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/gran-escuela-cartomagica-4-libros-de-magia-roberto-giobbi.html"><img src="assets/p/78.webp" alt="Gran escuela cartomágica IV" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/gran-escuela-cartomagica-4-libros-de-magia-roberto-giobbi.html">Gran escuela cartomágica IV</a>
+  <div class="gg-prenda-precio">30,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el libro (o no olvides señalar)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-libro-o-no-olvides-senalar.html"><img src="assets/p/68.webp" alt="El libro (o no olvides señalar)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-libro-o-no-olvides-senalar.html">El libro (o no olvides señalar)</a>
+  <div class="gg-prenda-precio">45,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="derek dingle. obras completas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/derek-dingle-obras-completas-libros-de-magia-derek-dingle.html"><img src="assets/p/57.webp" alt="Derek Dingle. Obras completas" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/derek-dingle-obras-completas-libros-de-magia-derek-dingle.html">Derek Dingle. Obras completas</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="dai vernon: secretos definitivos de cartomagia">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/secretos-definitivos-de-cartomagia-libros-de-magia-dai-vernon.html"><img src="assets/p/56.webp" alt="Dai Vernon: Secretos definitivos de cartomagia" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/secretos-definitivos-de-cartomagia-libros-de-magia-dai-vernon.html">Dai Vernon: Secretos definitivos de cartomagia</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="dai vernon: secretos de cartomagia">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/secretos-de-cartomagia-libros-de-magia-dai-vernon.html"><img src="assets/p/55.webp" alt="Dai Vernon: Secretos de cartomagia" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/secretos-de-cartomagia-libros-de-magia-dai-vernon.html">Dai Vernon: Secretos de cartomagia</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el libro de dai vernon">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-libro-de-dai-vernon-libros-de-magia-dai-vernon.html"><img src="assets/p/65.webp" alt="El libro de Dai Vernon" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-libro-de-dai-vernon-libros-de-magia-dai-vernon.html">El libro de Dai Vernon</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el arte de la magia kaplan (libro)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-arte-de-la-magia-libros-de-magia-kaplan.html"><img src="assets/p/64.webp" alt="El arte de la magia Kaplan (Libro)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-arte-de-la-magia-libros-de-magia-kaplan.html">El arte de la magia Kaplan (Libro)</a>
+  <div class="gg-prenda-precio">50,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="la magia de ascanio tomo i">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-magia-de-ascanio-tomo-1-libros-de-magia-ascanio.html"><img src="assets/p/82.webp" alt="La Magia de Ascanio Tomo I" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-magia-de-ascanio-tomo-1-libros-de-magia-ascanio.html">La Magia de Ascanio Tomo I</a>
+  <div class="gg-prenda-precio">59,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="cartoficciones pit hartling">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cartoficciones-pit-hartling-libros-de-magia-pit-hartling.html"><img src="assets/p/40.webp" alt="Cartoficciones Pit Hartling" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cartoficciones-pit-hartling-libros-de-magia-pit-hartling.html">Cartoficciones Pit Hartling</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="la cartomagia de hofzinser">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-cartomagia-de-hofzinser-libros-de-magia.html"><img src="assets/p/104.webp" alt="La cartomagia de Hofzinser" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-cartomagia-de-hofzinser-libros-de-magia.html">La cartomagia de Hofzinser</a>
+  <div class="gg-prenda-precio">40,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros exclusivos" data-nombre="kit de magia con cartas: libro de canuto, barajas y tapete">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/kit-de-magia-con-cartas-cartomagia-iniciacion-avanzado.html"><img src="assets/p/502.webp" alt="Kit de magia con cartas: libro de Canuto, barajas y tapete" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/kit-de-magia-con-cartas-cartomagia-iniciacion-avanzado.html">Kit de magia con cartas: libro de Canuto, barajas y tapete</a>
+  <div class="gg-prenda-precio">55,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades libros" data-nombre="creaciones sutiles con cartas – nick trost (volumen 1 en español)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/creaciones-sutiles-cartas-nick-trost-volumen-1-espanol.html"><img src="assets/p/1533.webp" alt="Creaciones Sutiles con Cartas – Nick Trost (Volumen 1 en Español)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/creaciones-sutiles-cartas-nick-trost-volumen-1-espanol.html">Creaciones Sutiles con Cartas – Nick Trost (Volumen 1 en Español)</a>
+  <div class="gg-prenda-precio">65,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades libros" data-nombre="aún más magia pensada ramón riobóo (libro tomo 3)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/aun-mas-magia-pensada-ramon-rioboo-libro-tomo-3.html"><img src="assets/p/1386.webp" alt="Aún más Magia pensada Ramón Riobóo (Libro Tomo 3)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/aun-mas-magia-pensada-ramon-rioboo-libro-tomo-3.html">Aún más Magia pensada Ramón Riobóo (Libro Tomo 3)</a>
+  <div class="gg-prenda-precio">50,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="novedades libros" data-nombre="iniciación a la magia con cartas – nueva edición (alfredo florensa)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/iniciacion-a-la-magia-con-cartas-nueva-edicion-alfredo-florensa.html"><img src="assets/p/1384.webp" alt="Iniciación a la Magia con Cartas – Nueva Edición (Alfredo Florensa)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/iniciacion-a-la-magia-con-cartas-nueva-edicion-alfredo-florensa.html">Iniciación a la Magia con Cartas – Nueva Edición (Alfredo Florensa)</a>
+  <div class="gg-prenda-precio">18,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="juegos reunidos woody - libro woody aragón">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/juegos-reunidos-magicos-woody-aragon-libro.html"><img src="assets/p/1306.webp" alt="Juegos Reunidos Woody - Libro Woody Aragón" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/juegos-reunidos-magicos-woody-aragon-libro.html">Juegos Reunidos Woody - Libro Woody Aragón</a>
+  <div class="gg-prenda-precio">39,95 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="los secretos del curly por marcelo insúa (libro en español)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/los-secretos-del-curly-por-marcelo-insua-libro-en-castellano.html"><img src="assets/p/1125.webp" alt="Los Secretos del Curly por Marcelo Insúa (Libro en Español)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/los-secretos-del-curly-por-marcelo-insua-libro-en-castellano.html">Los Secretos del Curly por Marcelo Insúa (Libro en Español)</a>
+  <div class="gg-prenda-precio">26,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="cartas de juan librito 5 – colección libros juan tamariz">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/cartas-de-juan-tamariz-librito-5.html"><img src="assets/p/466.webp" alt="Cartas de Juan Librito 5 – Colección libros Juan Tamariz" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/cartas-de-juan-tamariz-librito-5.html">Cartas de Juan Librito 5 – Colección libros Juan Tamariz</a>
+  <div class="gg-prenda-precio">25,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el último domingo de marzo - libro paco agrado">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-ultimo-domingo-de-marzo-libro-paco-agrado.html"><img src="assets/p/402.webp" alt="El último domingo de marzo - Libro Paco Agrado" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-ultimo-domingo-de-marzo-libro-paco-agrado.html">El último domingo de marzo - Libro Paco Agrado</a>
+  <div class="gg-prenda-precio">34,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="nanomagias román garcía - libro">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/nanomagias-roman-garcia-libro.html"><img src="assets/p/191.webp" alt="Nanomagias Román García - Libro" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/nanomagias-roman-garcia-libro.html">Nanomagias Román García - Libro</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="campanella - shimpei katsuraguawa">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/la-campanella-de-shimpei-katsuragawa.html"><img src="assets/p/185.webp" alt="Campanella - Shimpei Katsuraguawa" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/la-campanella-de-shimpei-katsuragawa.html">Campanella - Shimpei Katsuraguawa</a>
+  <div class="gg-prenda-precio">70,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el experto en la mesa de juego erdnase">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-el-experto-en-la-mesa-de-juego-erdnase.html"><img src="assets/p/174.webp" alt="El experto en la mesa de Juego Erdnase" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-el-experto-en-la-mesa-de-juego-erdnase.html">El experto en la mesa de Juego Erdnase</a>
+  <div class="gg-prenda-precio">25,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="lentidigitación rené lavand">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/lentidigitacion-rene-lavand.html"><img src="assets/p/173.webp" alt="Lentidigitación René Lavand" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/lentidigitacion-rene-lavand.html">Lentidigitación René Lavand</a>
+  <div class="gg-prenda-precio">50,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="52 amantes pepe carroll">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-52-amantes-pepe-carroll.html"><img src="assets/p/172.webp" alt="52 Amantes Pepe Carroll" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-52-amantes-pepe-carroll.html">52 Amantes Pepe Carroll</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="la vía mágica juan tamariz">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-la-via-magica-juan-tamariz.html"><img src="assets/p/164.webp" alt="La vía mágica Juan Tamariz" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-la-via-magica-juan-tamariz.html">La vía mágica Juan Tamariz</a>
+  <div class="gg-prenda-precio">55,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="por arte de verbimagia juan tamariz y gema navarro">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-por-arte-de-verbimagia-j-tamariz-g-navarro.html"><img src="assets/p/162.webp" alt="Por arte de verbimagia Juan Tamariz y Gema Navarro" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-por-arte-de-verbimagia-j-tamariz-g-navarro.html">Por arte de verbimagia Juan Tamariz y Gema Navarro</a>
+  <div class="gg-prenda-precio">50,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="los cinco puntos mágicos juan tamariz">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-los-cinco-puntos-magicos-juan-tamariz.html"><img src="assets/p/160.webp" alt="Los cinco puntos mágicos Juan Tamariz" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-los-cinco-puntos-magicos-juan-tamariz.html">Los cinco puntos mágicos Juan Tamariz</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="sonata juan tamariz - libro">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/libro-de-magia-sonata-juan-tamariz-juan-tamariz.html"><img src="assets/p/158.webp" alt="Sonata Juan Tamariz - Libro" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/libro-de-magia-sonata-juan-tamariz-juan-tamariz.html">Sonata Juan Tamariz - Libro</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="john bannon – querido mr. fantasy - mystica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/john-bannon-querido-mr-fantasy-mystica.html"><img src="assets/p/155.webp" alt="John Bannon – Querido Mr. Fantasy - Mystica" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/john-bannon-querido-mr-fantasy-mystica.html">John Bannon – Querido Mr. Fantasy - Mystica</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="naypes (cartomagia de salón) de roberto mansilla – mystica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/naypes-cartomagia-de-salon-de-roberto-mansilla-mystica.html"><img src="assets/p/147.webp" alt="Naypes (Cartomagia de Salón) de Roberto Mansilla – Mystica" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/naypes-cartomagia-de-salon-de-roberto-mansilla-mystica.html">Naypes (Cartomagia de Salón) de Roberto Mansilla – Mystica</a>
+  <div class="gg-prenda-precio">35,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="26 – alberto de figueiredo - mystica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/26-alberto-de-figueiredo-mystica.html"><img src="assets/p/145.webp" alt="26 – Alberto de Figueiredo - Mystica" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/26-alberto-de-figueiredo-mystica.html">26 – Alberto de Figueiredo - Mystica</a>
+  <div class="gg-prenda-precio">60,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="el libro encantado – miguel ángel gea y ricardo sánchez">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-libro-encantado-miguel-angel-gea-y-ricardo-sanchez.html"><img src="assets/p/141.webp" alt="El libro encantado – Miguel Ángel Gea y Ricardo Sánchez" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-libro-encantado-miguel-angel-gea-y-ricardo-sanchez.html">El libro encantado – Miguel Ángel Gea y Ricardo Sánchez</a>
+  <div class="gg-prenda-precio">40,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="durante la trampa – ricardo sanchez - mystica">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/durante-la-trampa-ricardo-sanchez-mystica.html"><img src="assets/p/140.webp" alt="Durante la Trampa – Ricardo Sanchez - Mystica" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/durante-la-trampa-ricardo-sanchez-mystica.html">Durante la Trampa – Ricardo Sanchez - Mystica</a>
+  <div class="gg-prenda-precio">39,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="tahúr darwin ortiz">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/tahur-darwin-ortiz.html"><img src="assets/p/103.webp" alt="Tahúr Darwin Ortiz" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/tahur-darwin-ortiz.html">Tahúr Darwin Ortiz</a>
+  <div class="gg-prenda-precio">45,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros" data-nombre="roberto súper light">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/roberto-super-light-libros-de-magia-roberto-giobbi.html"><img src="assets/p/100.webp" alt="Roberto Súper Light" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/roberto-super-light-libros-de-magia-roberto-giobbi.html">Roberto Súper Light</a>
+  <div class="gg-prenda-precio">19,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="personalizadas barajas" data-nombre="baraja de cartas personalizada (papel liso calidad cartamundi)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-de-cartas-personalizada-papel-liso-calidad-carta-mundi.html"><img src="assets/p/1124.webp" alt="Baraja de cartas personalizada (Papel Liso Calidad CartaMundi)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-de-cartas-personalizada-papel-liso-calidad-carta-mundi.html">Baraja de cartas personalizada (Papel Liso Calidad CartaMundi)</a>
+  <div class="gg-prenda-precio">55,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="centauros y sirenas juan tamariz - set impreso por magilandia en cartas bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/7-color-beige.html"><img src="assets/p/950.webp" alt="Centauros y Sirenas Juan Tamariz - Set Impreso por Magilandia en Cartas Bicycle" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/7-color-beige.html">Centauros y Sirenas Juan Tamariz - Set Impreso por Magilandia en Cartas Bicycle</a>
+  <div class="gg-prenda-precio">19,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="viajeros extraños (stranger traveller) efecto de nate leipzig y david blaine">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/viajeros-extranos-stranger-traveller-nate-leipzig-y-david-blaine.html"><img src="assets/p/919.webp" alt="Viajeros Extraños (Stranger Traveller) Efecto de Nate Leipzig y David Blaine" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/viajeros-extranos-stranger-traveller-nate-leipzig-y-david-blaine.html">Viajeros Extraños (Stranger Traveller) Efecto de Nate Leipzig y David Blaine</a>
+  <div class="gg-prenda-precio">19,50 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="baraja brainwave ultimate d.villaverde">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-brainwave-ultimate-dvillaverde.html"><img src="assets/p/917.webp" alt="Baraja Brainwave Ultimate D.Villaverde" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-brainwave-ultimate-dvillaverde.html">Baraja Brainwave Ultimate D.Villaverde</a>
+  <div class="gg-prenda-precio">14,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="predicción roja daryl martinez (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/prediccion-roja-daryl-martinez-magilandia.html"><img src="assets/p/601.webp" alt="Predicción Roja Daryl Martinez (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/prediccion-roja-daryl-martinez-magilandia.html">Predicción Roja Daryl Martinez (Magilandia)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="predicción real - b wave phoenix (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/prediccion-real-b-wave-bicycle-magilandia.html"><img src="assets/p/600.webp" alt="Predicción Real - B wave Phoenix (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/prediccion-real-b-wave-bicycle-magilandia.html">Predicción Real - B wave Phoenix (Magilandia)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="capitulating de james swain (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/capitulating-de-james-swain-magilandia.html"><img src="assets/p/599.webp" alt="Capitulating de James Swain (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/capitulating-de-james-swain-magilandia.html">Capitulating de James Swain (Magilandia)</a>
+  <div class="gg-prenda-precio">9,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="el fantasma travieso (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/el-fantasma-travieso-magilandia.html"><img src="assets/p/597.webp" alt="El Fantasma Travieso (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/el-fantasma-travieso-magilandia.html">El Fantasma Travieso (Magilandia)</a>
+  <div class="gg-prenda-precio">9,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="quadraplex - nick trost - colombini (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/quadraplex-nick-trost-colombini-magilandia.html"><img src="assets/p/596.webp" alt="Quadraplex - Nick Trost - Colombini (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/quadraplex-nick-trost-colombini-magilandia.html">Quadraplex - Nick Trost - Colombini (Magilandia)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="baraja proton multi 3 efectos (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-proton-magilandia.html"><img src="assets/p/595.webp" alt="Baraja Proton Multi 3 Efectos (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-proton-magilandia.html">Baraja Proton Multi 3 Efectos (Magilandia)</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="baraja predicción post it. (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-prediccion-post-it-magilandia.html"><img src="assets/p/594.webp" alt="Baraja Predicción Post It. (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-prediccion-post-it-magilandia.html">Baraja Predicción Post It. (Magilandia)</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="baraja auto-sugestión soñada (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-auto-sugestion-magilandia.html"><img src="assets/p/593.webp" alt="Baraja Auto-sugestión Soñada (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-auto-sugestion-magilandia.html">Baraja Auto-sugestión Soñada (Magilandia)</a>
+  <div class="gg-prenda-precio">19,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="wild cards - bicycle vallarino (cartas blancas / comodines)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/wild-cards-bicycle-vallarino-cartas-blancas-comodines.html"><img src="assets/p/592.webp" alt="Wild Cards - Bicycle Vallarino (Cartas Blancas / Comodines)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/wild-cards-bicycle-vallarino-cartas-blancas-comodines.html">Wild Cards - Bicycle Vallarino (Cartas Blancas / Comodines)</a>
+  <div class="gg-prenda-precio">9,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="las 4 cartas azules juan tamariz (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/las-4-cartas-azules-juan-tamariz-magilandia.html"><img src="assets/p/591.webp" alt="Las 4 Cartas Azules Juan Tamariz (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/las-4-cartas-azules-juan-tamariz-magilandia.html">Las 4 Cartas Azules Juan Tamariz (Magilandia)</a>
+  <div class="gg-prenda-precio">14,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia exclusivos" data-nombre="el cochecito rojo juan tamariz (metacrilato)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/78-color-transparente.html"><img src="assets/p/582.webp" alt="EL Cochecito Rojo Juan Tamariz (Metacrilato)" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/78-color-transparente.html">EL Cochecito Rojo Juan Tamariz (Metacrilato)</a>
+  <div class="gg-prenda-precio">29,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="libros exclusivos" data-nombre="kit de magia con monedas: libro, set morgan y tapete (magilandia)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/kit-de-magia-con-monedas-numismagia-de-iniciacion-a-nivel-avanzado.html"><span class="gg-prenda-etq">-8,00 €</span><img src="assets/p/504.webp" alt="Kit de magia con monedas: libro, set Morgan y tapete (Magilandia)" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/kit-de-magia-con-monedas-numismagia-de-iniciacion-a-nivel-avanzado.html">Kit de magia con monedas: libro, set Morgan y tapete (Magilandia)</a>
+  <div class="gg-prenda-precio">68,90 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia colores" data-nombre="carta magnética bicycle shim card">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/carta-magnetica-bicycle-shim-card.html"><img src="assets/p/1029.webp" alt="Carta magnética Bicycle Shim Card" width="381" height="492" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/carta-magnetica-bicycle-shim-card.html">Carta magnética Bicycle Shim Card</a>
+  <div class="gg-prenda-precio">7,99 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cartomagia colores" data-nombre="baraja corta bicycle">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/baraja-corta-bicycle.html"><img src="assets/p/626.webp" alt="Baraja corta Bicycle" width="600" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/baraja-corta-bicycle.html">Baraja corta Bicycle</a>
+  <div class="gg-prenda-precio">7,99 € <small>IVA incluido</small></div>
+</article>
+</div>
+    <p class="gg-vacio" data-vacio hidden>No hay productos que coincidan. Prueba con otra búsqueda.</p>
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="brand" style="gap:12px">
+        <img src="assets/logo-magilandia.webp" alt="" style="height:40px;width:auto;height:48px;width:auto;background:#FFF6E8;border-radius:8px;padding:4px 8px">
+        <span class="brand-text"><b style="font-family:var(--f-titulo);font-size:22px;color:var(--crema)">Magilandia</b><small style="font-size:9px;letter-spacing:.32em;color:var(--brasa-clara);text-transform:uppercase">Tienda de magia</small></span>
+      </div>
+      <p>Tienda de magia online y física en Dos Hermanas: trucos, barajas, libros y accesorios para quien empieza y para el mago profesional.</p>
+    </div>
+    <div class="foot-col"><p class="pie-titulo">Tienda</p><ul><li><a href="tienda.html">Toda la tienda</a></li><li><a href="tienda.html#novedades">Novedades</a></li><li><a href="tienda.html#exclusivos">Exclusivos</a></li><li><a href="cartas.html">Cartas personalizadas</a></li><li><a href="cesta.html">Carrito</a></li></ul></div>
+<div class="foot-col"><p class="pie-titulo">Magilandia</p><ul><li><a href="como-comprar.html">Cómo comprar</a></li><li><a href="como-comprar.html#envios">Envíos</a></li><li><a href="como-comprar.html#devoluciones">Devoluciones</a></li><li><a href="como-comprar.html#tienda">Tienda física y horario</a></li><li><a href="https://www.instagram.com/magilandia.es/">Instagram</a></li><li><a href="https://www.youtube.com/@magilandiaes">YouTube</a></li></ul></div>
+<div class="foot-col"><p class="pie-titulo">Contacto</p><ul><li><a href="tel:+34641351039">Tel. y WhatsApp 641 35 10 39</a></li><li><a href="tel:+34954720198">Tienda 95 472 01 98</a></li><li><a href="mailto:info@magilandia.es">info@magilandia.es</a></li></ul></div>
+
+  </div>
+  <div class="foot-legal"><span class="foot-legal-tit">Información legal</span><div class="foot-legal-menu"><ul><li><a href="https://www.magilandia.es/content/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a></li><li><a href="https://www.magilandia.es/content/politica-de-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></li><li><a href="https://www.magilandia.es/content/politica-de-cookies.html" target="_blank" rel="noopener">Política de cookies</a></li></ul></div></div>
+  <div class="foot-bottom">
+    <span>&copy; <span id="year"></span> Magilandia · C. Miguel de Unamuno, 1 · 41701 Dos Hermanas (Sevilla)</span>
+    <span>Dos Hermanas, Sevilla</span>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/34641351039" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.4 2 7.7L.3 31.6l8.1-2.1c2.2 1.2 4.8 1.9 7.6 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.5 0-4.8-.7-6.8-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5c-1.3-2-2-4.4-2-6.9C2.9 8.8 8.8 2.9 16 2.9S29.1 8.8 29.1 16 23.2 28.9 16 28.9zm7.2-9.7c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.2 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+
+<div class="gg-demo-cinta" aria-hidden="true">Muestra de estilo de G&amp;G Elcano para Magilandia · 315 de sus más de 1.000 productos · precios de magilandia.es a 5 de diciembre de 2026 · el carrito no cobra</div>
+<script src="assets/tienda.js"></script>
+<script src="assets/magilandia.js"></script>
+</body>
+</html>

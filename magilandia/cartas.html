@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Imprime tus cartas personalizadas · Magilandia</title>
+<meta name="description" content="Cartas Bicycle impresas con tu diseño, a 1 o 2 caras, desde 10 cartas. Sube tu imagen y mírala sobre la carta.">
+<meta name="theme-color" content="#030642">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://ggelcano.github.io/demos/magilandia/cartas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Magilandia">
+<meta property="og:title" content="Imprime tus cartas personalizadas · Magilandia">
+<meta property="og:description" content="Cartas Bicycle impresas con tu diseño, a 1 o 2 caras, desde 10 cartas. Sube tu imagen y mírala sobre la carta.">
+<meta property="og:url" content="https://ggelcano.github.io/demos/magilandia/cartas.html">
+<meta property="og:image" content="https://ggelcano.github.io/demos/magilandia/assets/portada.webp">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo-magilandia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tienda.css">
+
+<style>
+:root{
+  --crema:#FBF7EE; --hueso:#FFFFFF; --tierra:#0D4F96;
+  --tierra-2:#030642; --carbon:#02042E; --tinta:#1E2433;
+  --gris:#5B6272; --linea:#ECE5DC; --brasa:#A92C35;
+  --brasa-clara:#FFE2A8; --brasa-2:#8A1F28;
+  --f-titulo:'Karla',system-ui,sans-serif; --f-texto:'Karla',system-ui,sans-serif;
+}
+/* colores de su web: barra roja, cabecera crema, menú azul y pie azul noche */
+.topbar{background:#A92C35;color:#fff;letter-spacing:.08em}
+.topbar b{color:#FFE2A8;font-weight:700}
+nav{background:#FFF6E8;border-bottom:3px solid #0D4F96}
+.nav-links a,.drop-label{font-weight:700}
+.brand-logo{display:block}
+.nav-cta{background:var(--brasa)!important;border-color:var(--brasa)!important;color:#fff!important}
+.nav-cta:hover{background:var(--brasa-2)!important;border-color:var(--brasa-2)!important}
+.gg-paginas{background:#0D4F96}
+.gg-paginas a{color:#fff}
+.hero h1{font-weight:800;letter-spacing:-.01em;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.hero h1 em{display:block;font-style:normal;font-weight:500;color:#fff;letter-spacing:.01em;font-size:.42em;margin-top:.55em;opacity:.95}
+.gg-mitad-txt b,.gg-baldosa-txt b,.gg-bloque-cab h2,.gg-listado-cab h1,.gg-relacionados h2{font-weight:800;letter-spacing:-.01em}
+.gg-ficha h1{font-weight:800;line-height:1.08}
+.gg-prenda-foto{background:#fff}
+.gg-ficha-foto{background:#fff}
+.gg-variante-bola{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.gg-variante[disabled]{opacity:.45;text-decoration:line-through}
+.gg-prenda-etq{background:var(--brasa);color:#fff}
+/* cabecera con su foto y botones a la DERECHA */
+.hero-min{min-height:calc(100vh - 150px);min-height:calc(100svh - 150px)}
+@media(min-width:901px){.hero-content-min{padding-bottom:84px}}
+.hero-overlay-min{background:linear-gradient(180deg,rgba(3,6,66,0) 0%,rgba(3,6,66,.05) 38%,rgba(3,6,66,.78) 100%)}
+.hero-content-min{width:100%;max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero-content-min h1{margin-bottom:0;max-width:16ch}
+.hero-min .quick-actions{justify-content:flex-end;flex-wrap:nowrap;margin-left:auto}
+@media(max-width:900px){.hero-content-min{flex-direction:column;align-items:stretch;gap:22px}.hero-min .quick-actions{flex-wrap:wrap}}
+@media(max-width:600px){.gg-prenda-nombre{font-size:15px;line-height:1.28}.gg-prenda-precio{font-size:14px}.hero h1{font-size:clamp(32px,9.5vw,42px)}}
+.gg-mitades{display:none}
+/* bloques propios de la portada */
+.mg-caja{max-width:1320px;margin:44px auto 0;padding:0 20px}
+.mg-caja h2{font-family:var(--f-titulo);font-weight:800;font-size:clamp(22px,3vw,32px);margin:0 0 6px;color:var(--tinta)}
+.mg-caja>p{color:var(--gris);margin:0 0 18px;font-size:15px}
+.mg-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mg-tarjeta{display:flex;gap:18px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:18px;background:#fff;color:var(--tinta)}
+.mg-tarjeta:hover{border-color:#0D4F96}
+.mg-tarjeta img{width:120px;height:120px;object-fit:contain;flex:none}
+.mg-tarjeta b{font-family:var(--f-titulo);font-size:19px;display:block;margin-bottom:6px}
+.mg-tarjeta span{font-size:14px;color:var(--gris);display:block;line-height:1.45}
+.mg-gotas{display:flex!important;flex-wrap:wrap;gap:5px;margin-top:10px}
+.mg-gotas i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media(max-width:800px){.mg-dos{grid-template-columns:1fr}.mg-tarjeta img{width:88px;height:88px}}
+.mg-imprime{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:16px;overflow:hidden;background:#030642;color:#fff}
+.mg-imprime img{width:100%;height:100%;object-fit:cover;display:block}
+.mg-imprime div{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mg-imprime small{letter-spacing:.16em;text-transform:uppercase;color:#FFE2A8;font-weight:700;font-size:12px}
+.mg-imprime h2{color:#fff;margin:0}
+.mg-imprime p{margin:0;color:#DCE3F2;line-height:1.55}
+.mg-imprime .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:800px){.mg-imprime{grid-template-columns:1fr}.mg-imprime div{padding:24px 20px}}
+.mg-ayuda{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#FFF6E8;border:1px solid #F1E2C6;border-radius:14px;padding:22px 24px}
+.mg-ayuda b{font-family:var(--f-titulo);font-size:20px;display:block}
+.mg-ayuda span{color:var(--gris);font-size:15px}
+.mg-ayuda a{background:#199F4B;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;white-space:nowrap}
+/* página Cómo comprar */
+.mg-info{max-width:920px;padding:10px 0 60px}
+.mg-info h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(30px,4.2vw,46px);margin:0 0 10px}
+.mg-info>p{font-size:17px;color:var(--gris);line-height:1.55;margin:0 0 26px}
+.mg-info section{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px 24px;margin:0 0 16px;scroll-margin-top:120px}
+.mg-info h2{font-family:var(--f-titulo);font-size:21px;font-weight:800;margin:0 0 10px;color:#0D4F96}
+.mg-info ul{margin:0;padding-left:20px;line-height:1.65}
+.mg-info p{line-height:1.6;margin:8px 0 0}
+.mg-pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mg-pagos span{border:1px solid var(--linea);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;background:#FBF7EE}
+.mg-horario{border-collapse:collapse;margin-top:10px;font-size:15px}
+.mg-horario td{padding:5px 18px 5px 0;border-bottom:1px solid var(--linea)}
+/* barra del envío gratis y el regalo en el carrito */
+.mg-envio{margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#FFF6E8;font-size:14px;border:1px solid #F1E2C6}
+.mg-envio-barra{height:8px;border-radius:99px;background:#F1E2C6;margin-top:8px;overflow:hidden}
+.mg-envio-barra i{display:block;height:100%;background:#A92C35;border-radius:99px;transition:width .4s}
+@media(max-width:600px){.gg-cesta-tabla{display:block;max-width:100%;overflow-x:auto;font-size:14px}.gg-cesta-tabla th{font-size:10px;letter-spacing:.04em;white-space:nowrap}.gg-cesta-tabla td,.gg-cesta-tabla th{padding:10px 6px}.gg-cesta-tabla td:nth-child(n+3){white-space:nowrap}.gg-cesta-tabla th:nth-child(2),.gg-cesta-tabla td:nth-child(2){display:none}.gg-cesta-tabla img{width:44px;height:auto}.gg-cesta-prod{gap:8px}.gg-cesta-prod b{font-size:14px;line-height:1.3;font-family:var(--f-texto)}.gg-cesta-quitar{font-size:0!important;padding:6px!important}.gg-cesta-quitar::after{content:"×";font-size:22px;line-height:1}}
+/* pie en el azul noche de su web */
+footer{background:#030642}
+.foot-legal,.foot-bottom{border-color:rgba(255,255,255,.12)}
+@media(max-width:600px){.topbar{letter-spacing:.03em;font-size:10.5px}}
+@media(max-width:600px){.topbar span:nth-child(3){display:none}}
+
+@media (max-width: 768px){ .hero{ min-height: auto; height: auto; align-items: flex-start; } .hero-min{ min-height: 62vh; } }
+</style>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;padding:8px 0 64px;align-items:start}
+.ct-ante{letter-spacing:.16em;text-transform:uppercase;color:#A92C35;font-weight:700;font-size:12px}
+.ct h1{font-family:var(--f-titulo);font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.03;margin:8px 0 12px}
+.ct-intro{font-size:17px;color:var(--gris);line-height:1.55;margin:0 0 22px}
+.ct-paso{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px 22px;margin:0 0 14px}
+.ct-paso h2{font-family:var(--f-titulo);font-size:19px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.ct-paso h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0D4F96;color:#fff;font-size:15px}
+.ct-tipos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct-tipo{font:inherit;text-align:left;border:2px solid var(--linea);border-radius:12px;background:#FBF7EE;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--tinta)}
+.ct-tipo b{font-size:16px}
+.ct-tipo span{font-size:13.5px;color:var(--gris);line-height:1.4}
+.ct-tipo em{font-style:normal;font-weight:800;color:#A92C35}
+.ct-tipo s{color:var(--gris);font-weight:400;margin-left:4px}
+.ct-tipo[aria-checked="true"]{border-color:#0D4F96;background:#fff;box-shadow:0 0 0 3px rgba(13,79,150,.12)}
+.ct-subidas{display:flex;flex-wrap:wrap;gap:10px}
+.ct-subir{display:inline-flex;align-items:center;gap:8px;border:2px dashed #0D4F96;color:#0D4F96;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:#F3F7FC}
+.ct-subir:hover,.ct-subir:focus-within{background:#E6EEF8}
+.ct-subir.hecho{border-style:solid;background:#EAF6EE;border-color:#199F4B;color:#127A39}
+.ct-ajustes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.ct-ajuste{display:inline-flex;border:1px solid var(--linea);border-radius:999px;overflow:hidden}
+.ct-ajuste button{font:inherit;font-size:14px;border:0;background:#fff;padding:8px 14px;cursor:pointer}
+.ct-ajuste button[aria-pressed="true"]{background:#0D4F96;color:#fff}
+.ct-zoom{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.ct-centrar{font:inherit;font-size:14px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ct-nota{font-size:13.5px;color:var(--gris);margin:10px 0 0;line-height:1.45}
+.ct-cuantas{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ct-total small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.ct-total b{font-family:var(--f-titulo);font-size:28px;font-weight:800}
+.ct-anadir{margin-top:14px;width:100%}
+.ct-anadir[disabled]{opacity:.5;cursor:not-allowed}
+.ct-aviso{font-size:14px;margin:8px 0 0;min-height:1.2em}
+.ct-baraja{border:1px solid #F1E2C6;background:#FFF6E8;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.ct-baraja span{color:var(--gris);font-size:14.5px;line-height:1.45}
+.ct-baraja a{align-self:flex-start;margin-top:6px;background:#199F4B;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700}
+.ct-vista{position:sticky;top:110px}
+.ct-mesa{background:radial-gradient(circle at 50% 35%,#13207A 0%,#030642 70%);border-radius:20px;padding:44px 20px;display:grid;place-items:center}
+.ct-carta{position:relative;width:min(300px,70vw);aspect-ratio:63/88;border-radius:5.5%/4%;background:#fff;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);touch-action:none;cursor:grab}
+.ct-carta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;transform-origin:50% 50%}
+.ct-carta.contain img{object-fit:contain}
+.ct-vacio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;color:#0D4F96;background:repeating-linear-gradient(45deg,#FBF7EE 0 12px,#FFF6E8 12px 24px)}
+.ct-vacio b{font-family:var(--f-titulo);font-size:20px}
+.ct-vacio span{font-size:13px;color:var(--gris)}
+.ct-dorso-bici{position:absolute;inset:0;display:grid;place-items:center;background:#fff;padding:7%}
+.ct-dorso-bici span{width:100%;height:100%;display:grid;place-items:center;text-align:center;border-radius:4%;color:#fff;font-weight:700;font-size:15px;padding:12px;background:repeating-linear-gradient(45deg,#B3262F 0 6px,#C9343D 6px 12px)}
+.ct-segura{position:absolute;inset:6%;border:1.5px dashed rgba(169,44,53,.75);border-radius:4%;pointer-events:none}
+.ct-caras{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.ct-caras button{font:inherit;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700}
+.ct-caras button[aria-selected="true"]{background:#0D4F96;color:#fff;border-color:#0D4F96}
+.ct-medida{text-align:center;font-size:13px;color:var(--gris);margin:10px auto 0;max-width:380px;line-height:1.45}
+@media(max-width:900px){.ct{grid-template-columns:1fr;gap:24px}.ct-vista{position:static;order:-1}.ct-mesa{padding:26px 16px}.ct-carta{width:min(230px,62vw)}}
+@media(max-width:520px){.ct-tipos{grid-template-columns:1fr}.ct-paso{padding:16px}}
+.ct [hidden]{display:none!important}
+
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var raiz = document.querySelector('.ct'); if (!raiz) return;
+  var PRECIO = { '1': 1.90, '2': 2.50 }, MINIMO = 10, CLAVE = 'cesta-magilandia';
+  var tipo = '1', lado = 'cara';
+  var caras = { cara: null, dorso: null };   // {src, nombre, ajuste, zoom, x, y}
+  var carta = raiz.querySelector('[data-carta]'), img = raiz.querySelector('[data-carta-img]');
+  var vacio = raiz.querySelector('[data-vacio]'), dorsoBici = raiz.querySelector('[data-dorso-bici]');
+  var ajustes = raiz.querySelector('[data-ajustes]'), zoom = raiz.querySelector('[data-zoom]');
+  var cant = raiz.querySelector('[data-ct-cant]'), total = raiz.querySelector('[data-ct-total]');
+  var anadir = raiz.querySelector('[data-ct-anadir]'), aviso = raiz.querySelector('[data-ct-aviso]');
+  function eur(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function todos(sel) { return Array.prototype.slice.call(raiz.querySelectorAll(sel)); }
+
+  function pinta() {
+    var c = caras[lado];
+    var bici = (lado === 'dorso' && tipo === '1');
+    dorsoBici.hidden = !bici;
+    if (c && !bici) {
+      img.src = c.src; img.hidden = false; vacio.hidden = true;
+      carta.classList.toggle('contain', c.ajuste === 'contain');
+      img.style.transform = 'translate(' + c.x + '%,' + c.y + '%) scale(' + (c.zoom / 100) + ')';
+      ajustes.hidden = false; zoom.value = c.zoom;
+      todos('[data-ajuste]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ajuste === c.ajuste ? 'true' : 'false'); });
+    } else {
+      img.hidden = true; vacio.hidden = bici; ajustes.hidden = true;
+      vacio.querySelector('b').textContent = lado === 'cara' ? 'Tu diseño aquí' : 'Tu dorso aquí';
+    }
+    var n = Math.max(MINIMO, parseInt(cant.value, 10) || MINIMO);
+    total.textContent = eur(n * PRECIO[tipo]);
+    var listo = caras.cara && (tipo === '1' || caras.dorso);
+    anadir.disabled = !listo;
+    if (!listo && !aviso.dataset.ok) aviso.textContent = !caras.cara ? 'Sube el diseño de la cara para añadirlas al carrito.' : 'Falta el diseño del dorso.';
+  }
+
+  todos('[data-tipo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tipo = b.dataset.tipo;
+      todos('[data-tipo]').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+      todos('[data-solo-dos]').forEach(function (x) { x.hidden = tipo !== '2'; });
+      delete aviso.dataset.ok; pinta();
+    });
+  });
+  todos('[data-lado]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lado = b.dataset.lado;
+      todos('[data-lado]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      pinta();
+    });
+  });
+  todos('[data-archivo]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { aviso.textContent = 'Ese archivo no es una imagen (PNG o JPG).'; return; }
+      var r = new FileReader();
+      r.onload = function () {
+        var cual = inp.dataset.archivo;
+        caras[cual] = { src: r.result, nombre: f.name, ajuste: 'cover', zoom: 100, x: 0, y: 0 };
+        var etq = raiz.querySelector('[data-subir-txt="' + cual + '"]');
+        etq.textContent = (cual === 'cara' ? 'Cara: ' : 'Dorso: ') + f.name;
+        etq.parentNode.classList.add('hecho');
+        lado = cual;
+        todos('[data-lado]').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.lado === cual ? 'true' : 'false'); });
+        delete aviso.dataset.ok; aviso.textContent = ''; pinta();
+      };
+      r.readAsDataURL(f);
+    });
+  });
+  todos('[data-ajuste]').forEach(function (b) {
+    b.addEventListener('click', function () { var c = caras[lado]; if (!c) return; c.ajuste = b.dataset.ajuste; pinta(); });
+  });
+  zoom.addEventListener('input', function () { var c = caras[lado]; if (!c) return; c.zoom = +zoom.value; pinta(); });
+  raiz.querySelector('[data-centrar]').addEventListener('click', function () { var c = caras[lado]; if (!c) return; c.x = 0; c.y = 0; c.zoom = 100; pinta(); });
+
+  // arrastrar el diseño sobre la carta
+  var arrastre = null;
+  carta.addEventListener('pointerdown', function (e) {
+    var c = caras[lado]; if (!c || img.hidden) return;
+    arrastre = { x: e.clientX, y: e.clientY, cx: c.x, cy: c.y }; carta.setPointerCapture(e.pointerId); carta.style.cursor = 'grabbing';
+  });
+  carta.addEventListener('pointermove', function (e) {
+    if (!arrastre) return; var c = caras[lado], r = carta.getBoundingClientRect();
+    c.x = Math.max(-60, Math.min(60, arrastre.cx + (e.clientX - arrastre.x) / r.width * 100));
+    c.y = Math.max(-60, Math.min(60, arrastre.cy + (e.clientY - arrastre.y) / r.height * 100));
+    pinta();
+  });
+  function suelta() { arrastre = null; carta.style.cursor = ''; }
+  carta.addEventListener('pointerup', suelta); carta.addEventListener('pointercancel', suelta);
+
+  raiz.querySelector('[data-ct-menos]').addEventListener('click', function () { cant.value = Math.max(MINIMO, (parseInt(cant.value, 10) || MINIMO) - 1); pinta(); });
+  raiz.querySelector('[data-ct-mas]').addEventListener('click', function () { cant.value = Math.min(999, (parseInt(cant.value, 10) || MINIMO) + 1); pinta(); });
+  cant.addEventListener('change', function () { cant.value = Math.min(999, Math.max(MINIMO, parseInt(cant.value, 10) || MINIMO)); pinta(); });
+
+  anadir.addEventListener('click', function () {
+    if (anadir.disabled) return;
+    var n = Math.max(MINIMO, parseInt(cant.value, 10) || MINIMO);
+    var archivos = caras.cara.nombre + (tipo === '2' ? ' + ' + caras.dorso.nombre : '');
+    var item = { id: 'cartas-' + tipo + '::' + archivos, nombre: 'Carta Bicycle impresa a ' + (tipo === '1' ? '1 cara' : '2 caras') + ' · diseño propio: ' + archivos,
+                 img: 'assets/impresion.webp', precio: PRECIO[tipo].toFixed(2).replace('.', ','), cant: n };
+    var c; try { c = JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch (e) { c = []; }
+    var ya = c.filter(function (x) { return x.id === item.id; })[0];
+    if (ya) ya.cant += n; else c.push(item);
+    try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch (e) {}
+    var tot = c.reduce(function (a, x) { return a + x.cant; }, 0);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cesta-n]'), function (el) { el.textContent = tot; el.removeAttribute('hidden'); });
+    aviso.dataset.ok = '1';
+    aviso.innerHTML = n + ' cartas añadidas al carrito. <a href="cesta.html" style="text-decoration:underline">Ver el carrito</a>';
+  });
+  pinta();
+});
+
+</script>
+<script>(function(){function c(){var s=document.createElement('script');s.src='https://gg-vistas.ggelcano.workers.dev/v.js';s.async=true;document.head.appendChild(s)}if(document.readyState==='complete')c();else addEventListener('load',c)})();</script>
+</head>
+<body>
+<a class="gg-saltar" href="#gg-contenido">Ir al contenido</a>
+<div class="topbar"><span>Envío <b>gratis</b> desde 65 €</span><span>Envíos en <b>24-48 h</b></span><span>¿Dudas? Llámanos <b>641 35 10 39</b></span></div>
+<div class="gg-paginas"><div class="gg-paginas-in"><a href="como-comprar.html">Cómo comprar</a><a href="como-comprar.html#tienda">Tienda física</a><a href="cartas.html">Cartas personalizadas</a><a href="https://www.magilandia.es/mercadillo-magico/" target="_blank" rel="noopener">Mercadillo Mágico</a></div></div>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-magilandia.webp" alt="Logotipo de Magilandia" class="brand-logo" style="height:56px;width:auto">
+      
+    </a>
+    <div class="nav-links">
+      <div class="dropdown">
+        <a href="tienda.html" class="drop-label">Trucos de magia</a>
+        <div class="drop-panel"><a href="tienda.html#cartomagia">Cartomagia</a><a href="tienda.html#mentalismo">Mentalismo</a><a href="tienda.html#monedas">Magia con monedas</a><a href="tienda.html#cerca">Magia de cerca</a><a href="tienda.html#salon">Salón y escenario</a><a href="tienda.html#ninos">Magia para niños</a><a href="tienda.html#accesorios">Accesorios</a></div>
+      </div>
+<div class="dropdown">
+        <a href="tienda.html#barajas" class="drop-label">Barajas</a>
+        <div class="drop-panel"><a href="tienda.html#barajas" class="drop-todo">Todo Barajas</a><a href="tienda.html#colores">Barajas por colores</a><a href="cartas.html">Cartas personalizadas</a></div>
+      </div>
+<a href="tienda.html#libros" class="">Libros</a>
+<a href="tienda.html#exclusivos" class="">Exclusivos</a>
+<a href="tienda.html#novedades" class="">Novedades</a>
+
+      <button type="button" class="gg-nav-icono" id="ggBuscarBtn" aria-controls="ggBuscador" aria-expanded="false" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+    </div>
+    <a class="gg-nav-cesta" href="cesta.html">Carrito<b class="gg-cesta-n" data-cesta-n hidden>0</b></a>
+    <a href="cartas.html" class="nav-cta">Imprime tus cartas</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="gg-search-bar" id="ggBuscador" hidden>
+    <div class="gg-search-inner"><form class="gg-buscador" action="tienda.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar en la tienda" aria-label="Buscar"><button type="submit">Buscar</button></form></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose" aria-label="Cerrar menú">&times;</button>
+  <div class="mm-group"><div class="mm-group-title">Trucos de magia</div><div class="mm-sub"><a href="tienda.html#cartomagia">Cartomagia</a><a href="tienda.html#mentalismo">Mentalismo</a><a href="tienda.html#monedas">Magia con monedas</a><a href="tienda.html#cerca">Magia de cerca</a><a href="tienda.html#salon">Salón y escenario</a><a href="tienda.html#ninos">Magia para niños</a><a href="tienda.html#accesorios">Accesorios</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Barajas</div><div class="mm-sub"><a href="tienda.html#barajas">Todo Barajas</a><a href="tienda.html#colores">Barajas por colores</a><a href="cartas.html">Cartas personalizadas</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Libros</div><div class="mm-sub"><a href="tienda.html#libros">Libros</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Exclusivos</div><div class="mm-sub"><a href="tienda.html#exclusivos">Exclusivos</a></div></div>
+<div class="mm-group"><div class="mm-group-title">Novedades</div><div class="mm-sub"><a href="tienda.html#novedades">Novedades</a></div></div>
+<div class="mm-group mm-group--paginas"><div class="mm-group-title">Información</div><div class="mm-sub"><a href="como-comprar.html">Cómo comprar</a><a href="como-comprar.html#tienda">Tienda física</a><a href="cartas.html">Cartas personalizadas</a><a href="https://www.magilandia.es/mercadillo-magico/" target="_blank" rel="noopener">Mercadillo Mágico</a></div></div>
+
+  <a href="cesta.html">Carrito</a>
+  <div class="mm-buscador"><form class="gg-buscador" action="tienda.html" method="get" role="search"><input type="search" name="q" placeholder="Buscar en la tienda" aria-label="Buscar"><button type="submit">Buscar</button></form></div>
+  <a href="cartas.html" class="mm-cta">Imprime tus cartas personalizadas</a>
+</div>
+
+<main id="gg-contenido" tabindex="-1" class="gg-main">
+  <div class="wrap">
+    <p class="gg-migas"><a href="index.html">Inicio</a> / Imprime tus cartas personalizadas</p>
+    <div class="ct">
+  <div class="ct-texto">
+    <small class="ct-ante">Servicio de impresión</small>
+    <h1>Imprime tus cartas personalizadas</h1>
+    <p class="ct-intro">Para magos, creadores y proyectos que necesitan convertir una idea en cartas reales. Sube tu diseño, míralo sobre la carta y elige cuántas quieres, desde 10.</p>
+
+    <section class="ct-paso">
+      <h2><span>1</span> Una cara o las dos</h2>
+      <div class="ct-tipos" role="radiogroup" aria-label="Tipo de impresión">
+        <button type="button" class="ct-tipo" role="radio" aria-checked="true" data-tipo="1">
+          <b>Impresa a 1 cara</b><span>Tu diseño en la cara. El dorso es el de la carta Bicycle.</span>
+          <em>1,90 € la carta <s>2,80 €</s></em>
+        </button>
+        <button type="button" class="ct-tipo" role="radio" aria-checked="false" data-tipo="2">
+          <b>Impresa a 2 caras</b><span>Tu diseño en la cara y otro en el dorso.</span>
+          <em>2,50 € la carta <s>3,00 €</s></em>
+        </button>
+      </div>
+    </section>
+
+    <section class="ct-paso">
+      <h2><span>2</span> Tu diseño</h2>
+      <div class="ct-subidas">
+        <label class="ct-subir"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+          <span data-subir-txt="cara">Subir el diseño de la cara</span>
+          <input type="file" accept="image/png,image/jpeg,image/webp" data-archivo="cara" hidden></label>
+        <label class="ct-subir" data-solo-dos hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+          <span data-subir-txt="dorso">Subir el diseño del dorso</span>
+          <input type="file" accept="image/png,image/jpeg,image/webp" data-archivo="dorso" hidden></label>
+      </div>
+      <div class="ct-ajustes" data-ajustes hidden>
+        <div class="ct-ajuste" role="group" aria-label="Cómo cabe el diseño">
+          <button type="button" aria-pressed="true" data-ajuste="cover">Llenar la carta</button>
+          <button type="button" aria-pressed="false" data-ajuste="contain">Que se vea entero</button>
+        </div>
+        <label class="ct-zoom">Tamaño <input type="range" min="100" max="250" value="100" data-zoom aria-label="Tamaño del diseño"></label>
+        <button type="button" class="ct-centrar" data-centrar>Centrar</button>
+      </div>
+      <p class="ct-nota">PNG o JPG. Arrastra el diseño sobre la carta para colocarlo; lo importante, dentro de la línea de puntos.</p>
+    </section>
+
+    <section class="ct-paso">
+      <h2><span>3</span> Cuántas</h2>
+      <div class="ct-cuantas">
+        <div class="gg-cant"><button type="button" data-ct-menos aria-label="Menos">&minus;</button><input type="number" min="10" max="999" value="10" data-ct-cant aria-label="Número de cartas"><button type="button" data-ct-mas aria-label="Más">+</button></div>
+        <div class="ct-total"><small>Total</small><b data-ct-total>19,00 €</b></div>
+      </div>
+      <p class="ct-nota">Mínimo 10 cartas. Envío gratis a partir de 65 €.</p>
+      <button type="button" class="btn-carrito ct-anadir" data-ct-anadir>Añadir al carrito</button>
+      <p class="ct-aviso" data-ct-aviso aria-live="polite"></p>
+    </section>
+
+    <div class="ct-baraja">
+      <b>¿Una baraja entera con tu diseño?</b>
+      <span>La baraja personalizada en papel liso calidad Cartamundi cuesta 55 €. Escríbenos y lo vemos contigo.</span>
+      <a href="https://wa.me/34641351039" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="ct-vista">
+    <div class="ct-mesa">
+      <div class="ct-carta" data-carta>
+        <img alt="Tu diseño sobre la carta" data-carta-img hidden draggable="false">
+        <div class="ct-vacio" data-vacio><b>Tu diseño aquí</b><span>Sube una imagen para verla en la carta</span></div>
+        <div class="ct-dorso-bici" data-dorso-bici hidden><span>Dorso de la carta Bicycle</span></div>
+        <i class="ct-segura" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="ct-caras" role="tablist" aria-label="Lado de la carta">
+      <button type="button" role="tab" aria-selected="true" data-lado="cara">Cara</button>
+      <button type="button" role="tab" aria-selected="false" data-lado="dorso">Dorso</button>
+    </div>
+    <p class="ct-medida">Carta Bicycle de tamaño póker. En esta muestra tu diseño se queda en tu navegador: no se envía a ningún sitio.</p>
+  </div>
+</div>
+
+  </div>
+</main>
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="brand" style="gap:12px">
+        <img src="assets/logo-magilandia.webp" alt="" style="height:40px;width:auto;height:48px;width:auto;background:#FFF6E8;border-radius:8px;padding:4px 8px">
+        <span class="brand-text"><b style="font-family:var(--f-titulo);font-size:22px;color:var(--crema)">Magilandia</b><small style="font-size:9px;letter-spacing:.32em;color:var(--brasa-clara);text-transform:uppercase">Tienda de magia</small></span>
+      </div>
+      <p>Tienda de magia online y física en Dos Hermanas: trucos, barajas, libros y accesorios para quien empieza y para el mago profesional.</p>
+    </div>
+    <div class="foot-col"><p class="pie-titulo">Tienda</p><ul><li><a href="tienda.html">Toda la tienda</a></li><li><a href="tienda.html#novedades">Novedades</a></li><li><a href="tienda.html#exclusivos">Exclusivos</a></li><li><a href="cartas.html">Cartas personalizadas</a></li><li><a href="cesta.html">Carrito</a></li></ul></div>
+<div class="foot-col"><p class="pie-titulo">Magilandia</p><ul><li><a href="como-comprar.html">Cómo comprar</a></li><li><a href="como-comprar.html#envios">Envíos</a></li><li><a href="como-comprar.html#devoluciones">Devoluciones</a></li><li><a href="como-comprar.html#tienda">Tienda física y horario</a></li><li><a href="https://www.instagram.com/magilandia.es/">Instagram</a></li><li><a href="https://www.youtube.com/@magilandiaes">YouTube</a></li></ul></div>
+<div class="foot-col"><p class="pie-titulo">Contacto</p><ul><li><a href="tel:+34641351039">Tel. y WhatsApp 641 35 10 39</a></li><li><a href="tel:+34954720198">Tienda 95 472 01 98</a></li><li><a href="mailto:info@magilandia.es">info@magilandia.es</a></li></ul></div>
+
+  </div>
+  <div class="foot-legal"><span class="foot-legal-tit">Información legal</span><div class="foot-legal-menu"><ul><li><a href="https://www.magilandia.es/content/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a></li><li><a href="https://www.magilandia.es/content/politica-de-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></li><li><a href="https://www.magilandia.es/content/politica-de-cookies.html" target="_blank" rel="noopener">Política de cookies</a></li></ul></div></div>
+  <div class="foot-bottom">
+    <span>&copy; <span id="year"></span> Magilandia · C. Miguel de Unamuno, 1 · 41701 Dos Hermanas (Sevilla)</span>
+    <span>Dos Hermanas, Sevilla</span>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/34641351039" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.4 2 7.7L.3 31.6l8.1-2.1c2.2 1.2 4.8 1.9 7.6 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.5 0-4.8-.7-6.8-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5c-1.3-2-2-4.4-2-6.9C2.9 8.8 8.8 2.9 16 2.9S29.1 8.8 29.1 16 23.2 28.9 16 28.9zm7.2-9.7c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.2 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+
+<div class="gg-demo-cinta" aria-hidden="true">Muestra de estilo de G&amp;G Elcano para Magilandia · 315 de sus más de 1.000 productos · precios de magilandia.es a 5 de diciembre de 2026 · el carrito no cobra</div>
+<script src="assets/tienda.js"></script>
+<script src="assets/magilandia.js"></script>
+</body>
+</html>
