@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('gg-quieto')==='1')document.documentElement.classList.add('quieto')}catch(e){}</script>
 <link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="assets/tp.css">
 <style>
 :root{
@@ -90,11 +91,12 @@
 </section>
 <section class="pieza pieza-html" id="pieza"><div class="sec"><div class="wrap">
 <div class="sec-cab"><h2 id="t-pieza">Monta tu pedido</h2><p class="pieza-desde">La lata, de 2 € a <strong>1,85 €</strong></p></div>
-<p class="sec-sub">Elige cuántas latas quieres de cada sabor. Con 2 cajas de 24 del mismo sabor pagas un 4% menos y con 3 cajas, un 7,5% menos.</p>
+<p class="sec-sub">Pide las cajas de 24 que quieras de cada sabor, sin límite. Con 2 cajas del mismo sabor pagas un 4% menos y con 3 o más, un 7,5% menos.</p>
 <div class="tp-caja">
-  <ul class="tp-sabores"><li class="tp-sabor" data-i="0"><p class="tp-sabor-n"><i class="tp-bola tp-maracuya" aria-hidden="true"></i>Maracuyá</p><div class="tp-formatos" role="group" aria-label="Cuántas latas de Maracuyá"><button type="button" data-f="-1" aria-pressed="true" class="on"><b>Nada</b></button><button type="button" data-f="0" aria-pressed="false"><b>3 latas</b><span>6 €</span></button><button type="button" data-f="1" aria-pressed="false"><b>6 latas</b><span>12 €</span></button><button type="button" data-f="2" aria-pressed="false"><b>24 latas</b><span>48 €</span></button><button type="button" data-f="3" aria-pressed="false"><b>48 latas</b><span>92,16 €</span></button><button type="button" data-f="4" aria-pressed="false"><b>72 latas</b><span>133,20 €</span></button></div></li><li class="tp-sabor" data-i="1"><p class="tp-sabor-n"><i class="tp-bola tp-limon-menta" aria-hidden="true"></i>Limón y menta</p><div class="tp-formatos" role="group" aria-label="Cuántas latas de Limón y menta"><button type="button" data-f="-1" aria-pressed="true" class="on"><b>Nada</b></button><button type="button" data-f="0" aria-pressed="false"><b>3 latas</b><span>6 €</span></button><button type="button" data-f="1" aria-pressed="false"><b>6 latas</b><span>12 €</span></button><button type="button" data-f="2" aria-pressed="false"><b>24 latas</b><span>48 €</span></button><button type="button" data-f="3" aria-pressed="false"><b>48 latas</b><span>92,16 €</span></button><button type="button" data-f="4" aria-pressed="false"><b>72 latas</b><span>133,20 €</span></button></div></li><li class="tp-sabor" data-i="2"><p class="tp-sabor-n"><i class="tp-bola tp-mix" aria-hidden="true"></i>Mix de los dos</p><div class="tp-formatos" role="group" aria-label="Cuántas latas de Mix de los dos"><button type="button" data-f="-1" aria-pressed="true" class="on"><b>Nada</b></button><button type="button" data-f="0" aria-pressed="false"><b>3 latas</b><span>6 €</span></button><button type="button" data-f="1" aria-pressed="false"><b>6 latas</b><span>12 €</span></button><button type="button" data-f="2" aria-pressed="false"><b>24 latas</b><span>48 €</span></button><button type="button" data-f="3" aria-pressed="false"><b>48 latas</b><span>92,16 €</span></button><button type="button" data-f="4" aria-pressed="false"><b>72 latas</b><span>133,20 €</span></button></div></li></ul>
+  <ul class="tp-sabores"><li class="tp-sabor" data-i="0"><img src="assets/p/maracuya.webp" alt="" width="72" height="72" loading="lazy"><div class="tp-sabor-c"><p class="tp-sabor-n">Maracuyá</p><p class="tp-sabor-p" data-tp-precio></p><div class="tp-prueba" role="group" aria-label="Probar Maracuyá en pack pequeño"><span>Para probar:</span><button type="button" data-pack="3" aria-pressed="false">3 latas · 6 €</button><button type="button" data-pack="6" aria-pressed="false">6 latas · 12 €</button></div></div><div class="tp-paso" role="group" aria-label="Cajas de 24 de Maracuyá"><button type="button" data-menos aria-label="Una caja menos de Maracuyá">−</button><output data-tp-cajas>0</output><button type="button" data-mas aria-label="Una caja más de Maracuyá">+</button><small>cajas de 24</small></div></li><li class="tp-sabor" data-i="1"><img src="assets/p/limon-menta.webp" alt="" width="72" height="72" loading="lazy"><div class="tp-sabor-c"><p class="tp-sabor-n">Limón y menta</p><p class="tp-sabor-p" data-tp-precio></p><div class="tp-prueba" role="group" aria-label="Probar Limón y menta en pack pequeño"><span>Para probar:</span><button type="button" data-pack="3" aria-pressed="false">3 latas · 6 €</button><button type="button" data-pack="6" aria-pressed="false">6 latas · 12 €</button></div></div><div class="tp-paso" role="group" aria-label="Cajas de 24 de Limón y menta"><button type="button" data-menos aria-label="Una caja menos de Limón y menta">−</button><output data-tp-cajas>0</output><button type="button" data-mas aria-label="Una caja más de Limón y menta">+</button><small>cajas de 24</small></div></li><li class="tp-sabor" data-i="2"><img src="assets/p/mix.webp" alt="" width="72" height="72" loading="lazy"><div class="tp-sabor-c"><p class="tp-sabor-n">Mix de los dos</p><p class="tp-sabor-p" data-tp-precio></p><div class="tp-prueba" role="group" aria-label="Probar Mix de los dos en pack pequeño"><span>Para probar:</span><button type="button" data-pack="3" aria-pressed="false">3 latas · 6 €</button><button type="button" data-pack="6" aria-pressed="false">6 latas · 12 €</button></div></div><div class="tp-paso" role="group" aria-label="Cajas de 24 de Mix de los dos"><button type="button" data-menos aria-label="Una caja menos de Mix de los dos">−</button><output data-tp-cajas>0</output><button type="button" data-mas aria-label="Una caja más de Mix de los dos">+</button><small>cajas de 24</small></div></li></ul>
   <div class="tp-nevera">
-    <div class="tp-latas" data-tp-latas aria-hidden="true"></div>
+    <p class="tp-res-t">Tu pedido</p>
+    <ul class="tp-resumen" data-tp-resumen aria-live="polite"></ul>
     <div class="tp-total">
       <dl><div><dt>Latas</dt><dd data-tp-n>0</dd></div><div><dt>Sale la lata a</dt><dd data-tp-lata>0 €</dd></div><div><dt>Te ahorras</dt><dd data-tp-ahorro>0 €</dd></div></dl>
       <p class="tp-importe"><span>Total</span><strong data-tp-total>0 €</strong></p>
@@ -120,7 +122,7 @@
     <ul class="tp-lista" data-tp-lista></ul>
     <button type="button" class="enlace tp-mas" data-tp-mas hidden>Ver más sitios</button>
   </div>
-  <figure class="tp-plano"><div data-tp-plano></div><figcaption>Cada punto es un sitio con TéPone (Barcelona ciudad). Toca uno para verlo.</figcaption></figure>
+  <figure class="tp-plano"><div data-tp-plano class="tp-mapa" role="region" aria-label="Mapa de los sitios con TéPone"></div><figcaption>Cada punto es un sitio con TéPone. Toca uno para verlo, o acerca y aleja el mapa.</figcaption></figure>
 </div>
 </div></section><section class="anillo" id="colecciones" aria-labelledby="t-anillo">
   <div class="wrap an-cab">
@@ -181,6 +183,6 @@
 <div class="aviso" data-aviso role="status" aria-live="polite" hidden></div>
 
 <div class="cinta-demo" aria-hidden="true">Muestra de G&amp;G Elcano para TéPone · productos, fotos y precios de tepone.es (13 de diciembre de 2026) · la cesta no cobra</div>
-<script src="assets/v2.js"></script><script src="assets/piezas.js"></script><script src="assets/configurador.js"></script><script src="assets/tp-datos.js"></script><script src="assets/tp.js"></script>
+<script src="assets/v2.js"></script><script src="assets/piezas.js"></script><script src="assets/configurador.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="assets/tp-datos.js"></script><script src="assets/tp.js"></script>
 </body>
 </html>

@@ -35,44 +35,58 @@
     rotular();
   }
 
-  // ---------- monta tu pedido ----------
+  // ---------- monta tu pedido: cajas de 24 sin tope + pack pequeño para probar ----------
   const caja = $('.tp-caja');
   if (caja) {
-    const S = TP.sabores, sel = [2, 1, -1];
-    const latas = $('[data-tp-latas]', caja), boton = $('[data-tp-add]', caja);
-    const lata = s => `<i class="tp-lata tp-${s}"></i>`;
+    const S = TP.sabores, CAJA = 48;
+    const dto = n => (n >= 3 ? 0.075 : n === 2 ? 0.04 : 0);
+    const precioCajas = n => Math.round(CAJA * n * (1 - dto(n)) * 100) / 100;
+    const est = S.map(() => ({ cajas: 0, pack: 0 }));
+    const resumen = $('[data-tp-resumen]', caja), boton = $('[data-tp-add]', caja);
     const pintar = () => {
-      let n = 0, total = 0, sinDto = 0, grupos = '';
+      let n = 0, total = 0, sinDto = 0, filas = '';
       S.forEach((s, i) => {
-        const f = sel[i] >= 0 ? s.f[sel[i]] : null;
-        $$(`.tp-sabor[data-i="${i}"] button`, caja).forEach(b => { const on = +b.dataset.f === sel[i]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-        if (!f) return;
-        n += f.latas; total += f.p; sinDto += f.cajas > 1 ? s.f[2].p * f.cajas : f.p;
-        let fila = '';
-        for (let k = 0; k < f.latas; k++) fila += lata(s.slug === 'mix' ? 'mix' : s.slug);
-        grupos += `<div class="tp-grupo"><p><strong>${esc(s.corto)}</strong><span>${f.latas} latas</span></p><div class="tp-fila">${fila}</div></div>`;
+        const e = est[i], li = $(`.tp-sabor[data-i="${i}"]`, caja);
+        $('[data-tp-cajas]', li).textContent = e.cajas;
+        $('[data-menos]', li).disabled = !e.cajas;
+        $$('[data-pack]', li).forEach(b => { const on = +b.dataset.pack === e.pack; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        const d = dto(e.cajas);
+        $('[data-tp-precio]', li).textContent = e.cajas ? `${eur(precioCajas(e.cajas))} · la lata a ${eur(CAJA * (1 - d) / 24)}${d ? ` (${String(d * 100).replace('.', ',')}% menos)` : ''}` : '48 € la caja de 24';
+        li.classList.toggle('lleno', !!(e.cajas || e.pack));
+        if (e.cajas) {
+          const p = precioCajas(e.cajas); n += e.cajas * 24; total += p; sinDto += CAJA * e.cajas;
+          filas += `<li><span>${esc(s.corto)} · ${e.cajas} ${e.cajas === 1 ? 'caja' : 'cajas'} (${e.cajas * 24} latas)</span><b>${eur(p)}</b></li>`;
+        }
+        if (e.pack) {
+          const p = e.pack * 2; n += e.pack; total += p; sinDto += p;
+          filas += `<li><span>${esc(s.corto)} · pack de ${e.pack} latas</span><b>${eur(p)}</b></li>`;
+        }
       });
-      latas.innerHTML = grupos || '<p class="tp-vacio">Elige un sabor y verás cómo se llena.</p>';
+      resumen.innerHTML = filas || '<li class="tp-vacio">Aún no has elegido nada. Suma cajas con el + de cada sabor.</li>';
       $('[data-tp-n]', caja).textContent = n;
       $('[data-tp-lata]', caja).textContent = n ? eur(total / n) : eur(0);
       $('[data-tp-ahorro]', caja).textContent = eur(sinDto - total);
       $('[data-tp-total]', caja).textContent = eur(total);
-      // lo que ganas con la siguiente caja, con sus precios
-      const i = sel.findIndex((k, j) => k >= 0 && S[j].f[k].cajas >= 1 && S[j].f[k].cajas < 3);
+      const i = est.findIndex(e => e.cajas === 1 || e.cajas === 2);
       let pista = '';
       if (i >= 0) {
-        const s = S[i], c = s.f[sel[i]].cajas, sig = s.f[sel[i] + 1];
-        pista = `Con ${c === 1 ? 'una segunda' : 'una tercera'} caja de ${s.corto.toLowerCase()} la lata baja a ${eur(sig.p / sig.latas)} y te ahorras ${eur(s.f[2].p * sig.cajas - sig.p)}.`;
+        const c = est[i].cajas, sig = c + 1;
+        pista = `Con ${c === 1 ? 'una segunda' : 'una tercera'} caja de ${S[i].corto.toLowerCase()} la lata baja a ${eur(CAJA * (1 - dto(sig)) / 24)} y te ahorras ${eur(CAJA * sig - precioCajas(sig))}.`;
       }
       $('[data-tp-pista]', caja).textContent = pista;
       boton.disabled = !n;
     };
-    $$('.tp-sabor button', caja).forEach(b => b.addEventListener('click', () => { sel[+b.closest('.tp-sabor').dataset.i] = +b.dataset.f; pintar(); }));
+    $$('.tp-sabor', caja).forEach(li => {
+      const e = est[+li.dataset.i];
+      $('[data-mas]', li).addEventListener('click', () => { e.cajas++; pintar(); });
+      $('[data-menos]', li).addEventListener('click', () => { e.cajas = Math.max(0, e.cajas - 1); pintar(); });
+      $$('[data-pack]', li).forEach(b => b.addEventListener('click', () => { const v = +b.dataset.pack; e.pack = e.pack === v ? 0 : v; pintar(); }));
+    });
     boton.addEventListener('click', () => {
       S.forEach((s, i) => {
-        if (sel[i] < 0) return;
-        const f = s.f[sel[i]];
-        add({ id: `${s.slug}::${f.n}`, nombre: `${s.nombre} · ${f.n}`, img: s.img, precio: txtPrecio(f.p), cant: 1 }, latas);
+        const e = est[i];
+        if (e.cajas) add({ id: `${s.slug}::cajas${e.cajas}`, nombre: `${s.nombre} · ${e.cajas} ${e.cajas === 1 ? 'caja' : 'cajas'} de 24`, img: s.img, precio: txtPrecio(precioCajas(e.cajas)), cant: 1 }, resumen);
+        if (e.pack) add({ id: `${s.slug}::pack${e.pack}`, nombre: `${s.nombre} · ${e.pack} latas`, img: s.img, precio: txtPrecio(e.pack * 2), cant: 1 }, resumen);
       });
     });
     pintar();
@@ -89,17 +103,21 @@
     const km = (a, b, c, d) => { const x = (d - b) * Math.cos((a + c) * Math.PI / 360), y = c - a; return Math.sqrt(x * x + y * y) * 111.2; };
     let origen = null, etiqueta = '', tope = 6, elegido = -1, visibles = P.map((p, i) => i);
 
-    // plano de puntos: solo sus coordenadas, sin mapa de fondo
-    const LON0 = 2.104, LON1 = 2.224, LAT0 = 41.366, LAT1 = 41.418, K = Math.cos(41.39 * Math.PI / 180);
-    const W = 1000, H = Math.round(W * (LAT1 - LAT0) / ((LON1 - LON0) * K));
-    const X = lon => (lon - LON0) / (LON1 - LON0) * W, Y = lat => (LAT1 - lat) / (LAT1 - LAT0) * H;
-    const dentro = p => p[3] >= LON0 && p[3] <= LON1 && p[2] >= LAT0 && p[2] <= LAT1;
-    plano.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plano de los sitios">`
-      + P.map((p, i) => dentro(p) ? `<circle data-i="${i}" cx="${X(p[3]).toFixed(1)}" cy="${Y(p[2]).toFixed(1)}" r="8"></circle>` : '').join('')
-      + chips.map(c => `<text x="${X(+c.dataset.lon).toFixed(1)}" y="${Y(+c.dataset.lat).toFixed(1)}">${esc(c.dataset.barrio)}</text>`).join('')
-      + '<circle class="tp-yo" r="13" hidden></circle></svg>';
-    const circulos = $$('circle[data-i]', plano), yo = $('.tp-yo', plano);
-
+    // mapa de verdad (OpenStreetMap) con un punto por sitio
+    let mapa = null, puntos = [], yo = null;
+    if (window.L) {
+      mapa = L.map(plano, { preferCanvas: true, scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      mapa.attributionControl.setPrefix(false);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
+      puntos = P.map((p, i) => L.circleMarker([p[2], p[3]], { radius: 7, weight: 2, color: '#0f3d1e', fillColor: '#c8f26a', fillOpacity: 1 })
+        .bindTooltip(esc(p[0] || p[1]), { direction: 'top', offset: [0, -6] })
+        .on('click', () => { elegido = i; tope = 6; pintar(); lista.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'nearest' }); })
+        .addTo(mapa));
+      mapa.fitBounds(L.latLngBounds(P.map(p => [p[2], p[3]])), { padding: [20, 20] });
+      plano.addEventListener('click', () => mapa.scrollWheelZoom.enable(), { once: true });
+    } else {
+      plano.innerHTML = '<p class="tp-sinmapa">El mapa no ha cargado. Usa el buscador o los barrios.</p>';
+    }
     const fila = i => {
       const p = P[i];
       const dist = origen ? km(origen[0], origen[1], p[2], p[3]) : null;
@@ -115,15 +133,18 @@
       cuenta.textContent = !visibles.length ? 'No hay ningún sitio con ese nombre. Prueba solo con la calle.'
         : `${visibles.length} ${visibles.length === 1 ? 'sitio' : 'sitios'}${etiqueta ? ', del más cercano al más lejano ' + etiqueta : ''}`;
       mas.hidden = orden.length <= tope;
-      const si = new Set(visibles), cercanos = new Set(origen ? visibles.slice(0, 12) : []);
-      circulos.forEach(c => {
-        const i = +c.dataset.i;
-        c.classList.toggle('fuera', !si.has(i));
-        c.classList.toggle('cerca', cercanos.has(i));
-        c.classList.toggle('on', i === elegido);
-      });
-      if (origen && origen[1] >= LON0 && origen[1] <= LON1 && origen[0] >= LAT0 && origen[0] <= LAT1) { yo.removeAttribute('hidden'); yo.setAttribute('cx', X(origen[1])); yo.setAttribute('cy', Y(origen[0])); }
-      else yo.setAttribute('hidden', '');
+      if (mapa) {
+        const si = new Set(visibles), cercanos = new Set(origen ? visibles.slice(0, 12) : []);
+        puntos.forEach((m, i) => {
+          const on = i === elegido, cerca = cercanos.has(i), dentro = si.has(i);
+          m.setStyle({ radius: on ? 12 : cerca ? 9 : 7, fillColor: on ? '#ff7ac0' : cerca ? '#ffffff' : '#c8f26a', fillOpacity: dentro ? 1 : 0.15, opacity: dentro ? 1 : 0.2 });
+          if (on || cerca) m.bringToFront();
+        });
+        if (origen) {
+          if (!yo) yo = L.circleMarker(origen, { radius: 10, weight: 4, color: '#fff', fillColor: '#ff7ac0', fillOpacity: 1 }).addTo(mapa);
+          yo.setLatLng(origen).bringToFront();
+        } else if (yo) { yo.remove(); yo = null; }
+      }
     };
     const marcarChip = b => chips.forEach(c => { const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
     q.addEventListener('input', () => { tope = 6; elegido = -1; pintar(); });
@@ -133,6 +154,7 @@
       origen = quitar ? null : [+b.dataset.lat, +b.dataset.lon];
       etiqueta = quitar ? '' : 'desde ' + b.dataset.barrio;
       tope = 6; elegido = -1; q.value = ''; pintar();
+      if (mapa) { if (origen) mapa.flyTo(origen, 15, { animate: !quieto() }); else mapa.fitBounds(L.latLngBounds(P.map(p => [p[2], p[3]])), { padding: [20, 20] }); }
     }));
     cerca.addEventListener('click', () => {
       if (!navigator.geolocation) { cuenta.textContent = 'Este navegador no da la ubicación. Elige un barrio.'; return; }
@@ -140,17 +162,14 @@
       navigator.geolocation.getCurrentPosition(pos => {
         origen = [pos.coords.latitude, pos.coords.longitude];
         etiqueta = 'desde donde estás'; marcarChip(null); tope = 6; elegido = -1; q.value = ''; pintar();
+        if (mapa) mapa.flyTo(origen, 15, { animate: !quieto() });
       }, () => { cuenta.textContent = 'No hemos podido saber dónde estás. Elige un barrio o escribe tu calle.'; }, { timeout: 8000 });
     });
     mas.addEventListener('click', () => { tope += 12; pintar(); });
     lista.addEventListener('click', e => {
       const li = e.target.closest('li'); if (!li || e.target.closest('a')) return;
       elegido = +li.dataset.i; pintar();
-    });
-    plano.addEventListener('click', e => {
-      const c = e.target.closest('circle[data-i]'); if (!c) return;
-      elegido = +c.dataset.i; tope = 6; pintar();
-      lista.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'nearest' });
+      if (mapa) mapa.flyTo([P[elegido][2], P[elegido][3]], 16, { animate: !quieto() });
     });
     pintar();
   }
