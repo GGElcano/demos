@@ -18,10 +18,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/best-buddies-logo.png" type="image/png">
 
-<!-- Propuesta premium para Best Buddies España (G&G Elcano).
-     Contenido 100% de su web actual (bestbuddies.es): textos, programas, tienda, transparencia y contacto.
-     Paleta: crema + tinta + naranja del logo; la franja de cinco colores es la suya.
-     Piezas: estela fluida · cursor · hero con cortes · carrusel · zoom inmersivo · tarjeta de regalo en 3D con calculadora de desgravación. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -339,6 +335,48 @@ input[type=range]{ width:100%; accent-color:var(--naranja); height:2rem; }
 .pie a,.pie button{ text-decoration:underline; text-underline-offset:3px; }
 .pie a:hover,.pie button:hover{ color:var(--amarillo); }
 
+
+/* Valores en 3D */
+.valores3d{ background:var(--noche); color:var(--crema); overflow:hidden; }
+.valores3d .kicker{ color:var(--amarillo); }
+.v3d{ position:relative; margin-top:clamp(1.5rem,3vw,2.5rem); border-radius:26px; background:radial-gradient(ellipse at 50% 100%,rgba(250,215,69,.16),transparent 60%),#1E1A2E; border:1px solid rgba(255,248,231,.12); overflow:hidden; touch-action:pan-y; }
+.v3d canvas{ position:relative; width:100%; height:clamp(300px,44vw,470px); display:block; cursor:pointer; }
+.v3d__panel{ padding:.6rem clamp(1rem,3vw,2.2rem) .4rem; min-height:7.6rem; pointer-events:none; }
+.v3d__panel b{ display:block; font-family:var(--display); font-weight:800; font-size:clamp(1.8rem,4vw,3rem); letter-spacing:-.03em; line-height:1; margin-bottom:.4rem; color:var(--amarillo); }
+.v3d__panel p{ font-size:clamp(.98rem,1.4vw,1.2rem); color:rgba(255,248,231,.92); max-width:46rem; }
+.v3d__tabs{ display:flex; gap:.5rem; flex-wrap:wrap; padding:.4rem clamp(1rem,3vw,2.2rem) 1.5rem; }
+.v3d__tabs button{ padding:.5rem 1rem; border-radius:999px; border:1.5px solid rgba(255,248,231,.4); font-weight:600; font-size:.88rem; color:var(--crema); transition:background .3s,color .3s,border-color .3s; }
+.v3d__tabs button[aria-pressed=true]{ background:var(--c,var(--amarillo)); color:var(--tinta); border-color:transparent; }
+.valores3d .valores{ margin-top:2rem; }
+.valores3d .valor{ border-top-color:rgba(255,248,231,.5); color:rgba(255,248,231,.8); }
+.valores3d .valor b{ color:var(--crema); }
+html.v3d-ok .valores3d [data-valores-respaldo]{ display:none; }
+
+/* Anillo 3D de actividades */
+.anillo{ position:relative; height:clamp(540px,60vw,600px); perspective:1700px; margin-top:.5rem; touch-action:pan-y; cursor:grab; --aw:min(340px,76vw); }
+.anillo.arrastrando{ cursor:grabbing; }
+.anillo__giro{ position:absolute; inset:0; transform-style:preserve-3d; transition:transform .95s cubic-bezier(.2,.8,.2,1); }
+.anillo .panel{ position:absolute; top:0; left:50%; width:var(--aw); margin-left:calc(var(--aw) / -2); height:100%; min-height:0; flex:none; backface-visibility:hidden; transition:opacity .6s, filter .6s; opacity:.5; filter:saturate(.7); box-shadow:0 30px 60px rgba(30,26,46,.16); }
+.anillo .panel.es-frente{ opacity:1; filter:none; }
+.anillo .panel .panel__bloque{ aspect-ratio:auto; flex:0 0 38%; }
+
+/* Órbita de productos */
+.orb{ margin-top:clamp(1.5rem,3vw,2.5rem); }
+.orb__escena{ position:relative; height:clamp(320px,40vw,430px); touch-action:pan-y; cursor:grab; --s:clamp(150px,19vw,230px); }
+.orb__it{ position:absolute; left:0; top:0; width:var(--s); height:var(--s); border-radius:22px; overflow:hidden; background:#fff; box-shadow:0 24px 50px rgba(30,26,46,.22); will-change:transform,opacity; display:block; text-decoration:none; color:var(--tinta); }
+.orb__it img{ width:100%; height:100%; object-fit:cover; pointer-events:none; user-select:none; }
+.orb__sin{ width:100%; height:100%; display:grid; place-content:center; text-align:center; gap:.2rem; background:var(--menta); font-family:var(--display); font-weight:800; font-size:2rem; padding:1rem; }
+.orb__sin small{ font-size:.9rem; font-weight:600; }
+.orb__info{ display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap; background:var(--crema); border-radius:18px; padding:1rem 1.4rem; margin-top:.8rem; }
+.orb__info small{ display:block; font-weight:600; letter-spacing:.12em; font-size:.74rem; color:var(--naranja-osc); }
+.orb__info b{ display:block; font-family:var(--display); font-size:clamp(1.25rem,2.4vw,1.9rem); line-height:1.1; letter-spacing:-.02em; }
+.orb__info span{ font-weight:600; color:var(--naranja-osc); font-size:1.15rem; }
+.orb__ctrl{ display:flex; gap:.6rem; align-items:center; }
+.orb__ctrl button{ width:3rem; height:3rem; border-radius:50%; border:1.5px solid var(--tinta); display:grid; place-items:center; transition:background .3s,color .3s; }
+.orb__ctrl button:hover{ background:var(--tinta); color:var(--crema); }
+.orb__ctrl svg{ width:20px; height:20px; }
+html.orb-ok .productos{ display:none; }
+
 /* Botón magnético */
 .magnetico{ display:inline-flex; position:relative; }
 .magnetico__label{ display:inline-block; }
@@ -364,14 +402,12 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
 </head>
 <body>
 
-<!-- ════════ PRELOADER ════════ -->
 <div class="preloader" aria-hidden="true">
   <div class="preloader__curtain"></div>
   <div class="preloader__brand"><span><img src="assets/best-buddies-logo.png" alt="" width="46" height="52"> Best Buddies España</span></div>
   <div class="preloader__counter"><span class="preloader__num">0<i>%</i></span></div>
 </div>
 
-<!-- ════════ CAPAS DECORATIVAS ════════ -->
 <div id="fluid" aria-hidden="true"></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
@@ -392,8 +428,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
 </header>
 
 <main>
-  <!-- ════════ HERO ════════ -->
-  <section class="hero" aria-label="Portada">
+    <section class="hero" aria-label="Portada">
     <div class="hero__fondo" data-hero-fondo>
       <div class="hero__slide"><img src="assets/one-to-one-amistad.webp" alt="Dos amigas abrazadas y riendo, una de ellas con síndrome de Down" width="2200" height="1400" fetchpriority="high"></div>
       <div class="hero__scrim"></div>
@@ -413,16 +448,14 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
 
   <div class="franja" aria-hidden="true"></div>
 
-  <!-- ════════ MARQUEE DE VALORES ════════ -->
-  <div class="marquee" aria-label="Nuestros valores">
+    <div class="marquee" aria-label="Nuestros valores">
     <div class="marquee__track">
       <div class="marquee__grupo"><span>Amistad</span><span>Inclusión</span><span>Diversidad en positivo</span><span>Autodeterminación</span><span>Diversión y bienestar</span></div>
       <div class="marquee__grupo" aria-hidden="true"><span>Amistad</span><span>Inclusión</span><span>Diversidad en positivo</span><span>Autodeterminación</span><span>Diversión y bienestar</span></div>
     </div>
   </div>
 
-  <!-- ════════ MISIÓN ════════ -->
-  <section class="seccion mision" id="mision">
+    <section class="seccion mision" id="mision">
     <p class="kicker" data-reveal>Misión</p>
     <p class="mision__grande" data-reveal data-split="lines">Trabajamos para que niños, niñas y jóvenes con discapacidad intelectual o del desarrollo construyan amistades reales y se sientan incluidos y valorados.</p>
 
@@ -440,7 +473,17 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
 
     <p class="vision" data-reveal><small>Visión</small>Una sociedad que aprecia la diversidad y en la que cada persona puede participar, sentirse valorada y vivir una vida plena nutrida de amistad.</p>
 
-    <div class="valores" data-reveal>
+  </section>
+
+    <section class="seccion valores3d" id="valores" aria-labelledby="t-valores">
+    <p class="kicker" data-reveal>Nuestros valores</p>
+    <h2 id="t-valores" data-reveal data-split="lines">Cinco colores, cinco valores</h2>
+    <div class="v3d" data-v3d hidden>
+      <canvas data-v3d-lienzo aria-hidden="true"></canvas>
+      <div class="v3d__panel" aria-live="polite"><b data-v3d-n>Amistad</b><p data-v3d-t></p></div>
+      <div class="v3d__tabs" role="group" aria-label="Elige un valor" data-v3d-tabs></div>
+    </div>
+    <div class="valores" data-reveal data-valores-respaldo>
       <div class="valor"><b>Amistad</b>Es la mejor herramienta para incluir y para derribar prejuicios.</div>
       <div class="valor"><b>Inclusión</b>La diversidad y la discapacidad nos mejoran como sociedad; todas las personas participan, con los apoyos que necesiten.</div>
       <div class="valor"><b>Diversidad en positivo</b>Celebramos la diferencia, no solo la respetamos.</div>
@@ -449,8 +492,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ CIFRAS ════════ -->
-  <section class="cifras" aria-label="Best Buddies en cifras">
+    <section class="cifras" aria-label="Best Buddies en cifras">
     <div class="cifras__grid">
       <div class="cifra"><b data-cuenta data-target="1989" data-plano="1">1989</b><span>Año en que se fundó Best Buddies Internacional</span></div>
       <div class="cifra"><b><span data-cuenta data-target="40">40</span>+</b><span>Países con un movimiento mundial de voluntariado</span></div>
@@ -459,8 +501,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ ACTIVIDADES (carrusel simple) ════════ -->
-  <section class="seccion expe" id="actividades" aria-label="Actividades">
+    <section class="seccion expe" id="actividades" aria-label="Actividades">
     <div class="expe__cab">
       <div>
         <p class="kicker" data-reveal>Actividades</p>
@@ -513,22 +554,19 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ ZOOM INMERSIVO ════════ -->
-  <section class="zoom" aria-label="La amistad">
+    <section class="zoom" aria-label="La amistad">
     <div class="zoom__pin">
       <div class="zoom__marco"><img src="assets/regala-amistad-navidad.webp" alt="" width="1200" height="896" loading="lazy"></div>
       <p class="zoom__texto" data-zoom-texto>La amistad es la mejor herramienta para incluir y para derribar prejuicios.</p>
     </div>
   </section>
 
-  <!-- ════════ TIRAS A CONTRA-SCROLL ════════ -->
-  <section class="tiras" aria-hidden="true">
+    <section class="tiras" aria-hidden="true">
     <div class="tira tira--rellena" data-tira="1">REGALA AMISTAD · REGALA INCLUSIÓN · REGALA AMISTAD · REGALA INCLUSIÓN</div>
     <div class="tira tira--contorno" data-tira="-1">DIVERSIDAD EN POSITIVO · DIVERSIDAD EN POSITIVO · DIVERSIDAD EN POSITIVO</div>
   </section>
 
-  <!-- ════════ CONCIENCIACIÓN Y FORMACIÓN ════════ -->
-  <section class="seccion formacion" id="formacion">
+    <section class="seccion formacion" id="formacion">
     <p class="kicker" data-reveal>Concienciación y formación</p>
     <h2 data-reveal data-split="lines">Talleres y ponencias para empresas y centros</h2>
     <div class="formacion__grid">
@@ -545,8 +583,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ EL NIÑO INVISIBLE ════════ -->
-  <section class="seccion nino" id="recursos">
+    <section class="seccion nino" id="recursos">
     <p class="kicker" data-reveal>Recursos educativos</p>
     <h2 data-reveal data-split="lines">El Niño Invisible</h2>
     <div class="nino__grid">
@@ -568,8 +605,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ REGALA AMISTAD: tarjeta 3D + calculadora ════════ -->
-  <section class="seccion regala" id="regala">
+    <section class="seccion regala" id="regala">
     <p class="kicker" data-reveal>Esta Navidad, regala inclusión, regala amistad</p>
     <h2 data-reveal data-split="lines">Dona en nombre de alguien especial</h2>
     <p class="lead" style="margin-top:1.3rem" data-reveal>Escribe el importe, añade su nombre y un mensaje. Le enviaremos una tarjeta por email, y tú también la recibirás para imprimirla o reenviarla. Pruébalo aquí: así se vería.</p>
@@ -617,11 +653,11 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     <p class="regala__gracias" data-reveal>De parte de todo el equipo de Best Buddies España y de los participantes de nuestros programas, gracias por convertir tu regalo en amistad.</p>
   </section>
 
-  <!-- ════════ TIENDA ════════ -->
-  <section class="seccion tienda" id="tienda">
+    <section class="seccion tienda" id="tienda">
     <p class="kicker" data-reveal>Tienda Best Buddies</p>
     <h2 data-reveal data-split="lines">Productos con propósito</h2>
     <p class="lead" style="margin-top:1.3rem" data-reveal>En la Tienda Best Buddies celebramos la inclusión y la amistad. Cada compra apoya íntegramente los programas de Best Buddies España que fomentan la amistad para niños, niñas y jóvenes con discapacidad intelectual o del desarrollo.</p>
+    <div class="orb" data-orb hidden aria-label="Productos de la tienda"><div class="orb__escena" data-orb-escena></div><div class="orb__info"><div><small data-orb-i>01 / 05</small><b data-orb-n></b><span data-orb-p></span></div><div class="orb__ctrl"><button type="button" data-orb-ant aria-label="Producto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-orb-sig aria-label="Producto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a class="pill" data-orb-a href="https://bestbuddies.es/tienda/" target="_blank" rel="noopener">Ver en la tienda</a></div></div></div>
     <div class="productos">
       <a class="producto" href="https://bestbuddies.es/tienda/" target="_blank" rel="noopener" data-reveal><div class="producto__img"><img src="assets/bolsa-best-buddies.webp" alt="Bolsa de algodón reciclado Best Buddies" width="900" height="1200" loading="lazy"></div><div class="producto__txt"><b>Bolsa Best Buddies de algodón reciclado</b><span>9,00 €</span></div></a>
       <a class="producto" href="https://bestbuddies.es/producto/libro-el-nino-invisible/" target="_blank" rel="noopener" data-reveal><div class="producto__img"><img src="assets/portada-nino-invisible.webp" alt="Libro infantil El Niño Invisible" width="800" height="795" loading="lazy"></div><div class="producto__txt"><b>Libro infantil · El Niño Invisible</b><span>18,00 €</span></div></a>
@@ -631,8 +667,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ TRANSPARENCIA Y EQUIPO ════════ -->
-  <section class="seccion" id="transparencia">
+    <section class="seccion" id="transparencia">
     <p class="kicker" data-reveal>Transparencia</p>
     <h2 data-reveal data-split="lines">Cuentas claras</h2>
     <div class="transp__grid">
@@ -663,8 +698,7 @@ html.quieto .tira{ white-space:normal; font-size:clamp(3rem,10vw,8rem); }
     </div>
   </section>
 
-  <!-- ════════ CONTACTO ════════ -->
-  <section class="seccion contacto" id="contacto">
+    <section class="seccion contacto" id="contacto">
     <p class="kicker" data-reveal>Contacto</p>
     <h2 data-reveal data-split="lines">Hablemos de amistad</h2>
     <div class="contacto__grid">
@@ -709,8 +743,7 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Lenis)
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 CustomEase.create('hop', '0.56, 0, 0.35, 0.98');
 
-/* Animada SIEMPRE: no se frena con prefers-reduced-motion (el Chrome de Sergio lo tiene puesto).
-   El botón «Reducir animaciones» del pie la deja estática (localStorage 'bb-quieto' pone html.quieto). */
+/* Animada siempre; el botón Reducir animaciones del pie la deja estática (localStorage 'bb-quieto' pone html.quieto). */
 const REDUCE       = document.documentElement.classList.contains('quieto');
 const FINE_POINTER = matchMedia('(pointer: fine)').matches && matchMedia('(any-hover: hover)').matches;
 const MOBILE       = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
@@ -753,8 +786,8 @@ const MOBILE       = matchMedia('(pointer: coarse)').matches || innerWidth < 900
   calcular();
 })();
 
-/* Carrusel de actividades: carril nativo con snap, flechas y contador */
-(function carrusel(){
+/* Carrusel de actividades: carril nativo con snap (solo en modo quieto; en modo animado es el anillo 3D) */
+if (REDUCE) (function carrusel(){
   const rail  = document.querySelector('[data-expe-rail]');
   const cards = Array.from(rail.querySelectorAll('.panel'));
   const num   = document.querySelector('[data-expe-num]');
@@ -809,6 +842,164 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -50 }); }
   });
 });
+
+
+/* ── ANILLO 3D de actividades: arco de tarjetas inclinadas; la de delante a pleno color ── */
+(function anillo3d(){
+  const rail = document.querySelector('[data-expe-rail]');
+  const cards = Array.from(rail.querySelectorAll('.panel')), n = cards.length, PASO = 44;
+  const num = document.querySelector('[data-expe-num]'), prev = document.querySelector('[data-expe-prev]'), next = document.querySelector('[data-expe-next]');
+  rail.classList.remove('carril'); rail.classList.add('anillo'); rail.setAttribute('role', 'group'); rail.setAttribute('aria-label', 'Actividades: gira con las flechas o arrastrando'); rail.tabIndex = 0;
+  const giro = document.createElement('div'); giro.className = 'anillo__giro'; cards.forEach((c) => giro.appendChild(c)); rail.appendChild(giro);
+  let cur = 0, R = 0, W = 0, arrastrando = false, x0 = 0, c0 = 0, movido = false, pausa = false;
+  const tope = (v) => Math.max(0, Math.min(n - 1, v));
+  const poner = (anim) => {
+    giro.style.transition = anim ? '' : 'none';
+    giro.style.transform = `translateZ(${-R}px) rotateY(${-cur * PASO}deg)`;
+    const f = Math.round(cur);
+    cards.forEach((c, i) => c.classList.toggle('es-frente', i === f));
+    num.textContent = String(f + 1).padStart(2, '0');
+    prev.disabled = f <= 0; next.disabled = f >= n - 1;
+  };
+  const medir = () => { W = cards[0].offsetWidth; R = Math.round(W * 1.55); cards.forEach((c, i) => { c.style.transform = `rotateY(${i * PASO}deg) translateZ(${R}px)`; }); poner(false); };
+  medir(); addEventListener('resize', medir);
+  const ir = (k) => { cur = tope(Math.round(cur) + k); poner(true); };
+  prev.addEventListener('click', () => ir(-1)); next.addEventListener('click', () => ir(1));
+  rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') ir(-1); if (e.key === 'ArrowRight') ir(1); });
+  rail.addEventListener('pointerdown', (e) => { arrastrando = true; movido = false; x0 = e.clientX; c0 = cur; });
+  addEventListener('pointermove', (e) => {
+    if (!arrastrando) return;
+    const dx = e.clientX - x0; if (Math.abs(dx) > 6) { movido = true; rail.classList.add('arrastrando'); }
+    if (movido) { cur = tope(c0 - dx / (W * 0.7)); poner(false); }
+  }, { passive: true });
+  const suelta = () => { if (!arrastrando) return; arrastrando = false; rail.classList.remove('arrastrando'); if (movido) { cur = tope(Math.round(cur)); poner(true); } };
+  addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+  rail.addEventListener('click', (e) => { const c = e.target.closest('.panel'); if (movido && e.target.closest('a')) { e.preventDefault(); return; } if (c && !c.classList.contains('es-frente') && !e.target.closest('a')) { cur = cards.indexOf(c); poner(true); } }, true);
+  rail.addEventListener('mouseenter', () => { pausa = true; }); rail.addEventListener('mouseleave', () => { pausa = false; });
+  let visible = false; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(rail);
+  setInterval(() => { if (visible && !pausa && !arrastrando && !document.hidden) { cur = Math.round(cur) >= n - 1 ? 0 : Math.round(cur) + 1; poner(true); } }, 6500);
+})();
+
+/* ── ÓRBITA de productos de la tienda ── */
+(function orbita(){
+  const grid = document.querySelector('.productos'), cont = document.querySelector('[data-orb]');
+  if (!grid || !cont) return;
+  const prods = Array.from(grid.querySelectorAll('.producto')).map((a) => ({ href: a.href, n: a.querySelector('b').textContent, p: a.querySelector('span').textContent,
+    img: a.querySelector('img') ? a.querySelector('img').getAttribute('src') : null, alt: a.querySelector('img') ? a.querySelector('img').alt : '', sin: a.querySelector('.producto__sin') ? a.querySelector('.producto__sin').textContent : '' }));
+  const n = prods.length; if (n < 3) return;
+  const esc = cont.querySelector('[data-orb-escena]'), eN = cont.querySelector('[data-orb-n]'), eP = cont.querySelector('[data-orb-p]'), eI = cont.querySelector('[data-orb-i]'), eA = cont.querySelector('[data-orb-a]');
+  const els = prods.map((p) => {
+    const a = document.createElement('a'); a.className = 'orb__it'; a.href = p.href; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', p.n + ', ' + p.p);
+    a.innerHTML = p.img ? `<img src="${p.img}" alt="${p.alt}" loading="lazy" draggable="false">` : `<div class="orb__sin"><span>${p.sin}</span><small>${p.n}</small></div>`;
+    esc.appendChild(a); return a;
+  });
+  cont.hidden = false; document.documentElement.classList.add('orb-ok');
+  let th = 0, meta = 0, W = 0, H = 0, S = 0, frente = -1, arr = false, x0 = 0, t0 = 0, movido = false, pausa = false, visible = false;
+  const medir = () => { W = esc.clientWidth; H = esc.clientHeight; S = els[0].offsetWidth; };
+  medir(); addEventListener('resize', medir);
+  const pinta = () => {
+    const rx = Math.min(W * 0.36, 520), ry = H * 0.13, cx = W / 2, cy = H * 0.46;
+    els.forEach((el, i) => {
+      const a = (i - th) / n * Math.PI * 2, d = (Math.cos(a) + 1) / 2;
+      const s = 0.5 + 0.55 * d * d, x = cx + rx * Math.sin(a) - S / 2, y = cy + ry * Math.cos(a) * 1.6 - S / 2 - (1 - d) * H * 0.1;
+      el.style.transform = `translate(${x}px,${y}px) scale(${s})`; el.style.zIndex = Math.round(d * 100); el.style.opacity = (0.5 + 0.5 * d).toFixed(2);
+    });
+    const f = ((Math.round(th) % n) + n) % n;
+    if (f !== frente) { frente = f; const p = prods[f]; eN.textContent = p.n; eP.textContent = p.p; eI.textContent = String(f + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); eA.href = p.href; els.forEach((el, i) => el.tabIndex = i === f ? 0 : -1); }
+  };
+  const bucle = () => { th += (meta - th) * 0.11; if (Math.abs(meta - th) < 0.0005) th = meta; pinta(); requestAnimationFrame(bucle); };
+  requestAnimationFrame(bucle);
+  const ir = (k) => { meta = Math.round(meta) + k; };
+  cont.querySelector('[data-orb-ant]').addEventListener('click', () => ir(-1));
+  cont.querySelector('[data-orb-sig]').addEventListener('click', () => ir(1));
+  esc.addEventListener('pointerdown', (e) => { arr = true; movido = false; x0 = e.clientX; t0 = meta; });
+  addEventListener('pointermove', (e) => { if (!arr) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) movido = true; if (movido) { meta = t0 - dx / (W * 0.18); } }, { passive: true });
+  const suelta = () => { if (!arr) return; arr = false; if (movido) meta = Math.round(meta); };
+  addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+  esc.addEventListener('click', (e) => {
+    const el = e.target.closest('.orb__it'); if (!el) return; const i = els.indexOf(el);
+    if (movido) { e.preventDefault(); return; }
+    if (i !== frente) { e.preventDefault(); let dlt = (i - Math.round(meta)) % n; if (dlt > n / 2) dlt -= n; if (dlt < -n / 2) dlt += n; meta = Math.round(meta) + dlt; }
+  });
+  esc.addEventListener('mouseenter', () => { pausa = true; }); esc.addEventListener('mouseleave', () => { pausa = false; });
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(esc);
+  setInterval(() => { if (visible && !pausa && !arr && !document.hidden) ir(1); }, 3800);
+})();
+
+/* ── VALORES EN 3D: cinco bolas con los colores de la franja, que te miran y se apartan (Three.js) ── */
+(function valores3d(){
+  const cont = document.querySelector('[data-v3d]'); if (!cont) return;
+  const lienzo = cont.querySelector('[data-v3d-lienzo]'), tabs = cont.querySelector('[data-v3d-tabs]');
+  const V = [['Amistad', 'Es la mejor herramienta para incluir y para derribar prejuicios.', 0xFAD745],
+             ['Inclusión', 'La diversidad y la discapacidad nos mejoran como sociedad; todas las personas participan, con los apoyos que necesiten.', 0xA8D2C8],
+             ['Diversidad en positivo', 'Celebramos la diferencia, no solo la respetamos.', 0xDF783E],
+             ['Autodeterminación', 'No somos paternalistas; impulsamos la participación, la autonomía y las decisiones propias.', 0x9F9ECA],
+             ['Diversión y bienestar', 'Espacios seguros y con apoyos, donde pasarlo bien es parte del objetivo.', 0x81C1E5]];
+  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then((THREE) => {
+    const ren = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true });
+    ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    esc.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const luz = new THREE.DirectionalLight(0xffffff, 2.1); luz.position.set(-4, 7, 8); esc.add(luz);
+    const luz2 = new THREE.PointLight(0xffd9a0, 40, 30); luz2.position.set(5, -2, 6); esc.add(luz2);
+    const geo = new THREE.SphereGeometry(1, 64, 48), geoO = new THREE.SphereGeometry(1, 40, 30);
+    const matO = new THREE.MeshBasicMaterial({ color: 0x0c0a14, side: THREE.BackSide });
+    const matOjo = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }), matPup = new THREE.MeshStandardMaterial({ color: 0x0c0a14, roughness: 0.4 });
+    const bolas = V.map((v, i) => {
+      const g = new THREE.Group();
+      const cuerpo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: v[2], roughness: 0.28, metalness: 0.02 }));
+      const borde = new THREE.Mesh(geoO, matO); borde.scale.setScalar(1.05);
+      g.add(borde); g.add(cuerpo);
+      const ojos = [-1, 1].map((l) => {
+        const o = new THREE.Group(); o.position.set(l * 0.36, 0.2, 0.86); o.lookAt(l * 0.36, 0.2, 5);
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 18), matOjo); b.scale.z = 0.5;
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), matPup); p.position.z = 0.07; o.add(b); o.add(p); g.add(o); return { o, p };
+      });
+      esc.add(g); return { g, ojos, x: 0, y: 0, z: 0, s: 1, vx: 0, vy: 0, fase: i * 1.3 };
+    });
+    let sel = 0, ratonX = 0, ratonY = 0, hayRaton = false, visible = false;
+    V.forEach((v, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.style.setProperty('--c', '#' + v[2].toString(16).padStart(6, '0'));
+      b.addEventListener('click', () => elegir(i)); tabs.appendChild(b);
+    });
+    const eN = cont.querySelector('[data-v3d-n]'), eT = cont.querySelector('[data-v3d-t]');
+    function elegir(i) { sel = i; eN.textContent = V[i][0]; eT.textContent = V[i][1]; eN.style.color = '#' + V[i][2].toString(16).padStart(6, '0'); Array.from(tabs.children).forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+    elegir(0);
+    cont.hidden = false; document.documentElement.classList.add('v3d-ok');
+    const medir = () => { const w = lienzo.clientWidth, h = lienzo.clientHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.position.set(0, 0.2, w / h < 1.1 ? 17 : w / h < 1.8 ? 13 : 10.5); cam.updateProjectionMatrix(); };
+    medir(); addEventListener('resize', medir);
+    const rc = new THREE.Raycaster(), v2 = new THREE.Vector2();
+    const punto = (e) => { const r = lienzo.getBoundingClientRect(); v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ratonX = v2.x; ratonY = v2.y; hayRaton = true; };
+    lienzo.addEventListener('pointermove', punto, { passive: true });
+    lienzo.addEventListener('pointerleave', () => { hayRaton = false; });
+    lienzo.addEventListener('pointerdown', (e) => {
+      punto(e); rc.setFromCamera(v2, cam);
+      const hit = rc.intersectObjects(bolas.map((b) => b.g.children[1]));
+      if (hit.length) { const i = bolas.findIndex((b) => b.g.children[1] === hit[0].object); if (i >= 0) elegir(i); }
+    });
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(cont);
+    const reloj = new THREE.Clock(); const aspecto = () => lienzo.clientWidth / lienzo.clientHeight;
+    function cuadro() {
+      requestAnimationFrame(cuadro); if (!visible || document.hidden) return;
+      const t = reloj.getElapsedTime(), dt = Math.min(reloj.getDelta(), 0.05), asp = aspecto(), ancho = asp < 1.1 ? 0.55 : asp < 1.8 ? 0.85 : 1;
+      const otros = bolas.map((_, i) => i).filter((i) => i !== sel);
+      bolas.forEach((b, i) => {
+        let tx, ty, tz, ts;
+        if (i === sel) { tx = 0; ty = 0.7; tz = 2.2; ts = asp < 1.1 ? 1.5 : 1.7; }
+        else { const k = otros.indexOf(i); tx = (-5.3 + k * 3.55) * ancho * (k > 1 ? 1 : 1) ; if (k >= 2) tx = (1.8 + (k - 2) * 3.55) * ancho * 1.0 + 0.0; if (k < 2) tx = (-5.3 + k * 3.55) * ancho; ty = -0.6 + Math.sin(t * 0.8 + b.fase) * 0.35; tz = 0; ts = 0.95; }
+        if (i === sel) ty += Math.sin(t * 0.9 + b.fase) * 0.18;
+        // se apartan del puntero
+        if (hayRaton && i !== sel) { const px = ratonX * 6.5 * (asp > 1.1 ? 1 : 0.7), py = ratonY * 3.2; const dx = b.g.position.x - px, dy = b.g.position.y - py, d = Math.hypot(dx, dy); if (d < 2.6) { tx += dx / (d + 0.1) * (2.6 - d) * 0.7; ty += dy / (d + 0.1) * (2.6 - d) * 0.7; } }
+        b.g.position.x += (tx - b.g.position.x) * 0.075; b.g.position.y += (ty - b.g.position.y) * 0.075; b.g.position.z += (tz - b.g.position.z) * 0.075;
+        b.s += (ts - b.s) * 0.08; b.g.scale.setScalar(b.s);
+        b.g.rotation.y += ((hayRaton ? ratonX * 0.5 : 0) - b.g.rotation.y) * 0.05; b.g.rotation.x += ((hayRaton ? -ratonY * 0.25 : 0) - b.g.rotation.x) * 0.05;
+        b.ojos.forEach((o) => { o.p.position.x += ((hayRaton ? ratonX * 0.07 : 0) - o.p.position.x) * 0.12; o.p.position.y += ((hayRaton ? ratonY * 0.07 : 0) - o.p.position.y) * 0.12; });
+      });
+      ren.render(esc, cam);
+    }
+    requestAnimationFrame(cuadro);
+  }).catch(() => { cont.hidden = true; });
+})();
 
 /* ── ESTELA FLUIDA (receta aprobada + fixes de móvil) ── */
 import('https://cdn.jsdelivr.net/npm/webgl-fluid-enhanced@0.8.0/+esm').then((mod) => {
