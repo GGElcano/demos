@@ -1,17 +1,23 @@
 .gy-ficha p{margin:0 0 .8rem}
 .gy-pz{padding-block:clamp(2rem,5vw,4rem)}
-.gy-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:2.2rem;align-items:start;margin-top:1.4rem}
-.gy-escena{position:relative;aspect-ratio:280/520;width:100%;max-width:340px;perspective:1100px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s;background:radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.12),transparent 62%);border-radius:24px}
-.gy-silueta{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.gy-pieza{position:absolute;display:grid;place-items:center;border:2px dashed rgba(26,26,26,.3);border-radius:16px;color:#6b655d;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,background .3s}
-.gy-pieza:hover{border-color:var(--brasa,#e20f0f);background:rgba(226,15,15,.06)}
+.gy-grid{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:2.2rem;align-items:start;margin-top:1.4rem}
+.gy-escena{position:relative;height:clamp(520px,68vh,700px);width:100%;max-width:320px;perspective:1200px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s;background:radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.18),transparent 60%),linear-gradient(180deg,#e8e5e0,#d6d2cb);border-radius:26px;display:grid;place-items:center;overflow:visible}
+.gy-fig{position:relative;height:94%;aspect-ratio:327/1116;transform-style:preserve-3d}
+.gy-persona{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+.gy-lienzo{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));pointer-events:none}
+.gy-pieza{position:absolute;display:grid;place-items:center;border:2px dashed rgba(26,26,26,.32);border-radius:14px;color:#4c4740;font-weight:700;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,background .3s;text-align:center}
+.gy-pieza:hover{border-color:var(--brasa,#e20f0f);background:rgba(226,15,15,.08)}
 .gy-pieza.activa{border-color:var(--brasa,#e20f0f);border-style:solid}
 .gy-pieza.on{border-color:transparent;background:none}
 .gy-pieza.on span{display:none}
-.gy-pieza img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35));transform:translateZ(40px)}
-.gy-casco{left:26%;top:5%;width:48%;height:20%}.gy-chaqueta{left:10%;top:22%;width:80%;height:39%}
-.gy-guante-i{left:0;top:54%;width:25%;height:12%}.gy-guante-d{left:75%;top:54%;width:25%;height:12%}.gy-guante-d img{transform:translateZ(40px) scaleX(-1)}
-.gy-bota-i{left:20%;top:82%;width:32%;height:14%}.gy-bota-d{left:48%;top:82%;width:32%;height:14%}.gy-bota-d img{transform:translateZ(40px) scaleX(-1)}
+.gy-pieza img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 40%;transform:scale(var(--sx,1),var(--sy,1))}
+.gy-chaqueta img,.gy-pantalon img{object-fit:fill}
+/* cada prenda sobre su zona del cuerpo (en % de la figura): chaqueta y pantalón se estiran para ajustarse al cuerpo */
+.gy-pantalon{left:6%;top:49.5%;width:88%;height:43%;z-index:2}
+.gy-chaqueta{left:-9%;top:16.5%;width:118%;height:39%;z-index:4}
+.gy-casco{left:19%;top:-4%;width:62%;height:19%;z-index:7}
+.gy-guante-i{left:-10%;top:49%;width:34%;height:11%;z-index:6}.gy-guante-d{left:76%;top:49%;width:34%;height:11%;z-index:6}.gy-guante-d img{transform:scale(calc(var(--sx,1) * -1),var(--sy,1))}
+.gy-bota-i{left:-10%;top:86.5%;width:46%;height:14%;z-index:5}.gy-bota-d{left:64%;top:86.5%;width:46%;height:14%;z-index:5}.gy-bota-d img{transform:scale(calc(var(--sx,1) * -1),var(--sy,1))}
 .gy-tabs{display:flex;gap:.5rem;flex-wrap:wrap}
 .gy-tabs button{padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid var(--tinta,#141414);font-weight:700;font-family:var(--f-titulo,inherit);letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;transition:background .3s,color .3s}
 .gy-tabs button[aria-selected=true]{background:var(--tinta,#141414);color:#fff}
@@ -33,5 +39,5 @@
 .gy-total strong{font-size:2rem;color:var(--brasa,#e20f0f);font-family:var(--f-titulo,inherit)}
 .gy-nota{font-size:.86rem;color:#6b655d;margin:.3rem 0 .8rem;min-height:1.2em}
 .gy-resumen .btn{width:100%;justify-content:center}
-@media (max-width:900px){.gy-grid{grid-template-columns:1fr}.gy-escena{max-width:260px;margin:0 auto}}
+@media (max-width:900px){.gy-grid{grid-template-columns:1fr}.gy-escena{max-width:300px;height:560px;margin:0 auto}}
 html.quieto .gy-escena{transform:none}
