@@ -216,6 +216,39 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 .j3d-quieto{display:block;margin:18px auto 0;background:none;border:1px solid rgba(255,255,255,.3);color:inherit;font:inherit;font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer;opacity:.8}
 .j3d-quieto:hover{opacity:1}
 @media(max-width:700px){.j3d-flecha{width:40px;height:40px;top:38%}.j3d-ant{left:6px}.j3d-sig{right:6px}.gg-carril.j3d{perspective:900px}}
+/* 16-dic (Sergio: «hazla tipo cristal»): tarjetas de cristal esmerilado sobre luces suaves de su dorado y un rosa de maquillaje.
+   Cristal fingido (degradado translúcido + filo de luz + reflejo que se mueve al girar): sin backdrop-filter en las tarjetas, que van en 3D y son muchas. */
+.j3d-sec{position:relative;isolation:isolate}
+.j3d-sec::before{content:"";position:absolute;inset:-6% -4%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 46% at 18% 42%,rgba(201,164,106,.55),transparent 70%),radial-gradient(34% 44% at 82% 58%,rgba(232,150,170,.42),transparent 70%),
+  radial-gradient(30% 40% at 52% 92%,rgba(168,140,200,.26),transparent 70%),radial-gradient(26% 30% at 60% 12%,rgba(255,255,255,.9),transparent 70%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+  animation:j3d-luces 22s ease-in-out infinite alternate}
+.j3d-sec:nth-of-type(even)::before{background:radial-gradient(36% 46% at 80% 38%,rgba(201,164,106,.5),transparent 70%),radial-gradient(34% 44% at 16% 62%,rgba(232,150,170,.38),transparent 70%),
+  radial-gradient(30% 40% at 46% 96%,rgba(140,107,54,.22),transparent 70%),radial-gradient(26% 30% at 40% 10%,rgba(255,255,255,.9),transparent 70%);animation-duration:26s}
+@keyframes j3d-luces{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,-2%,0) scale(1.06)}}
+html.quieto .j3d-sec::before{animation:none}
+.gg-prenda.j3d-item,.gg-baldosa.j3d-item{background:linear-gradient(150deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.74) 55%,rgba(255,255,255,.62) 100%);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:10px;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.15),0 22px 48px rgba(90,60,25,.14)}
+.gg-prenda.j3d-delante,.gg-baldosa.j3d-delante{border-color:#fff;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(201,164,106,.45),0 30px 70px rgba(90,60,25,.22),0 0 60px rgba(201,164,106,.25)}
+.j3d-item::after{border-radius:inherit;background:#F4EFE6}
+.j3d-item::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 46%,rgba(255,255,255,.12) 52%,transparent 62%);background-size:260% 100%;
+  background-position:calc(50% + var(--j3d-d,0) * 45%) 0;mix-blend-mode:soft-light}
+.j3d-item .gg-prenda-foto{border-radius:17px;overflow:hidden;background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.j3d-item .gg-prenda-foto img{background:transparent!important}
+.j3d-item .gg-prenda-nombre{padding:12px 6px 0}
+.j3d-item .gg-prenda-precio{padding:4px 6px 6px}
+.gg-baldosa.j3d-item .gg-baldosa-foto{inset:10px 10px 64px;border-radius:17px;overflow:hidden;background:rgba(255,255,255,.82)}
+.gg-baldosa.j3d-item .gg-baldosa-foto img{background:transparent!important;mix-blend-mode:multiply}
+.gg-baldosa.j3d-item .gg-baldosa-txt{background:transparent;color:var(--tierra);min-height:54px;padding:10px 10px 12px}
+.gg-baldosa.j3d-item .gg-baldosa-txt b{color:#14110D}
+.j3d-flecha{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(90,60,25,.16)}
+.j3d-puntos button{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(140,107,54,.25)}
+.j3d-puntos button.on{background:#8C6B36;box-shadow:none}
+.j3d-suelo{background:radial-gradient(closest-side,rgba(90,60,25,.16),transparent)}
 
 @media (max-width: 768px){ .hero{ min-height: auto; height: auto; align-items: flex-start; } .hero-min{ min-height: 62vh; } }
 </style>

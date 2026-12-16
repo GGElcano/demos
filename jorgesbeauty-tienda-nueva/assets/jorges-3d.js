@@ -64,7 +64,8 @@
         it.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
         it.style.opacity = op.toFixed(3);
         it.style.zIndex = String(100 - Math.round(a * 10));
-        it.style.setProperty('--j3d-luz', (Math.min(a, 2) * 0.1).toFixed(3));
+        it.style.setProperty('--j3d-luz', (Math.min(a, 2.6) * 0.17).toFixed(3));
+        it.style.setProperty('--j3d-d', Math.max(-2, Math.min(2, d)).toFixed(3));
         it.classList.toggle('j3d-delante', a < 0.5);
         it.style.pointerEvents = a > 2.6 ? 'none' : '';
         it.setAttribute('aria-hidden', a < 0.5 ? 'false' : 'true');
