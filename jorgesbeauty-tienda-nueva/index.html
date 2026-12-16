@@ -189,6 +189,33 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 .gg-mitades{display:none}
 /* carrito en el móvil: nombres largos y el botón de quitar sin salirse */
 @media(max-width:600px){.gg-cesta-tabla td{padding:12px 8px}.gg-cesta-prod{gap:8px}.gg-cesta-prod b{font-size:14px;line-height:1.3;font-family:var(--f-texto)}.gg-cesta-tabla img{width:44px;height:44px}.gg-cesta-quitar{font-size:0!important;padding:6px!important}.gg-cesta-quitar::after{content:"×";font-size:22px;line-height:1}}
+/* Jorge's (16-dic-2026): carruseles 3D de la portada (jorges-3d.js) */
+.j3d-sec{overflow-x:clip}
+.gg-carril.j3d{display:block;position:relative;max-width:1320px;margin:0 auto;padding:18px 0 0;overflow:visible;perspective:1500px;perspective-origin:50% 40%;outline:none}
+.gg-carril.j3d:focus-visible{box-shadow:inset 0 0 0 2px var(--brasa);border-radius:14px}
+.j3d-escenario{position:relative;transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.j3d-agarrado .j3d-escenario{cursor:grabbing}
+.j3d-item{position:absolute!important;left:50%;top:0;transition:box-shadow .3s!important;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.j3d-item::after{content:"";position:absolute;inset:0;background:#14110D;opacity:var(--j3d-luz,0);pointer-events:none;transition:opacity .2s}
+.j3d-item img{-webkit-user-drag:none;pointer-events:none}
+.gg-prenda.j3d-item{box-shadow:0 10px 28px rgba(26,20,15,.08)}
+.gg-prenda.j3d-delante{box-shadow:0 26px 60px rgba(26,20,15,.22);border-color:#C9A46A}
+.gg-prenda.j3d-item:hover{transform:none}
+.gg-baldosa.j3d-item{border-radius:14px;box-shadow:0 14px 36px rgba(26,20,15,.14)}
+.gg-baldosa.j3d-delante{box-shadow:0 30px 70px rgba(26,20,15,.28),0 0 0 1px #C9A46A}
+.j3d-suelo{position:absolute;left:50%;bottom:-14px;width:min(560px,80vw);height:46px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,17,13,.18),transparent);pointer-events:none;z-index:-1}
+.j3d-flecha{position:absolute;top:42%;z-index:200;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(26,20,15,.14);transition:background .2s,transform .2s}
+.j3d-flecha:hover{background:#14110D;transform:scale(1.06)}
+.j3d-flecha svg{width:20px;height:20px;fill:none;stroke:#14110D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.j3d-flecha:hover svg{stroke:#fff}
+.j3d-ant{left:max(12px,calc(50% - 560px))}
+.j3d-sig{right:max(12px,calc(50% - 560px))}
+.j3d-puntos{display:flex;justify-content:center;gap:7px;margin:26px auto 0;padding-bottom:6px}
+.j3d-puntos button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#D8CDBA;cursor:pointer;transition:width .3s,background .3s}
+.j3d-puntos button.on{width:26px;background:#8C6B36}
+.j3d-quieto{display:block;margin:18px auto 0;background:none;border:1px solid rgba(255,255,255,.3);color:inherit;font:inherit;font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer;opacity:.8}
+.j3d-quieto:hover{opacity:1}
+@media(max-width:700px){.j3d-flecha{width:40px;height:40px;top:38%}.j3d-ant{left:6px}.j3d-sig{right:6px}.gg-carril.j3d{perspective:900px}}
 
 @media (max-width: 768px){ .hero{ min-height: auto; height: auto; align-items: flex-start; } .hero-min{ min-height: 62vh; } }
 </style>
@@ -265,7 +292,7 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 <section class="kl-carta" aria-label="Carta de color"><a href="producto/elixir-semi-gel-color-8ml.html"><img src="assets/p/t7664.webp" alt="" width="110" height="110" loading="lazy"><div><b>Los 80 colores de Elixir en una sola ficha</b><span>Pulsas un color y ves su foto. Sin buscar entre 80 productos sueltos.</span><span class="kl-gotas"><i style="background:#da948c"></i><i style="background:#efb7c5"></i><i style="background:#fd536b"></i><i style="background:#fd3f53"></i><i style="background:#d5506f"></i><i style="background:#d85258"></i><i style="background:#c80414"></i><i style="background:#d83e58"></i><i style="background:#cd011f"></i><i style="background:#a51f2a"></i><i style="background:#bf0020"></i><i style="background:#86d1de"></i><i style="background:#aabbe7"></i><i style="background:#cedcea"></i><i style="background:#f6e397"></i><i style="background:#fcdf88"></i><i style="background:#3a3637"></i><i style="background:#edeef0"></i><i style="background:#e7c1b4"></i><i style="background:#c3aead"></i><i style="background:#edb6b1"></i><i style="background:#373737"></i><i style="background:#884f6f"></i><i style="background:#7f305f"></i><i style="background:#7b2343"></i><i style="background:#765854"></i><i style="background:#4d071f"></i><i style="background:#742533"></i><i style="background:#7a0024"></i><i style="background:#703333"></i><i style="background:#4e2023"></i><i style="background:#61263c"></i><i style="background:#63031e"></i><i style="background:#4a101e"></i><i style="background:#861c17"></i><i style="background:#aa1513"></i><i style="background:#a71c23"></i><i style="background:#1e2049"></i><i style="background:#42425f"></i><i style="background:#dba4cb"></i><i style="background:#c9afca"></i><i style="background:#ff81d5"></i><i style="background:#d96184"></i><i style="background:#ca1687"></i><i style="background:#c6adae"></i><i style="background:#9c6b71"></i><i style="background:#9d5566"></i><i style="background:#cb929f"></i></span></div></a><a href="producto/lipstick-053-golden-rose.html"><img src="assets/p/10835.webp" alt="" width="110" height="110" loading="lazy"><div><b>Barra de labios Golden Rose: 23 tonos</b><span>Todos los tonos en la misma ficha, cada uno con su foto.</span><span class="kl-gotas"><i style="background:#f53f5b"></i><i style="background:#da786c"></i><i style="background:#fc49b2"></i><i style="background:#f73c96"></i><i style="background:#e8a4be"></i><i style="background:#d4318d"></i><i style="background:#e989b9"></i><i style="background:#df2444"></i><i style="background:#f95b3f"></i><i style="background:#a02847"></i><i style="background:#b31353"></i><i style="background:#b61e4e"></i><i style="background:#ea6866"></i><i style="background:#d1579d"></i><i style="background:#efa2a8"></i><i style="background:#594b4b"></i><i style="background:#fe887a"></i><i style="background:#973846"></i><i style="background:#b74e66"></i><i style="background:#b2626f"></i><i style="background:#77735f"></i><i style="background:#d56279"></i><i style="background:#c12225"></i></span></div></a></section><section class="kl-marcas" id="marcas"><h2>Compra por marca</h2><p>Las marcas profesionales con las que trabajamos.</p><div class="kl-marcas-fila"><a href="tienda.html#m-bifull">Bifull<small>94</small></a><a href="tienda.html#m-thuya">Thuya<small>35</small></a><a href="tienda.html#m-jj">JJ<small>33</small></a><a href="tienda.html#m-wella-profesional">Wella Profesional<small>33</small></a><a href="tienda.html#m-light-irridiance">Light Irridiance<small>13</small></a><a href="tienda.html#m-schwarzkopf">Schwarzkopf<small>10</small></a><a href="tienda.html#m-weelko">Weelko<small>10</small></a><a href="tienda.html#m-lendan">Lendan<small>8</small></a><a href="tienda.html#m-neozen">Neozen<small>7</small></a><a href="tienda.html#m-vv-pharm-foot">VV Pharm Foot<small>7</small></a><a href="tienda.html#m-neobeauty">Neobeauty<small>7</small></a><a href="tienda.html#m-proraso">Proraso<small>6</small></a><a href="tienda.html#m-hair-company">Hair Company<small>6</small></a><a href="tienda.html#m-keenwell">Keenwell<small>6</small></a><a href="tienda.html#m-red-one">Red One<small>6</small></a><a href="tienda.html#m-agiva">Agiva<small>5</small></a></div></section>
 <section class="gg-bloque gg-colecciones">
   <div class="gg-bloque-cab"><h2>Todas las secciones</h2></div>
-  <div class="gg-carril"><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#cosmetica"><span class="gg-baldosa-foto"><img src="assets/p/19083.webp" alt="Cosmética" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cosmética</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#unas"><span class="gg-baldosa-foto"><img src="assets/p/17336.webp" alt="Uñas" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Uñas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#estetica"><span class="gg-baldosa-foto"><img src="assets/p/13722.webp" alt="Estética y depilación" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Estética y depilación</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#cabello"><span class="gg-baldosa-foto"><img src="assets/p/11749.webp" alt="Cuidado del cabello" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cuidado del cabello</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#color"><span class="gg-baldosa-foto"><img src="assets/p/11245.webp" alt="Color y tintes" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Color y tintes</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#electricos"><span class="gg-baldosa-foto"><img src="assets/p/262.webp" alt="Eléctricos" width="400" height="533" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Eléctricos</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#afeitado"><span class="gg-baldosa-foto"><img src="assets/p/433.webp" alt="Cremas, geles y brochas" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cremas, geles y brochas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#aceites"><span class="gg-baldosa-foto"><img src="assets/p/22601.webp" alt="Aceites de barba" width="225" height="225" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Aceites de barba</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#cuchillas"><span class="gg-baldosa-foto"><img src="assets/p/20299.webp" alt="Cuchillas y hojas" width="244" height="206" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cuchillas y hojas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#packs"><span class="gg-baldosa-foto"><img src="assets/p/6629.webp" alt="Packs" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Packs</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#utillaje"><span class="gg-baldosa-foto"><img src="assets/p/15096.webp" alt="Equipamiento" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Equipamiento</b></span></a></div>
+  <div class="gg-carril"><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#cosmetica"><span class="gg-baldosa-foto"><img src="assets/p/17377.webp" alt="Cosmética" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cosmética</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#unas"><span class="gg-baldosa-foto"><img src="assets/p/17334.webp" alt="Uñas" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Uñas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#estetica"><span class="gg-baldosa-foto"><img src="assets/p/13911.webp" alt="Estética y depilación" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Estética y depilación</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#color"><span class="gg-baldosa-foto"><img src="assets/p/11247.webp" alt="Color y tintes" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Color y tintes</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#electricos"><span class="gg-baldosa-foto"><img src="assets/p/315.webp" alt="Eléctricos" width="400" height="342" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Eléctricos</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#afeitado"><span class="gg-baldosa-foto"><img src="assets/p/433.webp" alt="Cremas, geles y brochas" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cremas, geles y brochas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#aceites"><span class="gg-baldosa-foto"><img src="assets/p/22601.webp" alt="Aceites de barba" width="225" height="225" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Aceites de barba</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#cuchillas"><span class="gg-baldosa-foto"><img src="assets/p/19454.webp" alt="Cuchillas y hojas" width="200" height="252" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Cuchillas y hojas</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#packs"><span class="gg-baldosa-foto"><img src="assets/p/6629.webp" alt="Packs" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Packs</b></span></a><a class="gg-baldosa gg-baldosa-contain" href="tienda.html#utillaje"><span class="gg-baldosa-foto"><img src="assets/p/15100.webp" alt="Equipamiento" width="400" height="400" loading="lazy" style="object-fit:contain;background:#fff;padding:8%"></span><span class="gg-baldosa-txt"><b>Equipamiento</b></span></a></div>
 </section>
 <section class="gg-bloque gg-prendas-fila">
   <div class="gg-bloque-cab"><h2>Barba y afeitado · 1.958 productos</h2><a class="gg-bloque-todo" href="tienda.html">Ver todo</a></div>
@@ -337,21 +364,21 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/system-oil-complex-6x2ml-beauty.html">System oil complex 6X2ML beauty</a>
   <div class="gg-prenda-precio">8,77 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="cosmetica m-levissime" data-nombre="be boster flash active expositor">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/be-boster-flash-active-expositor.html"><img src="assets/p/19083.webp" alt="Be boster flash active expositor" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/be-boster-flash-active-expositor.html">Be boster flash active expositor</a>
+  <div class="gg-prenda-precio">48,41 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="cosmetica m-thuya" data-nombre="manos pies crema nut int regenerating 950 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/manos-pies-crema-nut-int-regenerating-950ml.html"><img src="assets/p/17456.webp" alt="Manos pies crema nut int regenerating 950 ml" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/manos-pies-crema-nut-int-regenerating-950ml.html">Manos pies crema nut int regenerating 950 ml</a>
+  <div class="gg-prenda-precio">35,10 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-bloque gg-prendas-fila gg-fila-extra">
   <div class="gg-bloque-cab"><h2>Para completar tu pedido<span class="gg-fila-total">menos de 10 €</span></h2><a class="gg-bloque-todo" href="tienda.html">Ver todo</a></div>
-  <div class="gg-carril gg-carril-prendas"><article class="gg-prenda" data-cats="barberia m-salon-line" data-nombre="coco trat profundo sos shampoo 300 ml">
-  <a class="gg-prenda-foto gg-foto-contain" href="producto/coco-trat-profundo-sos-shampoo-300ml.html"><img src="assets/p/13080.webp" alt="Coco trat profundo sos shampoo 300 ml" width="400" height="400" loading="lazy"></a>
-  <a class="gg-prenda-nombre" href="producto/coco-trat-profundo-sos-shampoo-300ml.html">Coco trat profundo sos shampoo 300 ml</a>
-  <div class="gg-prenda-precio">7,77 € <small>IVA incluido</small></div>
-</article>
-<article class="gg-prenda" data-cats="barberia m-salon-line" data-nombre="bomba crema para peinar original sos 300 ml">
-  <a class="gg-prenda-foto gg-foto-contain" href="producto/bomba-crema-para-peinar-original-sos-300ml.html"><img src="assets/p/13075.webp" alt="Bomba crema para peinar original sos 300 ml" width="400" height="400" loading="lazy"></a>
-  <a class="gg-prenda-nombre" href="producto/bomba-crema-para-peinar-original-sos-300ml.html">Bomba crema para peinar original sos 300 ml</a>
-  <div class="gg-prenda-precio">7,22 € <small>IVA incluido</small></div>
-</article>
-<article class="gg-prenda" data-cats="barberia aceites m-clubman" data-nombre="beard oil - aceite para barba 30 ml clubman pinaud">
+  <div class="gg-carril gg-carril-prendas"><article class="gg-prenda" data-cats="barberia aceites m-clubman" data-nombre="beard oil - aceite para barba 30 ml clubman pinaud">
   <a class="gg-prenda-foto gg-foto-contain" href="producto/beard-oil---aceite-para-barba-30ml-clubman-pinaud.html"><img src="assets/p/5956.webp" alt="Beard oil - aceite para barba 30 ml Clubman pinaud" width="280" height="280" loading="lazy"></a>
   <a class="gg-prenda-nombre" href="producto/beard-oil---aceite-para-barba-30ml-clubman-pinaud.html">Beard oil - aceite para barba 30 ml Clubman pinaud</a>
   <div class="gg-prenda-precio">9,55 € <small>IVA incluido</small></div>
@@ -380,6 +407,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-foto gg-foto-contain" href="producto/doble-filo-100-uds-20-pack-5-uds-treet-platinium-super-cuchillas.html"><img src="assets/p/22121.webp" alt="Doble filo 100 UDS-20 pack 5 uds treet platinium super cuchillas" width="400" height="410" loading="lazy"></a>
   <a class="gg-prenda-nombre" href="producto/doble-filo-100-uds-20-pack-5-uds-treet-platinium-super-cuchillas.html">Doble filo 100 UDS-20 pack 5 uds treet platinium super cuchillas</a>
   <div class="gg-prenda-precio">6,44 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barberia cuchillas m-ragnar" data-nombre="medias hojas inox ragnar cajita 100">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/medias-hojas-inox-ragnar-cajita-100-.html"><img src="assets/p/20299.webp" alt="Medias hojas inox Ragnar cajita 100" width="244" height="206" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/medias-hojas-inox-ragnar-cajita-100-.html">Medias hojas inox Ragnar cajita 100</a>
+  <div class="gg-prenda-precio">3,81 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barberia cuchillas m-treet-platinum" data-nombre="simples 1 pack de 100 uds treet platinium super cuchillas">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/simples-1-pack-de-100-uds-treet-platinium-super-cuchillas.html"><img src="assets/p/19634.webp" alt="Simples 1 pack de 100 uds treet platinium super cuchillas" width="400" height="410" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/simples-1-pack-de-100-uds-treet-platinium-super-cuchillas.html">Simples 1 pack de 100 uds treet platinium super cuchillas</a>
+  <div class="gg-prenda-precio">3,59 € <small>IVA incluido</small></div>
 </article>
 </div>
 </section>
@@ -425,6 +462,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/gel-on-off-animal-print-kit.html">Gel on-off animal print kit</a>
   <div class="gg-prenda-precio">55,36 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="unas m-thuya" data-nombre="nail drill accessories premium kit">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/nail-drill-accessories-premium-kit.html"><img src="assets/p/17336.webp" alt="Nail drill accessories premium kit" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/nail-drill-accessories-premium-kit.html">Nail drill accessories premium kit</a>
+  <div class="gg-prenda-precio">40,49 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="unas m-thuya" data-nombre="medium russian manicure kit">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/medium-russian-manicure-kit.html"><img src="assets/p/17335.webp" alt="Medium russian manicure kit" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/medium-russian-manicure-kit.html">Medium russian manicure kit</a>
+  <div class="gg-prenda-precio">11,53 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-bloque gg-prendas-fila gg-fila-extra">
@@ -468,6 +515,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-foto gg-foto-contain" href="producto/para-barba-aceite-proraso-30ml-400740.html"><img src="assets/p/2781.webp" alt="Para barba aceite Proraso 30 ml (400740)" width="400" height="400" loading="lazy"></a>
   <a class="gg-prenda-nombre" href="producto/para-barba-aceite-proraso-30ml-400740.html">Para barba aceite Proraso 30 ml (400740)</a>
   <div class="gg-prenda-precio">12,65 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barberia m-salon-line" data-nombre="coco trat profundo sos shampoo 300 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/coco-trat-profundo-sos-shampoo-300ml.html"><img src="assets/p/13080.webp" alt="Coco trat profundo sos shampoo 300 ml" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/coco-trat-profundo-sos-shampoo-300ml.html">Coco trat profundo sos shampoo 300 ml</a>
+  <div class="gg-prenda-precio">7,77 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="barberia m-salon-line" data-nombre="bomba crema para peinar original sos 300 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/bomba-crema-para-peinar-original-sos-300ml.html"><img src="assets/p/13075.webp" alt="Bomba crema para peinar original sos 300 ml" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/bomba-crema-para-peinar-original-sos-300ml.html">Bomba crema para peinar original sos 300 ml</a>
+  <div class="gg-prenda-precio">7,22 € <small>IVA incluido</small></div>
 </article>
 </div>
 </section>
@@ -513,6 +570,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/plancha-look-muster-hs.html">Plancha look Muster hs</a>
   <div class="gg-prenda-precio">27,04 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="electricos m-parlux" data-nombre="resistencia ohm 75 2600-2800-3000">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/resistencia-ohm-75-2600-2800-3000.html"><img src="assets/p/262.webp" alt="Resistencia ohm 75 2600-2800-3000" width="400" height="533" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/resistencia-ohm-75-2600-2800-3000.html">Resistencia ohm 75 2600-2800-3000</a>
+  <div class="gg-prenda-precio">12,98 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="electricos m-hair-clipper" data-nombre="hair clipper máquina de corte yellow">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/hair-clipper-maquina-de-corte-yellow.html"><img src="assets/p/313.webp" alt="Hair Clipper máquina de corte yellow" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/hair-clipper-maquina-de-corte-yellow.html">Hair Clipper máquina de corte yellow</a>
+  <div class="gg-prenda-precio">32,67 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-bloque gg-prendas-fila gg-fila-extra">
@@ -557,6 +624,11 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/molding-paste-113gr-clubman-pinaud.html">Molding paste 113 g Clubman pinaud</a>
   <div class="gg-prenda-precio">9,75 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="cabello m-aunt-jackie-s" data-nombre="coco cream curl boss curling gelee aunt jackie&#x27;s 426 g">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/coco-cream-curl-boss-curling-gelee-aunt-jackie-s-426g.html"><img src="assets/p/11749.webp" alt="Coco cream curl boss curling gelee Aunt Jackie&#x27;s 426 g" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/coco-cream-curl-boss-curling-gelee-aunt-jackie-s-426g.html">Coco cream curl boss curling gelee Aunt Jackie&#x27;s 426 g</a>
+  <div class="gg-prenda-precio">13,83 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-bloque gg-prendas-fila gg-fila-extra">
@@ -580,6 +652,21 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-foto gg-foto-contain" href="producto/spray-flexible-1-osis+-elastic-laca300ml.html"><img src="assets/p/821.webp" alt="Spray flexible (1) OSIS+ elastic LACA300ml" width="116" height="600" loading="lazy"></a>
   <a class="gg-prenda-nombre" href="producto/spray-flexible-1-osis+-elastic-laca300ml.html">Spray flexible (1) OSIS+ elastic LACA300ml</a>
   <div class="gg-prenda-precio">8,87 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="peinado m-schwarzkopf" data-nombre="spray fuerte (2) osis freeze laca 300 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/spray-fuerte-2-osis-freeze-laca-300ml.html"><img src="assets/p/824.webp" alt="Spray fuerte (2) OSIS freeze laca 300 ml" width="116" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/spray-fuerte-2-osis-freeze-laca-300ml.html">Spray fuerte (2) OSIS freeze laca 300 ml</a>
+  <div class="gg-prenda-precio">9,00 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="peinado m-schwarzkopf" data-nombre="mous super hold/silh esp500ml (ext-f)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/silh-esp500ml-ext-f.html"><img src="assets/p/905.webp" alt="Mous super hold/silh ESP500ml (ext-f)" width="400" height="578" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/silh-esp500ml-ext-f.html">Mous super hold/silh ESP500ml (ext-f)</a>
+  <div class="gg-prenda-precio">4,72 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="peinado m-schwarzkopf" data-nombre="mous super hold/silh esp 200 ml (ext-f)">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/silh-esp-200ml-ext-f.html"><img src="assets/p/906.webp" alt="Mous super hold/silh esp 200 ml (ext-f)" width="249" height="600" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/silh-esp-200ml-ext-f.html">Mous super hold/silh esp 200 ml (ext-f)</a>
+  <div class="gg-prenda-precio">5,51 € <small>IVA incluido</small></div>
 </article>
 </div>
 </section>
@@ -625,6 +712,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/60ml-5.html">Perfect me+ special mix koleston 0/33 60 ml</a>
   <div class="gg-prenda-precio">14,37 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="color m-wella-profesional" data-nombre="perfect me+ special mix koleston 0/43 60 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/60ml-6.html"><img src="assets/p/11245.webp" alt="Perfect me+ special mix koleston 0/43 60 ml" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/60ml-6.html">Perfect me+ special mix koleston 0/43 60 ml</a>
+  <div class="gg-prenda-precio">14,34 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="color m-wella-profesional" data-nombre="perfect me+ special mix koleston 0/44 60 ml">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/60ml-7.html"><img src="assets/p/11246.webp" alt="Perfect me+ special mix koleston 0/44 60 ml" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/60ml-7.html">Perfect me+ special mix koleston 0/44 60 ml</a>
+  <div class="gg-prenda-precio">14,37 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-bloque gg-prendas-fila gg-fila-extra">
@@ -668,6 +765,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-foto gg-foto-contain" href="producto/bolsa-40-bolas-de-algodon-lux-bifull.html"><img src="assets/p/13723.webp" alt="Bolsa 40 bolas de algodón lux Bifull" width="400" height="400" loading="lazy"></a>
   <a class="gg-prenda-nombre" href="producto/bolsa-40-bolas-de-algodon-lux-bifull.html">Bolsa 40 bolas de algodón lux Bifull</a>
   <div class="gg-prenda-precio">1,22 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="estetica m-bifull" data-nombre="algodón en zig zag lux 100 g bifull">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/algodon-en-zig-zag-lux-100gr-bifull.html"><img src="assets/p/13722.webp" alt="Algodón en zig zag lux 100 g Bifull" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/algodon-en-zig-zag-lux-100gr-bifull.html">Algodón en zig zag lux 100 g Bifull</a>
+  <div class="gg-prenda-precio">1,34 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="estetica m-bifull" data-nombre="algodón en zig zag lux 200 g bifull">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/algodon-en-zig-zag-lux-200gr-bifull.html"><img src="assets/p/13720.webp" alt="Algodón en zig zag lux 200 g Bifull" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/algodon-en-zig-zag-lux-200gr-bifull.html">Algodón en zig zag lux 200 g Bifull</a>
+  <div class="gg-prenda-precio">2,70 € <small>IVA incluido</small></div>
 </article>
 </div>
 </section>
@@ -737,6 +844,16 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
   <a class="gg-prenda-nombre" href="producto/coletero-invisible-doble-color-rosa-bifull.html">Coletero invisible doble color rosa Bifull</a>
   <div class="gg-prenda-precio">0,54 € <small>IVA incluido</small></div>
 </article>
+<article class="gg-prenda" data-cats="utillaje m-bifull" data-nombre="coletero invisible doble color verde bifull">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/coletero-invisible-doble-color-verde-bifull.html"><img src="assets/p/15096.webp" alt="Coletero invisible doble color verde Bifull" width="400" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/coletero-invisible-doble-color-verde-bifull.html">Coletero invisible doble color verde Bifull</a>
+  <div class="gg-prenda-precio">0,54 € <small>IVA incluido</small></div>
+</article>
+<article class="gg-prenda" data-cats="utillaje m-bifull" data-nombre="relleno moño castaño 11 cm filling bifull">
+  <a class="gg-prenda-foto gg-foto-contain" href="producto/relleno-mono-castano-11cm-filling-bifull.html"><img src="assets/p/15099.webp" alt="Relleno moño castaño 11 cm filling Bifull" width="279" height="400" loading="lazy"></a>
+  <a class="gg-prenda-nombre" href="producto/relleno-mono-castano-11cm-filling-bifull.html">Relleno moño castaño 11 cm filling Bifull</a>
+  <div class="gg-prenda-precio">1,91 € <small>IVA incluido</small></div>
+</article>
 </div>
 </section>
 <section class="gg-confianza"><span>Envío gratis a partir de 100 €</span><span>Entrega en 24/48 h, de lunes a viernes</span><span>Marcas profesionales: Wella, Schwarzkopf, Parlux, Proraso, Bifull</span></section>
@@ -766,6 +883,6 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 
 <div class="gg-demo-cinta" aria-hidden="true">Vista previa de la tienda nueva de Jorge&#x27;s Beauty Products · 400 de sus miles de productos · precios de su web a 15 de diciembre de 2026 · el carrito no cobra</div>
 <script src="assets/tienda.js"></script>
-<script src="assets/jorges.js"></script><script src="assets/jorges-aov-datos.js"></script><script src="assets/jorges-aov.js"></script>
+<script src="assets/jorges.js"></script><script src="assets/jorges-aov-datos.js"></script><script src="assets/jorges-aov.js"></script><script src="assets/jorges-3d.js"></script>
 </body>
 </html>

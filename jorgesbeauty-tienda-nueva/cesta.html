@@ -189,6 +189,33 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 .gg-mitades{display:none}
 /* carrito en el móvil: nombres largos y el botón de quitar sin salirse */
 @media(max-width:600px){.gg-cesta-tabla td{padding:12px 8px}.gg-cesta-prod{gap:8px}.gg-cesta-prod b{font-size:14px;line-height:1.3;font-family:var(--f-texto)}.gg-cesta-tabla img{width:44px;height:44px}.gg-cesta-quitar{font-size:0!important;padding:6px!important}.gg-cesta-quitar::after{content:"×";font-size:22px;line-height:1}}
+/* Jorge's (16-dic-2026): carruseles 3D de la portada (jorges-3d.js) */
+.j3d-sec{overflow-x:clip}
+.gg-carril.j3d{display:block;position:relative;max-width:1320px;margin:0 auto;padding:18px 0 0;overflow:visible;perspective:1500px;perspective-origin:50% 40%;outline:none}
+.gg-carril.j3d:focus-visible{box-shadow:inset 0 0 0 2px var(--brasa);border-radius:14px}
+.j3d-escenario{position:relative;transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.j3d-agarrado .j3d-escenario{cursor:grabbing}
+.j3d-item{position:absolute!important;left:50%;top:0;transition:box-shadow .3s!important;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.j3d-item::after{content:"";position:absolute;inset:0;background:#14110D;opacity:var(--j3d-luz,0);pointer-events:none;transition:opacity .2s}
+.j3d-item img{-webkit-user-drag:none;pointer-events:none}
+.gg-prenda.j3d-item{box-shadow:0 10px 28px rgba(26,20,15,.08)}
+.gg-prenda.j3d-delante{box-shadow:0 26px 60px rgba(26,20,15,.22);border-color:#C9A46A}
+.gg-prenda.j3d-item:hover{transform:none}
+.gg-baldosa.j3d-item{border-radius:14px;box-shadow:0 14px 36px rgba(26,20,15,.14)}
+.gg-baldosa.j3d-delante{box-shadow:0 30px 70px rgba(26,20,15,.28),0 0 0 1px #C9A46A}
+.j3d-suelo{position:absolute;left:50%;bottom:-14px;width:min(560px,80vw);height:46px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,17,13,.18),transparent);pointer-events:none;z-index:-1}
+.j3d-flecha{position:absolute;top:42%;z-index:200;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(26,20,15,.14);transition:background .2s,transform .2s}
+.j3d-flecha:hover{background:#14110D;transform:scale(1.06)}
+.j3d-flecha svg{width:20px;height:20px;fill:none;stroke:#14110D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.j3d-flecha:hover svg{stroke:#fff}
+.j3d-ant{left:max(12px,calc(50% - 560px))}
+.j3d-sig{right:max(12px,calc(50% - 560px))}
+.j3d-puntos{display:flex;justify-content:center;gap:7px;margin:26px auto 0;padding-bottom:6px}
+.j3d-puntos button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#D8CDBA;cursor:pointer;transition:width .3s,background .3s}
+.j3d-puntos button.on{width:26px;background:#8C6B36}
+.j3d-quieto{display:block;margin:18px auto 0;background:none;border:1px solid rgba(255,255,255,.3);color:inherit;font:inherit;font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer;opacity:.8}
+.j3d-quieto:hover{opacity:1}
+@media(max-width:700px){.j3d-flecha{width:40px;height:40px;top:38%}.j3d-ant{left:6px}.j3d-sig{right:6px}.gg-carril.j3d{perspective:900px}}
 
 @media (max-width: 768px){ .hero{ min-height: auto; height: auto; align-items: flex-start; } .hero-min{ min-height: 62vh; } }
 </style>
@@ -293,6 +320,6 @@ nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;backgr
 
 <div class="gg-demo-cinta" aria-hidden="true">Vista previa de la tienda nueva de Jorge&#x27;s Beauty Products · 400 de sus miles de productos · precios de su web a 15 de diciembre de 2026 · el carrito no cobra</div>
 <script src="assets/tienda.js"></script>
-<script src="assets/jorges.js"></script><script src="assets/jorges-aov-datos.js"></script><script src="assets/jorges-aov.js"></script>
+<script src="assets/jorges.js"></script><script src="assets/jorges-aov-datos.js"></script><script src="assets/jorges-aov.js"></script><script src="assets/jorges-3d.js"></script>
 </body>
 </html>
