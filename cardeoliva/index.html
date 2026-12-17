@@ -96,11 +96,31 @@
 </section>
 <section class="sec pieza" id="pieza" aria-labelledby="t-pieza">
   <div class="wrap">
-    <div class="sec-cab"><h2 id="t-pieza">Monta tu pedido</h2></div>
-    <p class="sec-sub">Elige productos de varias secciones y mira cómo se llena tu caja, con el total al momento.</p>
-    <div class="pieza-in" data-pieza="pack"></div>
+    <div class="sec-cab"><h2 id="t-pieza">¿Cuánto aceite gastáis en casa?</h2></div>
+    <p class="sec-sub">Dinos cuántos sois y cómo cocináis: te decimos qué formato te encaja y cuánto te dura cada uno.</p>
+    <div id="calcAceite"></div>
   </div>
 </section>
+<style>
+.ca{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.ca-paso{margin-bottom:26px}.ca-paso h3{font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ca-paso h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tinta);color:#fff;font-size:14px;font-family:inherit}
+.ca-chips{display:flex;flex-wrap:wrap;gap:8px}.ca-chips .chip{background:#fff;border-color:#d4d4d4;cursor:pointer;color:var(--tinta)}.ca-chips .chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.ca-res{border-top:1px solid #e5e5e5;padding-top:22px}.ca-gasto{font-size:17px;margin:0 0 6px}.ca-rec{font-size:17px;margin:0 0 18px;line-height:1.45}
+.ca-nota{font-size:13px;opacity:.65;margin:12px 0 0}
+.ca-formatos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ca-f{position:relative;background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:16px 14px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.ca-f.rec{border-color:var(--acento);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);transform:translateY(-8px)}
+.ca-img{display:block;aspect-ratio:3/4}.ca-img img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.ca-f.rec .ca-img img{transform:scale(1.06)}
+.ca-f-txt{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-weight:700}.ca-pr{white-space:nowrap}
+.ca-barra{height:8px;border-radius:99px;background:var(--suave,#f2f2f2);overflow:hidden}.ca-barra i{display:block;height:100%;width:0;background:var(--tinta);border-radius:99px;transition:width .5s}
+.ca-f.rec .ca-barra i{background:var(--acento)}.ca-dura{font-size:13px;opacity:.8}
+.ca-sello{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--acento);color:var(--acento-txt,#fff);font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.ca-f.rec .ca-sello{opacity:1}
+@media (max-width:900px){.ca{grid-template-columns:1fr;gap:28px}.ca-formatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media (prefers-reduced-motion:reduce){.ca-f,.ca-img img,.ca-barra i{transition:none}.ca-f.rec{transform:none}}
+</style>
 <section class="sec" id="tienda" aria-labelledby="t-tienda">
   <div class="wrap">
     <div class="sec-cab"><h2 id="t-tienda">Toda la tienda</h2>
@@ -254,6 +274,6 @@
 <div class="aviso" data-aviso role="status" aria-live="polite" hidden></div>
 
 <div class="cinta-demo" aria-hidden="true">Muestra de G&amp;G Elcano para CardeOliva · productos, precios y fotos de cardeoliva.es (17 de diciembre de 2026) · el carrito no cobra</div>
-<script src="assets/v2.js"></script><script src="assets/piezas.js"></script><script src="assets/configurador.js"></script>
+<script src="assets/v2.js"></script><script src="assets/piezas.js"></script><script src="assets/calculadora.js"></script>
 </body>
 </html>
