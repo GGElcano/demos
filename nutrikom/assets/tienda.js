@@ -8,7 +8,7 @@
   function pintar(){
     var b=leer(),n=b.reduce(function(a,x){return a+x.c},0),t=b.reduce(function(a,x){return a+x.c*x.p},0);
     document.querySelectorAll('[data-n-bolsa]').forEach(function(e){e.textContent=n});
-    var l=document.querySelector('[data-bolsa-lista]'); if(!l) return;
+    var l=document.querySelector('[data-bolsa-lista]'); if(!l){return}
     l.innerHTML=b.length?b.map(function(x,i){return '<div class="bolsa-item"><img src="'+(x.img.indexOf('data:')===0?x.img:pref+x.img)+'" alt=""><div>'+x.n+'<br><span style="color:#5d6063">'+x.c+' × '+euro(x.p)+'</span></div><button type="button" data-quitar="'+i+'" aria-label="Quitar '+x.n+'">Quitar</button></div>'}).join(''):'<p style="color:#5d6063">Tu bolsa está vacía.</p>';
     document.querySelector('[data-bolsa-total]').textContent=euro(t);
     meta(t,l);
@@ -21,14 +21,20 @@
     if(i===null||!OBJ.regalos[+i]){i=Math.floor(Math.random()*OBJ.regalos.length);try{localStorage.setItem(k,i)}catch(_){}}
     return OBJ.regalos[+i];
   }
-  function meta(t,lista){
-    var m=document.querySelector('[data-bolsa-meta]');if(!m||!OBJ)return;
-    if(!t){m.hidden=true;try{localStorage.removeItem(CLAVE+'-regalo')}catch(_){}return}
-    m.hidden=false;var E1=OBJ.envio,E2=OBJ.regalo,tx,g=regalo(t);
+  function metaHtml(t){
+    var E1=OBJ.envio,E2=OBJ.regalo,tx;
     if(t<E1)tx='Te faltan <b>'+euro(E1-t)+'</b> para el envío gratis';
-    else if(t<E2)tx='<b>Envío gratis conseguido.</b> Te faltan '+euro(E2-t)+' para un regalo sorpresa';
-    else tx='<b>Envío gratis y regalo sorpresa desbloqueados.</b> Te llevas un regalo al azar';
-    m.innerHTML='<p class="meta-txt">'+tx+'</p><div class="meta-barra"><i style="width:'+Math.min(100,t/E2*100)+'%"></i><span class="hito'+(t>=E1?' ok':'')+'" style="left:'+(E1/E2*100)+'%"></span><span class="hito'+(t>=E2?' ok':'')+'" style="left:100%"></span><span class="hito-et fin" style="left:'+(E1/E2*100)+'%">Envío gratis '+euro(E1)+'</span><span class="hito-et fin" style="left:100%">Regalo '+euro(E2)+'</span></div>';
+    else if(t<E2)tx='<b>Envío gratis conseguido.</b> Te faltan <b>'+euro(E2-t)+'</b> para un regalo sorpresa';
+    else tx='<b>Envío gratis y regalo sorpresa conseguidos.</b> Te llevas un regalo al azar';
+    return '<p class="meta-txt">'+tx+'</p><div class="meta-barra"><i style="width:'+Math.min(100,t/E2*100)+'%"></i><span class="hito'+(t>=E1?' ok':'')+'" style="left:'+(E1/E2*100)+'%"></span><span class="hito'+(t>=E2?' ok':'')+'" style="left:100%"></span><span class="hito-et fin" style="left:'+(E1/E2*100)+'%">Envío gratis '+euro(E1)+'</span><span class="hito-et fin" style="left:100%">Regalo '+euro(E2)+'</span></div>';
+  }
+  function meta(t,lista){
+    if(!OBJ)return;
+    document.querySelectorAll('[data-meta-viva]').forEach(function(v){v.innerHTML=metaHtml(t)});
+    var m=document.querySelector('[data-bolsa-meta]');if(!m)return;
+    if(!t){m.hidden=true;try{localStorage.removeItem(CLAVE+'-regalo')}catch(_){}return}
+    m.hidden=false;var g=regalo(t);
+    m.innerHTML=metaHtml(t);
     if(g&&lista)lista.insertAdjacentHTML('beforeend','<div class="bolsa-item regalo"><img src="'+pref+g.img+'" alt=""><div>Regalo sorpresa<br><span style="color:#5d6063">'+g.n+'</span></div><b>Gratis</b></div>');
   }
   function aviso(txt){var a=document.querySelector('.aviso');if(!a)return;a.textContent=txt;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove('ver')},2200)}
