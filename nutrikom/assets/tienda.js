@@ -11,9 +11,28 @@
     var l=document.querySelector('[data-bolsa-lista]'); if(!l) return;
     l.innerHTML=b.length?b.map(function(x,i){return '<div class="bolsa-item"><img src="'+(x.img.indexOf('data:')===0?x.img:pref+x.img)+'" alt=""><div>'+x.n+'<br><span style="color:#5d6063">'+x.c+' × '+euro(x.p)+'</span></div><button type="button" data-quitar="'+i+'" aria-label="Quitar '+x.n+'">Quitar</button></div>'}).join(''):'<p style="color:#5d6063">Tu bolsa está vacía.</p>';
     document.querySelector('[data-bolsa-total]').textContent=euro(t);
+    meta(t,l);
+  }
+  var OBJ=null;try{var oj=document.querySelector('[data-objetivos]');if(oj)OBJ=JSON.parse(oj.textContent)}catch(_){}
+  function regalo(t){
+    var k=CLAVE+'-regalo',i=null;
+    if(t<OBJ.regalo||!OBJ.regalos.length){return null}
+    try{i=localStorage.getItem(k)}catch(_){}
+    if(i===null||!OBJ.regalos[+i]){i=Math.floor(Math.random()*OBJ.regalos.length);try{localStorage.setItem(k,i)}catch(_){}}
+    return OBJ.regalos[+i];
+  }
+  function meta(t,lista){
+    var m=document.querySelector('[data-bolsa-meta]');if(!m||!OBJ)return;
+    if(!t){m.hidden=true;try{localStorage.removeItem(CLAVE+'-regalo')}catch(_){}return}
+    m.hidden=false;var E1=OBJ.envio,E2=OBJ.regalo,tx,g=regalo(t);
+    if(t<E1)tx='Te faltan <b>'+euro(E1-t)+'</b> para el envío gratis';
+    else if(t<E2)tx='<b>Envío gratis conseguido.</b> Te faltan '+euro(E2-t)+' para un regalo sorpresa';
+    else tx='<b>Envío gratis y regalo sorpresa desbloqueados.</b> Te llevas un regalo al azar';
+    m.innerHTML='<p class="meta-txt">'+tx+'</p><div class="meta-barra"><i style="width:'+Math.min(100,t/E2*100)+'%"></i><span class="hito'+(t>=E1?' ok':'')+'" style="left:'+(E1/E2*100)+'%"></span><span class="hito'+(t>=E2?' ok':'')+'" style="left:100%"></span><span class="hito-et fin" style="left:'+(E1/E2*100)+'%">Envío gratis '+euro(E1)+'</span><span class="hito-et fin" style="left:100%">Regalo '+euro(E2)+'</span></div>';
+    if(g&&lista)lista.insertAdjacentHTML('beforeend','<div class="bolsa-item regalo"><img src="'+pref+g.img+'" alt=""><div>Regalo sorpresa<br><span style="color:#5d6063">'+g.n+'</span></div><b>Gratis</b></div>');
   }
   function aviso(txt){var a=document.querySelector('.aviso');if(!a)return;a.textContent=txt;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove('ver')},2200)}
-  function anadir(it){var b=leer(),ya=b.find(function(y){return y.s===it.s});if(ya)ya.c++;else b.push({s:it.s,n:it.n,p:+it.p,img:it.img,c:1});guardar(b);aviso('Añadido a tu bolsa')}
+  function anadir(it){var c=Math.max(1,Math.min(99,parseInt(it.c,10)||1)),b=leer(),ya=b.find(function(y){return y.s===it.s});if(ya)ya.c+=c;else b.push({s:it.s,n:it.n,p:+it.p,img:it.img,c:c});guardar(b);aviso(c>1?'Añadidas '+c+' unidades a tu bolsa':'Añadido a tu bolsa')}
   window.GGanadir=anadir;
   var bolsa=document.querySelector('.bolsa');
   // filtro: en la portada se ven como mucho data-max piezas
@@ -28,7 +47,8 @@
     if((x=e.target.closest('[data-abrir-bolsa]'))){e.preventDefault();if(bolsa){bolsa.classList.add('abierta');pintar()}return}
     if((x=e.target.closest('[data-cerrar-bolsa]'))){bolsa.classList.remove('abierta');return}
     if((x=e.target.closest('[data-quitar]'))){var b=leer();b.splice(+x.dataset.quitar,1);guardar(b);return}
-    if((x=e.target.closest('[data-anadir]'))){e.preventDefault();anadir({s:x.dataset.s,n:x.dataset.n,p:x.dataset.p,img:x.dataset.img});return}
+    if((x=e.target.closest('[data-cant-d]'))){var iv=x.parentNode.querySelector('[data-cant-v]');iv.value=Math.max(1,Math.min(99,(parseInt(iv.value,10)||1)+(+x.dataset.cantD)));return}
+    if((x=e.target.closest('[data-anadir]'))){e.preventDefault();var cv=x.closest('.ficha-info');var q=cv&&cv.querySelector('[data-cant-v]');anadir({s:x.dataset.s,n:x.dataset.n,p:x.dataset.p,img:x.dataset.img,c:q?q.value:1});return}
     if((x=e.target.closest('[data-quieto]'))){var q=!document.documentElement.classList.contains('quieto');document.documentElement.classList.toggle('quieto',q);try{localStorage.setItem('gg-quieto',q?'1':'')}catch(_){}x.textContent=q?'Activar animaciones':'Reducir animaciones';return}
     if((x=e.target.closest('[data-filtro]'))){
       document.querySelectorAll('[data-filtro]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
