@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hakki Lleida · Buffet Menú Infinity desde 15,95 €</title>
+<meta name="description" content="Hakki, Passatge Pompeu 6, Lleida. Menú Infinity: sushi, teppanyaki, wok y cocina china. Mediodía de lunes a viernes 15,95 €, noches, fines de semana y festivos 21,95 €.">
+<meta name="theme-color" content="#0E0C0A">
+<link rel="canonical" href="https://ggelcano.github.io/demos/hakki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hakki">
+<meta property="og:title" content="Hakki Lleida · Menú Infinity desde 15,95 €">
+<meta property="og:description" content="Sushi, teppanyaki, wok y cocina china en Passatge Pompeu, 6. Más de 170 platos en la carta del Menú Infinity.">
+<meta property="og:url" content="https://ggelcano.github.io/demos/hakki/">
+<meta property="og:image" content="https://ggelcano.github.io/demos/hakki/assets/sushi-variado-carta.webp">
+<meta property="og:image:alt" content="Bandeja de rollos de sushi variados junto a la carta de Hakki">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal/cookie-banner.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Hakki","servesCuisine":["Japonesa","China"],"priceRange":"13,95 € - 21,95 €","telephone":"+34973257373","email":"hakkilleida@gmail.com","url":"https://www.hakki.es/","address":{"@type":"PostalAddress","streetAddress":"Passatge Pompeu, 6, bajos","postalCode":"25006","addressLocality":"Lleida","addressCountry":"ES"},"hasMenu":"https://www.hakki.es/wp-content/uploads/2023/02/Menu-hakki-lunch-2023.pdf"}
+</script>
+<script>try{if(localStorage.getItem('hk-quieto')==='1')document.documentElement.classList.add('quieto')}catch(e){}</script>
+<style>
+:root{
+  --noche:#0E0C0A; --noche-2:#17130F; --noche-3:#221C16;
+  --papel:#F4ECDF; --papel-2:#D8CBB6;
+  --oro:#C9A063; --oro-osc:#875A26;
+  --rojo:#C8222B; --rojo-2:#E0353E;
+  --linea:rgba(244,236,223,.14);
+  --display:"Shippori Mincho", "Times New Roman", serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --pad:clamp(1.25rem,5vw,6rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip;scrollbar-width:thin;scrollbar-color:var(--oro) var(--noche)}
+html,body{background:var(--noche)}
+body{color:var(--papel);font-family:var(--sans);font-size:1.0625rem;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--rojo);color:var(--papel)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:4px}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8900;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)'/%3E%3C/svg%3E");background-size:170px 170px}
+body::before{mix-blend-mode:multiply;opacity:.16}
+body::after{mix-blend-mode:screen;opacity:.09}
+#fluid{position:fixed;inset:0;z-index:9000;pointer-events:none;mix-blend-mode:screen}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9500;pointer-events:none;border-radius:50%;opacity:0}
+.cursor-dot{width:7px;height:7px;background:var(--rojo-2);margin:-3.5px 0 0 -3.5px}
+.cursor-ring{width:38px;height:38px;border:1.5px solid var(--oro);margin:-19px 0 0 -19px}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.progreso{position:fixed;right:0;top:0;width:4px;height:100%;z-index:9400;pointer-events:none;background:rgba(244,236,223,.06)}
+.progreso span{position:absolute;inset:0;background:var(--oro);transform:scaleY(0);transform-origin:top}
+@media (max-width:820px){.progreso{display:none}}
+
+/* Preloader */
+.preloader{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;color:var(--papel)}
+.preloader__curtain{position:absolute;inset:0;background:#070605;z-index:-1}
+.preloader__brand{position:absolute;top:clamp(1.5rem,5vh,3rem);left:var(--pad);overflow:hidden}
+.preloader__brand span{display:block}
+.preloader__brand img{width:140px;height:auto}
+.preloader__counter{overflow:hidden;line-height:1}
+.preloader__num{display:block;font-family:var(--display);font-weight:800;font-size:clamp(5rem,20vw,15rem);letter-spacing:-.03em;color:var(--oro)}
+.preloader__num i{font-style:normal;color:var(--rojo-2);font-size:.3em;vertical-align:super}
+
+/* Cabecera */
+.cabecera{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--pad);transition:background .4s,padding .4s,box-shadow .4s}
+.cabecera::before{content:"";position:absolute;inset:0 0 -60px 0;background:linear-gradient(180deg,rgba(7,6,5,.7),transparent);z-index:-1;pointer-events:none;transition:opacity .4s}
+.cabecera.scrolled{background:rgba(14,12,10,.92);backdrop-filter:blur(10px);padding-top:.6rem;padding-bottom:.6rem;box-shadow:0 1px 0 var(--linea)}
+.cabecera.scrolled::before{opacity:0}
+.cabecera__logo img{width:118px;height:auto}
+.cabecera__der{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.2rem)}
+.cabecera__nav{display:flex;gap:clamp(.9rem,2vw,1.9rem);font-weight:500;font-size:.95rem}
+.roll{position:relative;display:inline-block;text-decoration:none;overflow:hidden;height:1.3em;line-height:1.3}
+.roll span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll::after{content:attr(data-text);position:absolute;left:0;top:100%;color:var(--oro);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll:hover span,.roll:hover::after{transform:translateY(-100%)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.8rem 1.45rem;border-radius:999px;background:var(--rojo);color:#fff;font-weight:600;text-decoration:none;transition:background .3s,color .3s}
+.pill:hover{background:var(--oro);color:var(--noche)}
+.pill--ghost{background:transparent;color:var(--papel);border:1.5px solid rgba(244,236,223,.7)}
+.pill--ghost:hover{background:var(--papel);color:var(--noche);border-color:var(--papel)}
+.pill svg{width:18px;height:18px}
+@media (max-width:860px){.cabecera__nav{display:none}.cabecera__logo img{width:96px}.pill{padding:.68rem 1.1rem;font-size:.92rem}}
+
+/* Hero con vídeo */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#070605}
+.hero__fondo{position:absolute;inset:0}
+.hero__fondo video{width:100%;height:100%;object-fit:cover}
+.hero__trama{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.2px);background-size:3px 3px;pointer-events:none}
+.hero__scrim{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,5,.92) 0%,rgba(7,6,5,.6) 35%,rgba(7,6,5,.15) 65%,rgba(7,6,5,.35) 100%)}
+.hero__contenido{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem 3rem;padding:9rem var(--pad) clamp(2rem,6vh,4.5rem)}
+.hero__kicker{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--oro);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.hero__kicker::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--rojo-2)}
+.hero__titulo{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,8.4vw,8.6rem);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.hero__titulo em{font-style:normal;color:var(--oro);display:inline-block;white-space:nowrap}
+.hero__sub{margin-top:1.5rem;max-width:48ch;font-size:clamp(1.02rem,1.5vw,1.22rem);color:rgba(244,236,223,.9)}
+.hero__botones{display:flex;flex-direction:column;gap:.9rem;align-items:stretch}
+.hero__pausa{position:absolute;z-index:3;left:var(--pad);top:calc(100svh - 3.4rem);display:none}
+.pausa{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;letter-spacing:.06em;color:rgba(244,236,223,.8);padding:.4rem .2rem}
+.pausa svg{width:14px;height:14px}
+@media (max-width:768px){.hero{min-height:auto;height:auto;align-items:flex-start}}
+@media (max-width:820px){
+  .hero__contenido{grid-template-columns:1fr;padding-top:7rem;min-height:100svh;align-content:end;padding-bottom:4.5rem}
+  .hero__botones{align-items:flex-end}
+}
+.hero__pie{position:absolute;z-index:3;left:var(--pad);bottom:1rem}
+
+/* Marquee */
+.marquee{background:var(--rojo);color:#fff;overflow:hidden;padding:1.05rem 0}
+.marquee__track{display:flex;width:max-content;will-change:transform}
+.marquee__grupo{display:flex;flex-shrink:0}
+.marquee__grupo span{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,2.3rem);padding:0 1.8rem;white-space:nowrap;display:flex;align-items:center;gap:3.6rem}
+.marquee__grupo span::after{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--noche)}
+
+/* Bloques */
+.seccion{padding:clamp(4.5rem,11vw,10rem) var(--pad);position:relative}
+.kicker{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--oro);display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem}
+.kicker::before{content:"";width:2.2rem;height:1.5px;background:currentColor}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.2vw,4.7rem);line-height:1.02;letter-spacing:-.02em}
+h3{font-family:var(--display);font-weight:700;line-height:1.12}
+.lead{font-size:clamp(1.08rem,1.6vw,1.35rem);color:rgba(244,236,223,.8);max-width:56ch}
+
+/* Manifiesto */
+.manif{overflow:hidden}
+.manif__grande{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.9rem);line-height:1.15;max-width:22ch}
+.manif__grande .w{opacity:.16}
+html.quieto .manif__grande .w{opacity:1}
+.manif__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem;margin-top:clamp(3rem,6vw,5rem);align-items:start}
+.manif__txt{grid-column:1 / span 5;display:grid;gap:1.6rem;align-content:start}
+.pilar{border-top:1px solid var(--linea);padding-top:1rem;color:rgba(244,236,223,.78)}
+.pilar b{font-family:var(--display);font-size:1.35rem;display:block;margin-bottom:.3rem;color:var(--papel)}
+.manif__fotos{grid-column:7 / span 6;position:relative;min-height:38rem}
+.flotante{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.flotante img{width:100%;height:100%;object-fit:cover}
+.flotante--a{top:0;left:0;width:52%;aspect-ratio:2/3}
+.flotante--b{top:18%;right:0;width:44%;aspect-ratio:2/3}
+.flotante--c{bottom:-4%;left:30%;width:40%;aspect-ratio:1}
+
+/* Kaiten 3D */
+.kaiten{background:radial-gradient(ellipse at 50% 70%,rgba(201,160,99,.12),transparent 60%),var(--noche-2);overflow:hidden}
+.kaiten__cab{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.kaiten__escena{position:relative;height:clamp(380px,46vw,560px);margin-top:clamp(1.5rem,3vw,2.5rem);touch-action:pan-y;cursor:grab;--s:clamp(110px,13vw,190px)}
+.kaiten__escena.arrastrando{cursor:grabbing}
+.kaiten__cinta{position:absolute;left:50%;top:50%;width:80%;height:50%;transform:translate(-50%,-50%);border-radius:50%;border:clamp(18px,2.4vw,30px) solid #2B231B;box-shadow:inset 0 0 0 2px rgba(201,160,99,.35),0 0 0 2px rgba(201,160,99,.25),0 40px 80px rgba(0,0,0,.55);background:repeating-conic-gradient(from 0deg,transparent 0 4deg,rgba(201,160,99,.05) 4deg 5deg)}
+.kaiten__cinta::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(201,160,99,.35);animation:cinta 9s linear infinite}
+@keyframes cinta{to{transform:rotate(360deg)}}
+.kaiten__it{position:absolute;left:0;top:0;width:var(--s);height:var(--s);display:grid;place-items:center;will-change:transform,opacity;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.kaiten__it img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.kaiten__info{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:1.2rem;margin-top:.5rem}
+.kaiten__info small{display:block;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--oro)}
+.kaiten__info b{display:block;font-family:var(--display);font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.1}
+.kaiten__ctrl{display:flex;gap:.6rem;align-items:center}
+.circ{width:3.1rem;height:3.1rem;border-radius:50%;border:1.5px solid rgba(244,236,223,.6);display:grid;place-items:center;transition:background .3s,color .3s}
+.circ:hover{background:var(--papel);color:var(--noche)}
+.circ svg{width:20px;height:20px}
+.platos-grid{display:none;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.platos-grid figure{background:var(--noche-3);border-radius:10px;padding:1rem;text-align:center;font-size:.9rem}
+.platos-grid img{aspect-ratio:4/3;object-fit:contain;width:100%;margin-bottom:.5rem}
+html.quieto .kaiten__escena,html.quieto .kaiten__info{display:none}
+html.quieto .platos-grid{display:grid}
+
+/* Cifras */
+.cifras{background:var(--oro);color:var(--noche);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.cifras__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.cifra b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,7.6vw,7rem);line-height:.95;letter-spacing:-.03em}
+.cifra span{display:block;margin-top:.8rem;font-weight:600;max-width:24ch}
+@media (max-width:820px){.cifras__grid{grid-template-columns:1fr 1fr}}
+
+/* Menús */
+.menus__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.menu{position:relative;border:1px solid var(--linea);border-radius:14px;padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;background:var(--noche-2);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.menu:hover{transform:translateY(-6px);border-color:var(--oro)}
+.menu small{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--oro)}
+.menu h3{font-size:1.6rem}
+.menu p{color:rgba(244,236,223,.7);font-size:.95rem}
+.menu__precio{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,4.6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-spacing:-.02em}
+.menu__precio i{font-style:normal;font-size:.4em;color:var(--oro);margin-right:.25em}
+.menu a{margin-top:auto;font-weight:600;color:var(--oro);text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.menu a:hover{color:var(--papel)}
+.menu--estrella{background:var(--rojo);border-color:var(--rojo)}
+.menu--estrella small,.menu--estrella a{color:#fff}
+.menu--estrella p{color:rgba(255,255,255,.85)}
+.menus__nota{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.menus__nota div{border-top:1px solid var(--linea);padding-top:.8rem;color:rgba(244,236,223,.75);font-size:.95rem}
+.menus__nota b{display:block;font-family:var(--display);font-size:1.25rem;color:var(--papel)}
+@media (max-width:1080px){.menus__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.menus__grid,.menus__nota{grid-template-columns:1fr}}
+
+/* Calculadora */
+.calc{background:var(--papel);color:var(--noche)}
+.calc .kicker{color:var(--oro-osc)}
+.calc .lead{color:#4b3f33}
+.calc__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2.5rem;margin-top:clamp(2rem,4vw,3.5rem);align-items:start}
+.calc__form{grid-column:1 / span 7;display:grid;gap:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{padding:.7rem 1.1rem;border-radius:999px;border:1.5px solid var(--noche);font-weight:600;font-size:.95rem;text-align:left;transition:background .25s,color .25s}
+.chip small{display:block;font-weight:500;font-size:.78rem;opacity:.75}
+.chip[aria-pressed=true]{background:var(--noche);color:var(--papel)}
+.chip:hover{border-color:var(--rojo)}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(14,12,10,.15);padding:.9rem 0}
+.fila b{font-family:var(--display);font-size:1.2rem;display:block}
+.fila span{font-size:.9rem;color:#5d5044}
+.paso{display:flex;align-items:center;gap:.8rem}
+.paso button{width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid var(--noche);font-size:1.3rem;line-height:1;display:grid;place-items:center;transition:background .25s,color .25s}
+.paso button:hover{background:var(--noche);color:var(--papel)}
+.paso output{min-width:2ch;text-align:center;font-family:var(--display);font-weight:800;font-size:1.6rem}
+.etq{font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.ticket{grid-column:9 / span 4;position:sticky;top:6.5rem;background:var(--noche);color:var(--papel);border-radius:18px;padding:1.8rem 1.6rem;box-shadow:0 30px 60px rgba(14,12,10,.25)}
+.ticket img{width:110px;height:auto;margin-bottom:1.2rem}
+.ticket ul{list-style:none;display:grid;gap:.5rem;font-size:.95rem;border-top:1px dashed rgba(244,236,223,.3);padding-top:1rem;min-height:3rem}
+.ticket li{display:flex;justify-content:space-between;gap:1rem}
+.ticket__total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(244,236,223,.3);margin-top:1rem;padding-top:1rem}
+.ticket__total b{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,4vw,3.2rem);color:var(--oro);line-height:1}
+.ticket p{font-size:.8rem;color:rgba(244,236,223,.6);margin:1rem 0 1.2rem}
+.ticket .pill{width:100%}
+@media (max-width:980px){.calc__form,.ticket{grid-column:1 / -1}.ticket{position:relative;top:0}}
+
+/* Carrusel */
+.expe{background:var(--noche);overflow:hidden}
+.expe__cab{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.expe__ctrl{display:flex;align-items:center;gap:.8rem;font-family:var(--display);font-weight:700}
+.expe__ctrl button:disabled{opacity:.3;cursor:default}
+.carril{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 1.5rem;margin:0 calc(var(--pad) * -1);scroll-padding-left:var(--pad);scrollbar-width:none;cursor:grab}
+.carril::-webkit-scrollbar{display:none}
+.carril.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.foto{flex:0 0 clamp(260px,27vw,400px);scroll-snap-align:start;user-select:none}
+.foto__img{aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:#000}
+.foto__img img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.foto:hover img{transform:scale(1.05)}
+.foto figcaption{display:flex;justify-content:space-between;gap:1rem;padding-top:.8rem;font-family:var(--display);font-size:1.2rem}
+.foto figcaption span{font-family:var(--sans);font-size:.8rem;color:var(--oro);letter-spacing:.1em;text-transform:uppercase;align-self:center}
+@media (max-width:820px){.foto{flex-basis:78vw}}
+
+/* Zoom */
+.zoom{position:relative;height:300vh;background:#070605}
+.zoom__pin{height:100vh;width:100%;overflow:hidden;position:relative;display:flex;align-items:flex-end}
+.zoom__marco{position:absolute;inset:0;clip-path:inset(20% 14% 20% 14%)}
+.zoom__marco img{width:100%;height:100%;object-fit:cover}
+.zoom__marco::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,5,.88) 0%,rgba(7,6,5,.4) 45%,rgba(7,6,5,.05) 75%)}
+.zoom__texto{position:relative;z-index:2;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6.4vw,6rem);line-height:1.02;max-width:15ch;padding:0 var(--pad) clamp(2.5rem,9vh,5rem)}
+.zoom__texto em{font-style:normal;color:var(--oro)}
+
+/* Tiras */
+.tiras{overflow:hidden;padding:clamp(2rem,5vw,4.5rem) 0;background:var(--noche)}
+.tira{font-family:var(--display);font-weight:800;font-size:clamp(4rem,13vw,12rem);line-height:1;white-space:nowrap;will-change:transform}
+.tira--rellena{color:var(--oro)}
+.tira--contorno{color:transparent;-webkit-text-stroke:1.5px var(--papel)}
+
+/* Para llevar */
+.llevar{background:var(--rojo);color:#fff;overflow:hidden}
+.llevar__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem;align-items:center}
+.llevar__txt{grid-column:1 / span 6;display:grid;gap:1.3rem;justify-items:start}
+.llevar__txt .kicker{color:#fff}
+.llevar__txt p{max-width:46ch;color:rgba(255,255,255,.9);font-size:1.12rem}
+.llevar .pill{background:var(--noche)}
+.llevar .pill:hover{background:var(--papel);color:var(--noche)}
+.llevar__fotos{grid-column:7 / span 6;position:relative;height:clamp(300px,34vw,460px)}
+.llevar__fotos img{position:absolute;filter:drop-shadow(0 30px 30px rgba(0,0,0,.4))}
+.llevar__fotos img:nth-child(1){width:60%;left:0;top:8%}
+.llevar__fotos img:nth-child(2){width:44%;right:0;top:0}
+.llevar__fotos img:nth-child(3){width:46%;right:8%;bottom:0}
+@media (max-width:980px){.llevar__txt,.llevar__fotos{grid-column:1 / -1}}
+
+/* Contacto */
+.contacto{background:var(--noche-2)}
+.contacto__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2rem;margin-top:clamp(2rem,4vw,3rem)}
+.contacto__datos{grid-column:1 / span 5;display:grid;gap:1.4rem;align-content:start}
+.contacto__datos a{text-decoration:none;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2vw,1.6rem);display:block;border-bottom:1px solid var(--linea);padding-bottom:.6rem;transition:color .3s}
+.contacto__datos a:hover{color:var(--oro)}
+.contacto__datos small{display:block;font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:.2rem}
+.contacto__datos address{font-style:normal;font-size:1.15rem}
+.contacto__mapa{grid-column:7 / span 6;border-radius:14px;overflow:hidden;min-height:360px;background:rgba(244,236,223,.06)}
+.contacto__mapa iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
+.contacto__mapa .ggc-consent-fallback{padding:2rem;min-height:360px;display:grid;place-content:center;gap:1rem;text-align:center;background:var(--papel);color:var(--noche)}
+.contacto__mapa .ggc-consent-fallback *{color:var(--noche)}
+.contacto__mapa .ggc-consent-fallback button{color:var(--papel)}
+
+.pie{background:#070605;color:rgba(244,236,223,.7);padding:1.6rem var(--pad) 2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;font-size:.88rem;border-top:1px solid var(--linea)}
+.pie nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.pie a,.pie button{text-decoration:underline;text-underline-offset:3px}
+.pie a:hover,.pie button:hover{color:var(--oro)}
+.magnetico{display:inline-flex;position:relative}
+
+@media (max-width:980px){
+  .manif__grid,.calc__grid,.llevar__grid,.contacto__grid{grid-template-columns:minmax(0,1fr)}
+  .manif__grid>*,.calc__grid>*,.llevar__grid>*,.contacto__grid>*{grid-column:1 / -1 !important}
+  .manif__fotos{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .flotante{position:relative;inset:auto !important;width:100% !important}
+  .flotante--c{display:none}
+}
+html.quieto .preloader,html.quieto #fluid,html.quieto .progreso,html.quieto .cursor-dot,html.quieto .cursor-ring{display:none}
+html.quieto *{animation:none !important;transition:none !important}
+html.quieto .zoom{height:auto}
+html.quieto .zoom__pin{height:80vh}
+html.quieto .zoom__marco{clip-path:none}
+html.quieto .marquee__track{flex-wrap:wrap;width:auto}
+html.quieto .marquee__grupo[aria-hidden]{display:none}
+html.quieto .tira{white-space:normal;font-size:clamp(3rem,10vw,8rem)}
+</style>
+<script>(function(){function c(){var s=document.createElement('script');s.src='https://gg-vistas.ggelcano.workers.dev/v.js';s.async=true;document.head.appendChild(s)}if(document.readyState==='complete')c();else addEventListener('load',c)})();</script>
+</head>
+<body>
+
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__curtain"></div>
+  <div class="preloader__brand"><span><img src="assets/hakki-logo-claro.png" alt="" width="663" height="271"></span></div>
+  <div class="preloader__counter"><span class="preloader__num">0<i>%</i></span></div>
+</div>
+<div id="fluid" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="progreso" aria-hidden="true"><span></span></div>
+
+<header class="cabecera">
+  <a class="cabecera__logo" href="#" aria-label="Hakki, ir al inicio"><img src="assets/hakki-logo-claro.png" alt="Come to Hakki to be happy" width="663" height="271"></a>
+  <div class="cabecera__der">
+    <nav class="cabecera__nav" aria-label="principal">
+      <a class="roll" href="#menus" data-text="Menús"><span>Menús</span></a>
+      <a class="roll" href="#carta" data-text="La carta"><span>La carta</span></a>
+      <a class="roll" href="#calculadora" data-text="Grupos"><span>Grupos</span></a>
+      <a class="roll" href="#llevar" data-text="Para llevar"><span>Para llevar</span></a>
+      <a class="roll" href="#contacto" data-text="Contacto"><span>Contacto</span></a>
+    </nav>
+    <a class="pill" href="https://wa.me/34698858777" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Portada">
+    <div class="hero__fondo" data-hero-fondo>
+      <video data-hero-video muted loop playsinline autoplay preload="auto" poster="assets/hakki-portada-poster.webp" aria-hidden="true"></video>
+      <div class="hero__trama"></div>
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="hero__contenido">
+      <div>
+        <p class="hero__kicker">Come to Hakki to be happy · Lleida</p>
+        <h1 class="hero__titulo">Menú Infinity a mediodía, <em>15,95&nbsp;€</em></h1>
+        <p class="hero__sub">Sushi, teppanyaki, wok y cocina china: más de 170 platos para pedir y repetir. Noches, fines de semana y festivos, 21,95 €.</p>
+      </div>
+      <div class="hero__botones">
+        <a class="pill magnetico" href="#calculadora" data-magnetico><span class="magnetico__label">Calcula lo que os sale</span></a>
+        <a class="pill pill--ghost" href="https://wa.me/34698858777" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero__pie"><button type="button" class="pausa" data-pausa aria-label="Pausar el vídeo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>Pausar vídeo</span></button></div>
+  </section>
+
+  <div class="marquee" aria-label="En la carta">
+    <div class="marquee__track">
+      <div class="marquee__grupo"><span>Sushi</span><span>Nigiris</span><span>Sashimi</span><span>Teppanyaki</span><span>Wok</span><span>Ramen</span><span>Gyozas</span><span>Poke</span><span>Tartar</span><span>Postres</span></div>
+      <div class="marquee__grupo" aria-hidden="true"><span>Sushi</span><span>Nigiris</span><span>Sashimi</span><span>Teppanyaki</span><span>Wok</span><span>Ramen</span><span>Gyozas</span><span>Poke</span><span>Tartar</span><span>Postres</span></div>
+    </div>
+  </div>
+
+  <section class="seccion manif" id="hakki">
+    <p class="kicker" data-reveal>Menú Infinity</p>
+    <p class="manif__grande" data-manif>Rollos, nigiris, sashimi, plancha, wok, sopas y postres. Una sola carta, todo incluido, y repites lo que más te guste.</p>
+    <div class="manif__grid">
+      <div class="manif__txt">
+        <p class="lead" data-reveal>En Hakki, en Passatge Pompeu, 6, la carta del Menú Infinity tiene más de 170 platos repartidos en veinte secciones: de los rollos California a los gan guo, de los nigiris flambeados a los dorayakis.</p>
+        <div class="pilar" data-reveal><b>Sushi</b>Rollos especiales y California, nigiris, makis, gunkan, poke, sashimi, tataki y tartar.</div>
+        <div class="pilar" data-reveal><b>Cocina caliente</b>Teppanyaki a la plancha, yakisoba, yakiudon, yakimeshi, gyozas, ramen y los platos especiales de la casa.</div>
+        <div class="pilar" data-reveal><b>Para acabar</b>Mochis, dorayakis, fondant de chocolate, tarta de turrón y helados.</div>
+      </div>
+      <div class="manif__fotos">
+        <figure class="flotante flotante--a" data-speed="1"><img src="assets/fideos-wok.webp" alt="Fideos salteados levantados con palillos sobre un cuenco negro" width="1067" height="1600" loading="lazy"></figure>
+        <figure class="flotante flotante--b" data-speed="1.8"><img src="assets/rollo-mango-vino.webp" alt="Rollos de sushi con topping amarillo junto a una copa de vino" width="1067" height="1600" loading="lazy"></figure>
+        <figure class="flotante flotante--c" data-speed="2.6"><img src="assets/rollo-flor-gambas.webp" alt="Rollo flor de gambas en plato de cristal" width="1600" height="1600" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion kaiten" id="carta" aria-labelledby="t-carta">
+    <div class="kaiten__cab">
+      <div>
+        <p class="kicker" data-reveal>La carta, dando vueltas</p>
+        <h2 id="t-carta" data-reveal data-split="lines">Coge el que te apetezca</h2>
+      </div>
+      <p class="lead" style="max-width:38ch" data-reveal>Arrastra la cinta o usa las flechas. Son platos reales de la carta del Menú Infinity.</p>
+    </div>
+    <div class="kaiten__escena" data-kaiten aria-label="Platos de la carta: gira con las flechas o arrastrando" role="group" tabindex="0">
+      <div class="kaiten__cinta" aria-hidden="true"></div>
+    </div>
+    <div class="kaiten__info">
+      <div><small data-k-cat>Rollos especiales</small><b data-k-n>Rollo de aguacate</b></div>
+      <div class="kaiten__ctrl">
+        <button type="button" class="circ" data-k-ant aria-label="Plato anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="circ" data-k-sig aria-label="Plato siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a class="pill pill--ghost" href="https://www.hakki.es/wp-content/uploads/2023/02/Menu-Hakki-Dinner-2023.pdf" target="_blank" rel="noopener">Carta completa</a>
+      </div>
+    </div>
+    <div class="platos-grid" data-platos></div>
+  </section>
+
+  <section class="cifras" aria-label="Hakki en cifras">
+    <div class="cifras__grid">
+      <div class="cifra"><b><span data-cuenta data-target="170">170</span>+</b><span>platos en la carta del Menú Infinity</span></div>
+      <div class="cifra"><b data-cuenta data-target="20">20</b><span>secciones, del sushi a los postres</span></div>
+      <div class="cifra"><b>15,95 €</b><span>a mediodía, de lunes a viernes</span></div>
+      <div class="cifra"><b>0 €</b><span>los menores de 3 años</span></div>
+    </div>
+  </section>
+
+  <section class="seccion menus" id="menus">
+    <p class="kicker" data-reveal>Menús y precios</p>
+    <h2 data-reveal data-split="lines">Elige tu turno</h2>
+    <div class="menus__grid">
+      <article class="menu menu--estrella" data-reveal>
+        <small>De lunes a viernes</small><h3>Infinity mediodía</h3>
+        <div class="menu__precio">15,95 €</div>
+        <p>Buffet de la carta completa a la hora de comer.</p>
+        <a href="https://www.hakki.es/wp-content/uploads/2023/02/Menu-hakki-lunch-2023.pdf" target="_blank" rel="noopener">Ver menú</a>
+      </article>
+      <article class="menu" data-reveal>
+        <small>De lunes a viernes</small><h3>Infinity noche</h3>
+        <div class="menu__precio">21,95 €</div>
+        <p>La carta de noche, para cenar sin mirar el reloj.</p>
+        <a href="https://www.hakki.es/wp-content/uploads/2023/02/Menu-Hakki-Dinner-2023.pdf" target="_blank" rel="noopener">Ver menú</a>
+      </article>
+      <article class="menu" data-reveal>
+        <small>Fines de semana, vísperas y festivos</small><h3>Infinity</h3>
+        <div class="menu__precio">21,95 €</div>
+        <p>Comida y cena en fin de semana, vísperas y festivos.</p>
+        <a href="https://www.hakki.es/wp-content/uploads/2023/02/Menu-Hakki-Dinner-2023.pdf" target="_blank" rel="noopener">Ver menú</a>
+      </article>
+      <article class="menu" data-reveal>
+        <small>De lunes a viernes</small><h3>Menú del día</h3>
+        <div class="menu__precio"><i>desde</i>13,95 €</div>
+        <p>El menú del día de Hakki, para el día a día.</p>
+        <a href="https://www.hakki.es/wp-content/uploads/2023/04/Menu-del-Dia.pdf" target="_blank" rel="noopener">Ver menú</a>
+      </article>
+    </div>
+    <div class="menus__nota" data-reveal>
+      <div><b>Menores de 3 años</b>Entran gratis.</div>
+      <div><b>Niños</b>De 4 años hasta 120 cm, 10,95 €. Entre 120 y 140 cm, 12,95 €.</div>
+      <div><b>Bebida</b>Es necesario consumir una bebida por cada menú buffet. Bebida y postres no incluidos.</div>
+    </div>
+  </section>
+
+  <section class="seccion calc" id="calculadora">
+    <p class="kicker" data-reveal>Para grupos y familias</p>
+    <h2 data-reveal data-split="lines">¿Cuánto os sale?</h2>
+    <p class="lead" style="margin-top:1.3rem" data-reveal>Elige el turno, di cuántos venís y te sale la cuenta del buffet al momento. Luego nos lo mandas por WhatsApp y os guardamos la mesa.</p>
+    <div class="calc__grid">
+      <form class="calc__form" onsubmit="return false" data-calc aria-label="Calculadora del Menú Infinity">
+        <div>
+          <p class="etq">Turno</p>
+          <div class="chips" role="group" aria-label="Turno">
+            <button type="button" class="chip" data-turno="15.95" data-nombre="mediodía de lunes a viernes" aria-pressed="true">Mediodía<small>lunes a viernes · 15,95 €</small></button>
+            <button type="button" class="chip" data-turno="21.95" data-nombre="noche de lunes a viernes" aria-pressed="false">Noche<small>lunes a viernes · 21,95 €</small></button>
+            <button type="button" class="chip" data-turno="21.95" data-nombre="fin de semana, víspera o festivo" aria-pressed="false">Fin de semana<small>vísperas y festivos · 21,95 €</small></button>
+          </div>
+        </div>
+        <div>
+          <div class="fila"><div><b>Adultos</b><span>precio del turno</span></div><div class="paso"><button type="button" data-menos="ad" aria-label="Un adulto menos">−</button><output data-n="ad">2</output><button type="button" data-mas="ad" aria-label="Un adulto más">+</button></div></div>
+          <div class="fila"><div><b>Niños hasta 120 cm</b><span>de 4 años hasta 120 cm · 10,95 €</span></div><div class="paso"><button type="button" data-menos="n1" aria-label="Un niño menos">−</button><output data-n="n1">0</output><button type="button" data-mas="n1" aria-label="Un niño más">+</button></div></div>
+          <div class="fila"><div><b>Niños de 120 a 140 cm</b><span>12,95 €</span></div><div class="paso"><button type="button" data-menos="n2" aria-label="Un niño menos">−</button><output data-n="n2">0</output><button type="button" data-mas="n2" aria-label="Un niño más">+</button></div></div>
+          <div class="fila"><div><b>Menores de 3 años</b><span>gratis</span></div><div class="paso"><button type="button" data-menos="n0" aria-label="Un bebé menos">−</button><output data-n="n0">0</output><button type="button" data-mas="n0" aria-label="Un bebé más">+</button></div></div>
+        </div>
+      </form>
+      <aside class="ticket" aria-live="polite" data-reveal>
+        <img src="assets/hakki-logo-claro.png" alt="" width="663" height="271">
+        <ul data-lineas></ul>
+        <div class="ticket__total"><span>Total buffet</span><b data-total>31,90 €</b></div>
+        <p>Precios publicados por Hakki. Es necesario consumir una bebida por cada menú buffet; bebida y postres no incluidos.</p>
+        <a class="pill" data-wa href="https://wa.me/34698858777" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Reservar por WhatsApp</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="seccion expe" id="platos" aria-label="Platos estrella">
+    <div class="expe__cab">
+      <div>
+        <p class="kicker" data-reveal>Nuestros platos estrella</p>
+        <h2 data-reveal data-split="lines">Los más pedidos</h2>
+      </div>
+      <div class="expe__ctrl">
+        <button type="button" class="circ" data-expe-prev aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span><span data-expe-num>01</span> / 08</span>
+        <button type="button" class="circ" data-expe-next aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="carril" data-expe-rail>
+      <figure class="foto"><div class="foto__img"><img src="assets/sashimi.webp" alt="Sashimi de atún y salmón con hoja de bambú" width="1067" height="1600" loading="lazy" draggable="false"></div><figcaption>Sashimi <span>Sushi</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/tempura-gambas.webp" alt="Tempura de gambas sobre una bandeja de madera" width="1067" height="1600" loading="lazy" draggable="false"></div><figcaption>Tempura de gambas <span>Fritos</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/rollo-aguacate.webp" alt="Rollo de aguacate con copa de vino blanco" width="1600" height="1600" loading="lazy" draggable="false"></div><figcaption>Rollo de aguacate <span>Rollos</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/bolas-sesamo.webp" alt="Bola de sésamo sujeta con palillos sobre un cuenco" width="1067" height="1600" loading="lazy" draggable="false"></div><figcaption>Bolas de sésamo <span>Entrantes</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/gan-guo-marisco.webp" alt="Olla de marisco salteado sobre su hornillo" width="1600" height="1067" loading="lazy" draggable="false"></div><figcaption>Gan guo de marisco <span>Especiales</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/gyozas.webp" alt="Gyozas a la plancha con salsa" width="1600" height="1067" loading="lazy" draggable="false"></div><figcaption>Gyozas <span>Plancha</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/ramen.webp" alt="Cuenco de ramen con huevo y verduras" width="1600" height="1067" loading="lazy" draggable="false"></div><figcaption>Ramen <span>Sopas</span></figcaption></figure>
+      <figure class="foto"><div class="foto__img"><img src="assets/mochis.webp" alt="Mochis de colores en fila" width="1600" height="1067" loading="lazy" draggable="false"></div><figcaption>Mochis <span>Postres</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="zoom" aria-label="Come to Hakki to be happy">
+    <div class="zoom__pin">
+      <div class="zoom__marco"><img src="assets/sushi-variado-carta.webp" alt="" width="1600" height="1067" loading="lazy"></div>
+      <p class="zoom__texto" data-zoom-texto>Come to Hakki <em>to be happy.</em></p>
+    </div>
+  </section>
+
+  <section class="tiras" aria-hidden="true">
+    <div class="tira tira--rellena" data-tira="1">SUSHI · WOK · TEPPANYAKI · SUSHI · WOK · TEPPANYAKI</div>
+    <div class="tira tira--contorno" data-tira="-1">MENÚ INFINITY · MENÚ INFINITY · MENÚ INFINITY</div>
+  </section>
+
+  <section class="seccion llevar" id="llevar">
+    <div class="llevar__grid">
+      <div class="llevar__txt">
+        <p class="kicker" data-reveal>Para llevar</p>
+        <h2 data-reveal data-split="lines">¿Hoy mejor en casa?</h2>
+        <p data-reveal>Haz tu pedido de Hakki para recoger o a domicilio desde su página de pedidos.</p>
+        <a class="pill" href="https://www.hakki.pedidomovil.es/" target="_blank" rel="noopener" data-reveal>Hacer un pedido</a>
+      </div>
+      <div class="llevar__fotos" aria-hidden="true">
+        <img src="assets/platos/bandeja-2.webp" alt="" width="664" height="488" loading="lazy">
+        <img src="assets/platos/gyozas-de-gambas.webp" alt="" width="894" height="520" loading="lazy">
+        <img src="assets/platos/yakisoba-de-pollo-rebozado.webp" alt="" width="857" height="458" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contacto" id="contacto">
+    <p class="kicker" data-reveal>Contacto</p>
+    <h2 data-reveal data-split="lines">Os esperamos en Lleida</h2>
+    <div class="contacto__grid">
+      <div class="contacto__datos" data-reveal>
+        <div><small>Reservas por WhatsApp</small><a href="https://wa.me/34698858777" target="_blank" rel="noopener">698 858 777</a></div>
+        <div><small>Teléfono</small><a href="tel:+34973257373">973 257 373</a></div>
+        <div><small>Correo</small><a href="mailto:hakkilleida@gmail.com">hakkilleida@gmail.com</a></div>
+        <div><small>Dirección</small><address>Passatge Pompeu, 6, bajos<br>25006 Lleida</address></div>
+      </div>
+      <div class="contacto__mapa" data-reveal><iframe src="https://www.google.com/maps?q=Passatge%20Pompeu%206%2C%2025006%20Lleida&output=embed" title="Mapa para llegar a Hakki, Passatge Pompeu 6, Lleida" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span>© 2026 Hakki · Passatge Pompeu, 6 · Lleida</span>
+    <nav>
+      <a href="legal/aviso-legal.html">Aviso legal</a>
+      <a href="legal/politica-privacidad.html">Privacidad</a>
+      <a href="legal/politica-cookies.html">Cookies</a>
+      <button type="button" onclick="if(window.GGConsent){window.GGConsent.open();}">Configurar cookies</button>
+      <button type="button" data-quietud>Reducir animaciones</button>
+    </nav>
+    <span>Propuesta de diseño · G&amp;G Elcano</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const PLATOS = [
+  ['Rollo de aguacate','Rollos especiales','rollo-de-aguacate'],['Nigiri de salmón flambeado','Nigiris','nigiri-de-salmon-flambeado'],
+  ['Gyozas de gambas','Pasta','gyozas-de-gambas'],['Sashimi mixto','Sashimi, carpaccio, tataki','sashimi-mixto'],
+  ['Entrecot a la plancha','Teppanyaki','entrecot-a-la-plancha'],['Poke de atún','Gunkan y poke','poke-de-atun'],
+  ['Sake flambeado','Rollos especiales','sake-flambeado'],['Gan guo de marisco','Platos especiales','gan-guo-de-marisco'],
+  ['Bandeja 2','Sushi mixto','bandeja-2'],['Mini mochi','Postres','mini-mochi'],
+  ['California tempura','Rollos California','california-tempura-tempura-ebi'],['Gambas a la plancha','Teppanyaki','gambas-a-la-plancha'],
+  ['Nigiri de atún','Nigiris','nigiri-de-atun'],['Yakisoba de pollo rebozado','Pasta','yakisoba-de-pollo-rebozado'],
+  ['Tataki de atún','Sashimi, carpaccio, tataki','tataki-de-atun'],['Doble tartar de gambas','Tartar','doble-tartar-de-gambas'],
+  ['Gunkan de salmón y philadelphia','Gunkan y poke','gunkan-de-salmon-y-philadephia'],['Yakimeshi con curry','Arroz','yakimeshi-con-curry'],
+  ['Bolas de sésamo','Entrantes fritos','bolas-de-sesamo'],['Gambas con salsa picante','Platos especiales','gambas-con-salsa-picante'],
+  ['Onigiri sake','Onigiri y hoso maki','onigiri-sake'],['Fondant de chocolate y bola de helado','Postres','fondant-de-chocolate-y-bola-de-helado'],
+  ['Ramen de pollo','Sopa y ramen','ramen-de-pollo']
+];
+const QUIETO = document.documentElement.classList.contains('quieto');
+const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
+
+/* Botón del pie */
+{
+  const b = document.querySelector('[data-quietud]');
+  b.textContent = QUIETO ? 'Activar animaciones' : 'Reducir animaciones';
+  b.addEventListener('click', () => { try { localStorage.setItem('hk-quieto', QUIETO ? '0' : '1'); } catch (e) {} location.reload(); });
+}
+
+/* Vídeo de portada: el vertical en móvil; arranca siempre, con botón de pausa */
+{
+  const v = document.querySelector('[data-hero-video]'), b = document.querySelector('[data-pausa]');
+  const vertical = innerWidth < 700 && innerHeight > innerWidth;
+  v.poster = vertical ? 'assets/hakki-portada-movil-poster.webp' : 'assets/hakki-portada-poster.webp';
+  v.src = vertical ? 'assets/hakki-portada-movil.mp4' : 'assets/hakki-portada.mp4';
+  const pinta = () => { b.querySelector('span').textContent = v.paused ? 'Ver vídeo' : 'Pausar vídeo'; b.setAttribute('aria-label', v.paused ? 'Reproducir el vídeo' : 'Pausar el vídeo'); };
+  if (QUIETO) { v.removeAttribute('autoplay'); v.pause(); } else { v.play().catch(() => {}); }
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('play', pinta); v.addEventListener('pause', pinta); pinta();
+}
+
+/* Rejilla de platos (modo quieto) */
+document.querySelector('[data-platos]').innerHTML = PLATOS.map((p) => `<figure><img src="assets/platos/${p[2]}.webp" alt="${p[0]}" loading="lazy"><figcaption>${p[0]}</figcaption></figure>`).join('');
+
+/* Calculadora: funciona en los dos modos */
+(function calculadora(){
+  const f = document.querySelector('[data-calc]');
+  const chips = Array.from(f.querySelectorAll('[data-turno]'));
+  const n = { ad: 2, n1: 0, n2: 0, n0: 0 };
+  let turno = chips[0];
+  const eur = (x) => x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const lineas = document.querySelector('[data-lineas]'), total = document.querySelector('[data-total]'), wa = document.querySelector('[data-wa]');
+  function pinta(){
+    const pAd = +turno.dataset.turno;
+    const L = [];
+    if (n.ad) L.push([`${n.ad} adulto${n.ad > 1 ? 's' : ''} × ${eur(pAd)}`, n.ad * pAd]);
+    if (n.n1) L.push([`${n.n1} niño${n.n1 > 1 ? 's' : ''} hasta 120 cm × 10,95 €`, n.n1 * 10.95]);
+    if (n.n2) L.push([`${n.n2} niño${n.n2 > 1 ? 's' : ''} de 120 a 140 cm × 12,95 €`, n.n2 * 12.95]);
+    if (n.n0) L.push([`${n.n0} menor${n.n0 > 1 ? 'es' : ''} de 3 años`, 0]);
+    lineas.innerHTML = L.map((l) => `<li><span>${l[0]}</span><span>${eur(l[1])}</span></li>`).join('') || '<li><span>Añade a alguien</span><span>0,00 €</span></li>';
+    const t = L.reduce((s, l) => s + l[1], 0);
+    total.textContent = eur(t);
+    f.querySelectorAll('[data-n]').forEach((o) => { o.textContent = n[o.dataset.n]; });
+    const quien = [n.ad && `${n.ad} adulto${n.ad > 1 ? 's' : ''}`, n.n1 && `${n.n1} niño${n.n1 > 1 ? 's' : ''} hasta 120 cm`, n.n2 && `${n.n2} niño${n.n2 > 1 ? 's' : ''} de 120 a 140 cm`, n.n0 && `${n.n0} menor${n.n0 > 1 ? 'es' : ''} de 3 años`].filter(Boolean).join(', ');
+    wa.href = 'https://wa.me/34698858777?text=' + encodeURIComponent(`Hola, quería reservar mesa en Hakki para ${quien}, en el turno de ${turno.dataset.nombre}. ¿Qué día tenéis sitio?`);
+  }
+  chips.forEach((c) => c.addEventListener('click', () => { turno = c; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); pinta(); }));
+  f.querySelectorAll('[data-mas]').forEach((b) => b.addEventListener('click', () => { n[b.dataset.mas] = Math.min(40, n[b.dataset.mas] + 1); pinta(); }));
+  f.querySelectorAll('[data-menos]').forEach((b) => b.addEventListener('click', () => { n[b.dataset.menos] = Math.max(0, n[b.dataset.menos] - 1); pinta(); }));
+  pinta();
+})();
+
+/* Carrusel simple de platos estrella (carril nativo con snap) */
+(function carrusel(){
+  const rail = document.querySelector('[data-expe-rail]'), cards = Array.from(rail.children);
+  const num = document.querySelector('[data-expe-num]'), prev = document.querySelector('[data-expe-prev]'), next = document.querySelector('[data-expe-next]');
+  const paso = () => (cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth);
+  function act(){ const x = rail.scrollLeft; num.textContent = String(Math.min(Math.round(x / paso()) + 1, cards.length)).padStart(2, '0'); prev.disabled = x <= 4; next.disabled = x >= rail.scrollWidth - rail.clientWidth - 4; }
+  rail.addEventListener('scroll', act, { passive: true }); addEventListener('resize', act);
+  prev.addEventListener('click', () => rail.scrollBy({ left: -paso(), behavior: 'smooth' }));
+  next.addEventListener('click', () => rail.scrollBy({ left: paso(), behavior: 'smooth' }));
+  let arr = false, x0 = 0, l0 = 0;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; arr = true; x0 = e.clientX; l0 = rail.scrollLeft; rail.classList.add('arrastrando'); rail.setPointerCapture(e.pointerId); });
+  rail.addEventListener('pointermove', (e) => { if (arr) rail.scrollLeft = l0 - (e.clientX - x0); });
+  ['pointerup', 'pointercancel'].forEach((ev) => rail.addEventListener(ev, () => { arr = false; rail.classList.remove('arrastrando'); }));
+  act();
+})();
+
+if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Lenis || QUIETO) {
+  const p = document.querySelector('.preloader'); if (p) p.style.display = 'none';
+  if (!QUIETO) document.documentElement.classList.add('quieto');
+  const cab = document.querySelector('.cabecera'); const sol = () => cab.classList.toggle('scrolled', scrollY > 80);
+  addEventListener('scroll', sol, { passive: true }); sol();
+} else {
+
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+CustomEase.create('hop', '0.56, 0, 0.35, 0.98');
+const FINE = matchMedia('(pointer: fine)').matches && matchMedia('(any-hover: hover)').matches;
+
+const lenis = new Lenis({ autoRaf: false });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((t) => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.stop();
+window.__lenis = lenis;
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const id = a.getAttribute('href');
+  if (id.length < 2) { e.preventDefault(); lenis.scrollTo(0); return; }
+  const el = document.querySelector(id); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -40 }); }
+}));
+
+/* ── KAITEN: la cinta de sushi con los platos reales dando vueltas ── */
+(function kaiten(){
+  const esc = document.querySelector('[data-kaiten]');
+  const eN = document.querySelector('[data-k-n]'), eC = document.querySelector('[data-k-cat]');
+  const els = PLATOS.slice(0, 16).map((p) => { const d = document.createElement('div'); d.className = 'kaiten__it'; d.innerHTML = `<img src="assets/platos/${p[2]}.webp" alt="${p[0]}" draggable="false" loading="lazy">`; esc.appendChild(d); return d; });
+  const n = els.length, cinta = esc.querySelector('.kaiten__cinta');
+  let th = 0, vel = 0.0016, W = 0, H = 0, S = 0, frente = -1, arr = false, x0 = 0, t0 = 0, movido = false, pausa = false, visible = false, meta = null;
+  const medir = () => { W = esc.clientWidth; H = esc.clientHeight; S = els[0].offsetWidth; };
+  medir(); addEventListener('resize', medir);
+  function pinta(){
+    const rx = Math.min(W * 0.42, 600), ry = Math.min(H * 0.27, 170), cx = W / 2, cy = H * 0.5;
+    cinta.style.width = (rx * 2) + 'px'; cinta.style.height = (ry * 2) + 'px';
+    let mejor = -1, md = -9;
+    els.forEach((el, i) => {
+      const a = (i / n - th) * Math.PI * 2, d = (Math.cos(a) + 1) / 2;
+      const s = 0.45 + 0.75 * d * d, x = cx + rx * Math.sin(a) - S / 2, y = cy + ry * Math.cos(a) - S * 0.62;
+      el.style.transform = `translate(${x}px,${y}px) scale(${s})`; el.style.zIndex = Math.round(d * 100); el.style.opacity = (0.35 + 0.65 * d).toFixed(2);
+      if (d > md) { md = d; mejor = i; }
+    });
+    if (mejor !== frente) { frente = mejor; eN.textContent = PLATOS[mejor][0]; eC.textContent = PLATOS[mejor][1]; }
+  }
+  function bucle(){
+    if (meta !== null) { th += (meta - th) * 0.09; if (Math.abs(meta - th) < 0.0004) { th = meta; meta = null; } }
+    else if (!arr && !pausa && visible && !document.hidden) th += vel;
+    pinta(); requestAnimationFrame(bucle);
+  }
+  requestAnimationFrame(bucle);
+  const ir = (k) => { const base = Math.round(th * n) / n; meta = base + k / n; };
+  document.querySelector('[data-k-ant]').addEventListener('click', () => ir(-1));
+  document.querySelector('[data-k-sig]').addEventListener('click', () => ir(1));
+  esc.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') ir(-1); if (e.key === 'ArrowRight') ir(1); });
+  esc.addEventListener('pointerdown', (e) => { arr = true; movido = false; x0 = e.clientX; t0 = th; meta = null; });
+  addEventListener('pointermove', (e) => { if (!arr) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) { movido = true; esc.classList.add('arrastrando'); } if (movido) th = t0 - dx / (W * 2.2); }, { passive: true });
+  const suelta = () => { if (!arr) return; arr = false; esc.classList.remove('arrastrando'); if (movido) meta = Math.round(th * n) / n; };
+  addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+  esc.addEventListener('mouseenter', () => { pausa = true; }); esc.addEventListener('mouseleave', () => { pausa = false; });
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(esc);
+})();
+
+/* ── ESTELA FLUIDA (receta aprobada + fixes de móvil) ── */
+import('https://cdn.jsdelivr.net/npm/webgl-fluid-enhanced@0.8.0/+esm').then((mod) => {
+  const cont = document.getElementById('fluid');
+  const sim = new mod.default(cont);
+  Object.assign(cont.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '9000', pointerEvents: 'none' });
+  dispatchEvent(new Event('resize'));
+  sim.setConfig({ simResolution: MOBILE ? 96 : 128, dyeResolution: MOBILE ? 512 : 1024, densityDissipation: 2.2, velocityDissipation: 1.4,
+    pressureIterations: MOBILE ? 8 : 10, curl: 28, splatRadius: MOBILE ? 0.12 : 0.1, splatForce: 5000, hover: false, colorful: false,
+    colorPalette: ['#C9A063', '#875A26', '#C8222B'], transparent: true, bloom: false, sunrays: false });
+  sim.start();
+  let fluidPaused = false;
+  const setFluid = (run) => { if (run === !fluidPaused) return; fluidPaused = sim.togglePause(); gsap.to(cont, { opacity: run ? 1 : 0, duration: run ? 0.25 : 1.1, ease: 'power1.out', overwrite: true }); };
+  let idleT = 0;
+  const wake = () => { setFluid(true); clearTimeout(idleT); idleT = setTimeout(() => setFluid(false), 1400); };
+  wake();
+  const fcv = cont.querySelector('canvas');
+  const sx = () => (fcv && fcv.clientWidth) ? fcv.width / fcv.clientWidth : (devicePixelRatio || 1);
+  let lastX = null, lastY = null, accX = 0, accY = 0, curX = 0, curY = 0, pending = false;
+  const flush = () => { pending = false; if (Math.abs(accX) + Math.abs(accY) > 4) { wake(); sim.splatAtLocation(curX * sx(), curY, accX, accY); } accX = accY = 0; };
+  const feed = (x, y) => { if (lastX !== null) { accX += (x - lastX) * 2.5; accY += (y - lastY) * 2.5; } lastX = x; lastY = y; curX = x; curY = y; if (!pending) { pending = true; requestAnimationFrame(flush); } };
+  const reset = () => { lastX = lastY = null; accX = accY = 0; };
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') feed(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) { lastX = t.clientX; lastY = t.clientY; } }, { passive: true });
+  addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) feed(t.clientX, t.clientY); }, { passive: true });
+  addEventListener('touchend', reset, { passive: true }); addEventListener('touchcancel', reset, { passive: true });
+  document.addEventListener('visibilitychange', () => { document.hidden ? setFluid(false) : wake(); });
+  window.__fluidBurst = () => { const W = innerWidth, H = innerHeight; wake(); for (let i = 0; i <= 5; i++) { const t = i / 5; setTimeout(() => { wake(); sim.splatAtLocation(W * (0.15 + t * 0.7) * sx(), H * (0.6 - Math.sin(t * Math.PI) * 0.22), 180 * (1 - t * 0.4), -70 * Math.cos(t * Math.PI)); }, i * 70); } };
+}).catch(() => {});
+
+/* ── Cursor dot + ring ── */
+if (FINE) (function(){
+  const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+  const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' }), dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
+  const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
+  let visto = false;
+  addEventListener('pointermove', (e) => { if (!visto) { gsap.to([dot, ring], { opacity: 1, duration: 0.4 }); visto = true; } dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+  document.querySelectorAll('a, button').forEach((el) => { el.addEventListener('mouseenter', () => gsap.to(ring, { scale: 1.9, duration: 0.35 })); el.addEventListener('mouseleave', () => gsap.to(ring, { scale: 1, duration: 0.35 })); });
+})();
+
+/* ── COREOGRAFÍA ── */
+document.fonts.ready.then(() => {
+  const mm = gsap.matchMedia();
+  mm.add({ isDesktop: '(min-width: 981px)', isMobile: '(max-width: 980px)' }, (ctx) => {
+    function revealHero(){
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      const st = SplitText.create('.hero__titulo', { type: 'words, chars', mask: 'chars' });
+      tl.from(st.chars, { yPercent: 120, duration: 1, stagger: 0.014 }, 0.2);
+      const ss = SplitText.create('.hero__sub', { type: 'lines', mask: 'lines' });
+      tl.from(ss.lines, { yPercent: 105, duration: 0.9, stagger: 0.06 }, 0.45);
+      tl.from('.hero__kicker', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.35);
+      tl.from('.hero__botones > *', { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.1 }, 0.75);
+      tl.from('.cabecera', { autoAlpha: 0, y: -16, duration: 0.8 }, 0.3);
+      return tl;
+    }
+    const num = document.querySelector('.preloader__num'), pr = { v: 0 };
+    const minima = new Promise((res) => gsap.to(pr, { v: 100, duration: 1.9, ease: 'steps(14)', onUpdate: () => { num.firstChild.textContent = Math.round(pr.v); }, onComplete: res }));
+    const real = new Promise((res) => { if (document.readyState === 'complete') res(); else addEventListener('load', res, { once: true }); setTimeout(res, 5000); });
+    Promise.all([minima, real]).then(() => {
+      gsap.timeline()
+        .to('.preloader__num', { yPercent: -110, duration: 0.65, ease: 'expo.in' })
+        .to('.preloader__brand span', { yPercent: -110, duration: 0.5, ease: 'expo.in' }, '<')
+        .to('.preloader__curtain', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'hop' }, '-=0.1')
+        .set('.preloader', { display: 'none' })
+        .add(revealHero(), '-=0.75')
+        .call(() => { lenis.start(); gsap.fromTo('[data-hero-fondo] video', { scale: 1.14 }, { scale: 1, duration: 4.6, ease: 'power2.out' }); }, null, '-=1.2')
+        .call(() => window.__fluidBurst && window.__fluidBurst(), null, '-=0.9');
+    });
+
+    ScrollTrigger.create({ start: 80, onUpdate: (s) => document.querySelector('.cabecera').classList.toggle('scrolled', s.scroll() > 80) });
+    gsap.to('[data-hero-fondo]', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__contenido', { yPercent: -10, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: true } });
+    gsap.to('.progreso span', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+
+    /* Manifiesto: palabras que se encienden con el scroll */
+    {
+      const sp = SplitText.create('[data-manif]', { type: 'words', wordsClass: 'w' });
+      gsap.to(sp.words, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: '[data-manif]', start: 'top 80%', end: 'bottom 45%', scrub: 1 } });
+    }
+    if (ctx.conditions.isDesktop) gsap.utils.toArray('.flotante').forEach((el) => {
+      const sp = +el.dataset.speed || 1;
+      gsap.fromTo(el, { yPercent: 12 * sp }, { yPercent: -12 * sp, ease: 'none', scrollTrigger: { trigger: '.manif__grid', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    });
+
+    gsap.utils.toArray('.cifra').forEach((el, i) => gsap.fromTo(el, { y: 60 + i * 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.cifras', start: 'top 95%', end: 'top 50%', scrub: 1 } }));
+    document.querySelectorAll('[data-cuenta]').forEach((el) => {
+      const c = { v: 0 }, obj = +el.dataset.target;
+      gsap.to(c, { v: obj, duration: 2, ease: 'power2.out', snap: { v: 1 }, scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => { el.textContent = Math.round(c.v); } });
+    });
+
+    {
+      const tr = document.querySelector('.marquee__track');
+      const marq = gsap.to(tr, { xPercent: -50, ease: 'none', duration: 30, repeat: -1 });
+      marq.totalTime(30 * 1000);
+      let obj = 1;
+      ScrollTrigger.create({ onUpdate: (s) => { const v = s.getVelocity(); obj = gsap.utils.clamp(-6, 6, (v < 0 ? -1 : 1) * Math.max(1, Math.abs(v) / 500)); } });
+      gsap.ticker.add(() => { marq.timeScale(gsap.utils.interpolate(marq.timeScale(), obj, 0.06)); obj += (1 - obj) * 0.04; });
+    }
+
+    /* Zoom inmersivo */
+    {
+      const zs = SplitText.create('[data-zoom-texto]', { type: 'words' });
+      gsap.timeline({ scrollTrigger: { trigger: '.zoom', start: 'top top', end: 'bottom bottom', pin: '.zoom__pin', pinSpacing: false, scrub: 1, anticipatePin: 1 } })
+        .fromTo('.zoom__marco', { clipPath: 'inset(20% 14% 20% 14%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', duration: 0.35 }, 0)
+        .fromTo('.zoom__marco img', { scale: 1.14 }, { scale: 1, ease: 'none', duration: 0.5 }, 0)
+        .fromTo(zs.words, { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, stagger: 0.04, duration: 0.25, ease: 'none' }, 0.3);
+    }
+    document.querySelectorAll('[data-tira]').forEach((el) => { const d = +el.dataset.tira; gsap.fromTo(el, { xPercent: d * 8 }, { xPercent: d * -8, ease: 'none', scrollTrigger: { trigger: '.tiras', start: 'top bottom', end: 'bottom top', scrub: 1 } }); });
+
+    /* Para llevar: los platos suben flotando */
+    gsap.utils.toArray('.llevar__fotos img').forEach((el, i) => gsap.fromTo(el, { yPercent: 30 + i * 15, rotate: i % 2 ? 8 : -8 }, { yPercent: -10, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.llevar', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+
+    /* Menús: tarjetas que entran escalonadas */
+    gsap.utils.toArray('.menu').forEach((el, i) => gsap.fromTo(el, { y: 80 + i * 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.menus__grid', start: 'top 95%', end: 'top 55%', scrub: 1 } }));
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.classList.contains('menu')) return;
+      if (el.dataset.split === 'lines') {
+        SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) });
+      } else {
+        gsap.fromTo(el, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      }
+    });
+
+    if (FINE) document.querySelectorAll('[data-magnetico]').forEach((el) => {
+      const lab = el.querySelector('.magnetico__label');
+      const xT = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' }), yT = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
+      const lx = gsap.quickTo(lab, 'x', { duration: 0.6, ease: 'power3.out' }), ly = gsap.quickTo(lab, 'y', { duration: 0.6, ease: 'power3.out' });
+      el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); xT(dx * 0.35); yT(dy * 0.35); lx(dx * 0.4); ly(dy * 0.4); });
+      el.addEventListener('mouseleave', () => gsap.to([el, lab], { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.3)' }));
+    });
+    ScrollTrigger.refresh();
+  });
+});
+}
+</script>
+<script defer src="legal/cookie-banner.js"></script>
+</body>
+</html>

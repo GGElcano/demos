@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop+ · Software para talleres de bicicletas · 15 días gratis</title>
+<meta name="description" content="Workshop+ de Ride On: partes por voz, citas online, stock y TPV para talleres de bicicletas, todo desde el móvil. Pruébalo 15 días gratis, sin tarjeta.">
+<meta name="theme-color" content="#1B1D2E">
+<link rel="canonical" href="https://ggelcano.github.io/demos/rideonriders/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Workshop+ · Ride On">
+<meta property="og:title" content="Workshop+ · Tú arreglas bicis, Workshop+ hace el resto">
+<meta property="og:description" content="Partes por voz, citas, stock y cobros desde el móvil. 15 días gratis, sin tarjeta.">
+<meta property="og:url" content="https://ggelcano.github.io/demos/rideonriders/">
+<meta property="og:image" content="https://ggelcano.github.io/demos/rideonriders/assets/workshop-pantallas-poster.webp">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal/cookie-banner.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Workshop+","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","offers":{"@type":"Offer","description":"Prueba gratuita de 15 días sin tarjeta"},"publisher":{"@type":"Organization","name":"RIDE-ON S.L.","email":"info@rideonriders.com","telephone":"+34670835855","address":{"@type":"PostalAddress","addressLocality":"La Nucía","addressRegion":"Alicante","addressCountry":"ES"}}}
+</script>
+<script>try{if(localStorage.getItem('ro-quieto')==='1')document.documentElement.classList.add('quieto')}catch(e){}</script>
+<style>
+:root{
+  --noche:#1B1D2E; --noche-2:#23263A; --noche-3:#2F3349;
+  --crema:#FBF8F3; --crema-2:#F2ECE1; --tinta:#2F3349; --tinta-2:#5D6380;
+  --naranja:#FF8C00; --naranja-2:#FFB457; --naranja-osc:#D96F00;
+  --verde:#1F9D63; --wa:#25D366; --rojo:#D23B3B; --amb:#C27C00;
+  --linea:rgba(47,51,73,.14); --linea-o:rgba(251,248,243,.14);
+  --display:"Archivo", system-ui, sans-serif; --sans:"Manrope", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --pad:clamp(1.25rem,5vw,6rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip;scrollbar-width:thin;scrollbar-color:var(--naranja) var(--noche)}
+html,body{background:var(--crema)}
+body{color:var(--tinta);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--naranja);color:var(--noche)}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:4px}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8900;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)'/%3E%3C/svg%3E");background-size:170px 170px}
+body::before{mix-blend-mode:multiply;opacity:.14}
+body::after{mix-blend-mode:screen;opacity:.08}
+#fluid{position:fixed;inset:0;z-index:9000;pointer-events:none;mix-blend-mode:multiply}
+#fluid.fluid--screen{mix-blend-mode:screen}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9500;pointer-events:none;border-radius:50%;opacity:0}
+.cursor-dot{width:7px;height:7px;background:var(--naranja);margin:-3.5px 0 0 -3.5px}
+.cursor-ring{width:38px;height:38px;border:1.5px solid var(--naranja);margin:-19px 0 0 -19px}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+.progreso{position:fixed;right:0;top:0;width:4px;height:100%;z-index:9400;pointer-events:none;background:rgba(47,51,73,.06)}
+.progreso span{position:absolute;inset:0;background:var(--naranja);transform:scaleY(0);transform-origin:top}
+@media (max-width:820px){.progreso{display:none}}
+
+.preloader{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;color:var(--crema)}
+.preloader__curtain{position:absolute;inset:0;background:var(--noche);z-index:-1}
+.preloader__brand{position:absolute;top:clamp(1.5rem,5vh,3rem);left:var(--pad);overflow:hidden}
+.preloader__brand span{display:block}
+.preloader__brand img{width:190px;height:auto}
+.preloader__counter{overflow:hidden;line-height:1}
+.preloader__num{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(5rem,20vw,15rem);letter-spacing:-.04em}
+.preloader__num i{font-style:normal;color:var(--naranja);font-size:.3em;vertical-align:super}
+
+.cabecera{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--pad);color:var(--crema);transition:background .4s,padding .4s,color .4s,box-shadow .4s}
+.cabecera.scrolled{background:rgba(251,248,243,.94);backdrop-filter:blur(10px);color:var(--tinta);padding-top:.6rem;padding-bottom:.6rem;box-shadow:0 1px 0 var(--linea)}
+.cabecera__logo{position:relative;display:block;width:170px;height:41px}
+.cabecera__logo img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .4s}
+.cabecera__logo .osc{opacity:0}
+.cabecera.scrolled .cabecera__logo .osc{opacity:1}
+.cabecera.scrolled .cabecera__logo .cla{opacity:0}
+.cabecera__der{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.2rem)}
+.cabecera__nav{display:flex;gap:clamp(.9rem,2vw,1.8rem);font-weight:600;font-size:.94rem}
+.roll{position:relative;display:inline-block;text-decoration:none;overflow:hidden;height:1.3em;line-height:1.3}
+.roll span{display:block;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll::after{content:attr(data-text);position:absolute;left:0;top:100%;color:var(--naranja);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll:hover span,.roll:hover::after{transform:translateY(-100%)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.82rem 1.45rem;border-radius:12px;background:var(--naranja);color:var(--noche);font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--naranja-osc);transition:transform .2s,box-shadow .2s,background .3s}
+.pill:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--naranja-osc)}
+.pill--ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.pill--ghost:hover{background:var(--crema);color:var(--noche);border-color:var(--crema);box-shadow:none;transform:none}
+.pill--wa{background:var(--wa);box-shadow:0 4px 0 #14994a}
+.pill svg{width:18px;height:18px}
+@media (max-width:900px){.cabecera__nav{display:none}.cabecera__logo{width:140px;height:34px}.pill{padding:.68rem 1.05rem;font-size:.9rem}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(ellipse at 75% 40%,rgba(255,140,0,.22),transparent 55%),var(--noche);color:var(--crema);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:2rem 3rem;padding:8rem var(--pad) 5rem}
+.hero__rejilla{position:absolute;inset:0;background-image:linear-gradient(rgba(251,248,243,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(251,248,243,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 50%,#000 30%,transparent 75%);pointer-events:none}
+.hero__txt{position:relative;z-index:2}
+.hero__kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--naranja);margin-bottom:1.3rem}
+.hero__titulo{font-family:var(--display);font-weight:900;font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.95;letter-spacing:-.035em}
+.hero__titulo em{font-style:italic;color:var(--naranja)}
+.hero__sub{margin-top:1.5rem;max-width:44ch;font-size:clamp(1.05rem,1.5vw,1.25rem);color:rgba(251,248,243,.82)}
+.hero__botones{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero__sello{margin-top:1.4rem;font-size:.9rem;color:rgba(251,248,243,.6);display:flex;gap:1.2rem;flex-wrap:wrap}
+.hero__sello span::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--naranja);margin-right:.45rem;vertical-align:.12em}
+.pantalla{position:relative;z-index:2;perspective:1600px}
+.pantalla__marco{position:relative;border-radius:18px;padding:10px;background:linear-gradient(145deg,#3a3e57,#14151f);box-shadow:0 50px 90px rgba(0,0,0,.55),0 0 0 1px rgba(251,248,243,.12);transform:rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d;will-change:transform}
+.pantalla__marco video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#111}
+.chipf{position:absolute;display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;border-radius:14px;background:#fff;color:var(--tinta);font-weight:700;font-size:.92rem;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid var(--noche);white-space:nowrap}
+.chipf small{display:block;font-weight:500;font-size:.78rem;color:var(--tinta-2)}
+.chipf--wa{left:-6%;bottom:12%;background:#E9FBEF;border-color:var(--wa)}
+.chipf--wa i{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-style:normal}
+.chipf--urg{right:-3%;top:-6%;border-color:var(--naranja)}
+.hero__pausa{position:absolute;right:12px;bottom:12px;z-index:3;font-size:.78rem;font-weight:700;color:#fff;background:rgba(27,29,46,.7);padding:.35rem .7rem;border-radius:999px}
+@media (max-width:768px){.hero{min-height:auto;height:auto;align-items:flex-start}}
+@media (max-width:980px){.hero{grid-template-columns:1fr;padding-top:7rem}.pantalla__marco{transform:rotateY(-8deg) rotateX(4deg)}.chipf--wa{left:0}.chipf--urg{right:0}}
+
+.marquee{background:var(--naranja);color:var(--noche);overflow:hidden;padding:1rem 0}
+.marquee__track{display:flex;width:max-content;will-change:transform}
+.marquee__grupo{display:flex;flex-shrink:0}
+.marquee__grupo span{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(1.4rem,3vw,2.4rem);padding:0 1.8rem;white-space:nowrap;display:flex;align-items:center;gap:3.6rem;text-transform:uppercase;letter-spacing:-.01em}
+.marquee__grupo span::after{content:"+";font-style:normal;color:var(--crema)}
+
+.seccion{padding:clamp(4.5rem,10vw,9rem) var(--pad);position:relative}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--naranja-osc);margin-bottom:1.2rem}
+.oscuro{background:var(--noche);color:var(--crema)}
+.oscuro .kicker{color:var(--naranja)}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,5.4vw,4.9rem);line-height:.98;letter-spacing:-.035em}
+h2 em{font-style:italic;color:var(--naranja)}
+h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.lead{font-size:clamp(1.08rem,1.6vw,1.32rem);color:var(--tinta-2);max-width:54ch}
+.oscuro .lead{color:rgba(251,248,243,.75)}
+
+/* Simulador de parte por voz */
+.voz__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2.5rem;margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.voz__mic{grid-column:1 / span 5;display:grid;gap:1.4rem;justify-items:start;position:sticky;top:7rem}
+.mic{position:relative;width:clamp(120px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--naranja);color:var(--noche);display:grid;place-items:center;box-shadow:0 10px 0 var(--naranja-osc),0 30px 60px rgba(255,140,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s,box-shadow .15s}
+.mic svg{width:40%;height:40%}
+.mic.activo{transform:translateY(6px);box-shadow:0 4px 0 var(--naranja-osc),0 20px 50px rgba(255,140,0,.5)}
+.mic::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--naranja);opacity:0}
+.mic.activo::before{animation:onda 1.1s cubic-bezier(.2,.6,.4,1) infinite}
+@keyframes onda{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.mic__etq{font-family:var(--mono);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(251,248,243,.7)}
+.ondas{width:100%;height:64px}
+.transcripcion{min-height:7.5rem;font-size:1.1rem;color:rgba(251,248,243,.92);border-left:3px solid var(--naranja);padding-left:1rem;font-style:italic}
+.transcripcion .cursor{display:inline-block;width:.55em;height:1.1em;background:var(--naranja);vertical-align:-.15em;margin-left:.1em;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.otra{font-weight:700;font-size:.9rem;color:var(--naranja);text-decoration:underline;text-underline-offset:3px}
+.parte{grid-column:7 / span 6;background:#fff;color:var(--tinta);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.parte__cab{background:#17705F;color:#fff;padding:1.3rem 1.5rem}
+.parte__cab small{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;opacity:.8}
+.parte__cab b{display:block;font-family:var(--display);font-weight:800;font-size:1.5rem}
+.parte__cab span{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.parte__bici{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;border-bottom:1px solid var(--linea);font-size:.92rem}
+.parte__bici b{display:block;font-family:var(--display);font-size:1.15rem}
+.parte__lineas{list-style:none;padding:.6rem 1.5rem;min-height:15rem}
+.parte__lineas li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--linea);font-size:.97rem}
+.parte__lineas li em{font-style:normal;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;padding:.2rem .5rem;border-radius:6px;background:#E4F6EC;color:var(--verde);margin-left:.5rem}
+.parte__lineas li b{font-family:var(--mono);font-weight:500}
+.parte__total{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 1.5rem 1.3rem;background:var(--crema-2)}
+.parte__total small{display:block;font-size:.78rem;color:var(--tinta-2)}
+.parte__total b{font-family:var(--display);font-weight:900;font-size:2.2rem}
+.enviado{display:flex;align-items:center;gap:.8rem;margin:1rem 1.5rem 1.4rem;padding:.8rem 1rem;border-radius:14px;background:#E9FBEF;border:2px solid var(--wa);font-weight:700;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.enviado.si{opacity:1;transform:none}
+.enviado i{width:32px;height:32px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-style:normal;flex:none}
+.enviado small{display:block;font-weight:500;font-size:.82rem;color:var(--tinta-2)}
+.enviado .vv{color:#34B7F1;margin-left:.3rem}
+@media (max-width:980px){.voz__mic,.parte{grid-column:1 / -1}.voz__mic{position:relative;top:0}}
+
+/* Cifras */
+.cifras{background:var(--crema);padding:clamp(3.5rem,8vw,7rem) var(--pad);border-bottom:1px solid var(--linea)}
+.cifras__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.cifra b{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(3.4rem,8vw,7.6rem);line-height:.9;letter-spacing:-.05em;color:var(--naranja)}
+.cifra b small{font-size:.38em;color:var(--tinta);font-style:normal;margin-left:.1em}
+.cifra span{display:block;margin-top:.8rem;font-weight:600;max-width:24ch}
+@media (max-width:820px){.cifras__grid{grid-template-columns:1fr 1fr}}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:clamp(2.5rem,5vw,4rem)}
+.pasoc{border:2px solid var(--tinta);border-radius:18px;padding:1.6rem;background:#fff;box-shadow:6px 6px 0 var(--tinta);display:grid;gap:.6rem}
+.pasoc b{font-family:var(--display);font-weight:900;font-style:italic;font-size:3.4rem;line-height:1;color:var(--naranja)}
+.pasoc h3{font-size:1.6rem}
+.pasoc p{color:var(--tinta-2)}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+
+/* Móvil 3D */
+.movil__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2rem;align-items:center}
+.movil__txt{grid-column:1 / span 6;display:grid;gap:1.3rem}
+.movil__txt ul{list-style:none;display:grid;gap:.7rem}
+.movil__txt li{display:flex;gap:.8rem;align-items:flex-start;color:rgba(251,248,243,.85)}
+.movil__txt li::before{content:"";flex:none;width:.6rem;height:.6rem;margin-top:.55rem;border-radius:2px;background:var(--naranja);transform:rotate(45deg)}
+.movil__escena{grid-column:8 / span 5;perspective:1400px;display:grid;place-items:center}
+.telefono{width:min(330px,80vw);aspect-ratio:9/19;border-radius:44px;padding:12px;background:linear-gradient(145deg,#4a4f6c,#14151f);box-shadow:0 60px 100px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08);transform-style:preserve-3d;will-change:transform}
+.telefono__pantalla{position:relative;height:100%;border-radius:34px;background:var(--crema);color:var(--tinta);overflow:hidden;padding:2.4rem 1rem 1rem}
+.telefono__pantalla::before{content:"";position:absolute;top:10px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:#14151f}
+.hoy small{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:var(--naranja-osc)}
+.hoy h4{font-family:var(--display);font-weight:900;font-size:1.5rem;line-height:1}
+.hoy p{font-size:.72rem;color:var(--tinta-2);margin-bottom:.7rem}
+.bici{display:flex;justify-content:space-between;gap:.5rem;align-items:center;background:#fff;border-radius:12px;padding:.55rem .7rem;margin-bottom:.45rem;box-shadow:0 1px 0 var(--linea);font-size:.72rem}
+.bici b{display:block;font-size:.8rem}
+.bici span{color:var(--tinta-2)}
+.estado{font-family:var(--mono);font-size:.55rem;letter-spacing:.06em;padding:.2rem .4rem;border-radius:5px;white-space:nowrap}
+.e-curso{background:#FFF1DE;color:var(--naranja-osc)}.e-entrega{background:#FDE8E8;color:var(--rojo)}.e-ok{background:#E4F6EC;color:var(--verde)}.e-cita{background:#E7EAF6;color:#3b4060}
+@media (max-width:980px){.movil__txt,.movil__escena{grid-column:1 / -1}}
+
+/* Carrusel de funciones */
+.expe__cab{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.expe__ctrl{display:flex;align-items:center;gap:.8rem;font-family:var(--mono)}
+.circ{width:3rem;height:3rem;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
+.circ:hover:not(:disabled){background:var(--tinta);color:var(--crema)}
+.circ:disabled{opacity:.3;cursor:default}
+.circ svg{width:20px;height:20px}
+.carril{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 1.8rem;margin:0 calc(var(--pad) * -1);scroll-padding-left:var(--pad);scrollbar-width:none;cursor:grab}
+.carril::-webkit-scrollbar{display:none}
+.carril.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.func{flex:0 0 clamp(270px,26vw,360px);scroll-snap-align:start;border:2px solid var(--tinta);border-radius:18px;background:#fff;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;min-height:18rem;user-select:none;box-shadow:6px 6px 0 var(--tinta)}
+.func__ico{width:3rem;height:3rem;border-radius:12px;background:var(--noche);color:var(--naranja);display:grid;place-items:center}
+.func__ico svg{width:24px;height:24px}
+.func h3{font-size:1.45rem}
+.func p{color:var(--tinta-2);font-size:.98rem}
+.func .nuevo{align-self:flex-start;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;padding:.2rem .5rem;border-radius:6px;background:var(--naranja);color:var(--noche)}
+.func .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.func .tags span{font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:var(--crema-2)}
+@media (max-width:820px){.func{flex-basis:80vw}}
+
+/* Albarán -> stock */
+.alb__grid{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;margin-top:clamp(2.5rem,5vw,4rem)}
+.tarjeta{background:#fff;color:var(--tinta);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.tarjeta small{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--naranja-osc)}
+.tarjeta h3{font-size:1.35rem;margin:.2rem 0 .9rem}
+.linea{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem 0;border-top:1px dashed var(--linea);font-size:.95rem}
+.linea span{display:block;font-family:var(--mono);font-size:.7rem;color:var(--tinta-2)}
+.linea b{font-family:var(--mono);white-space:nowrap}.linea b span{display:inline;font-size:inherit;color:inherit}
+.linea .mas{font-family:var(--mono);font-size:.8rem;color:var(--verde);font-weight:700}
+.flecha{color:var(--naranja);display:grid;place-items:center}
+.alb__pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2.5rem}
+.alb__pasos div{border-top:2px solid var(--naranja);padding-top:.8rem;color:rgba(251,248,243,.75);font-size:.92rem}
+.alb__pasos b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--crema)}
+@media (max-width:900px){.alb__grid{grid-template-columns:1fr}.flecha{transform:rotate(90deg);justify-self:center}.alb__pasos{grid-template-columns:1fr 1fr}}
+
+/* Calculadora de horas */
+.calc__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2.5rem;margin-top:clamp(2rem,4vw,3.5rem);align-items:center}
+.calc__form{grid-column:1 / span 6;display:grid;gap:2rem}
+.rango label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.5rem}
+.rango output{font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--naranja-osc)}
+input[type=range]{width:100%;accent-color:var(--naranja);height:2rem}
+.calc__res{grid-column:8 / span 5;background:var(--noche);color:var(--crema);border-radius:22px;padding:2rem;display:grid;gap:1.2rem;box-shadow:10px 10px 0 var(--naranja)}
+.calc__res b{display:block;font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(3rem,6vw,4.8rem);line-height:1;color:var(--naranja)}
+.calc__res span{font-weight:600}
+.calc__res p{font-size:.82rem;color:rgba(251,248,243,.6)}
+@media (max-width:980px){.calc__form,.calc__res{grid-column:1 / -1}}
+
+/* L.U.I. */
+.lui__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 2rem;align-items:center}
+.lui__robot{grid-column:1 / span 5;position:relative;display:grid;place-items:center;min-height:30rem}
+.lui__robot img{width:min(380px,80%);filter:drop-shadow(0 40px 40px rgba(0,0,0,.45))}
+.burbuja{position:absolute;background:#fff;color:var(--tinta);border:2px solid var(--noche);border-radius:16px;padding:.7rem 1rem;font-weight:700;font-size:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.3);max-width:15rem}
+.burbuja small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--naranja-osc)}
+.burbuja--a{top:8%;right:0}.burbuja--b{bottom:14%;left:0}
+.lui__txt{grid-column:7 / span 6;display:grid;gap:1.4rem}
+.lui__cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.lui__cols h3{font-size:1.25rem;margin-bottom:.6rem;color:var(--naranja)}
+.lui__cols ul{list-style:none;display:grid;gap:.5rem;font-size:.95rem;color:rgba(251,248,243,.82)}
+.lui__cols li{position:relative;padding-left:1rem}.lui__cols li::before{content:"";position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:var(--naranja)}
+@media (max-width:980px){.lui__robot,.lui__txt{grid-column:1 / -1}.lui__robot{min-height:22rem}.lui__cols{grid-template-columns:1fr}}
+
+/* Antes y después (deslizador) */
+.ad{position:relative;margin-top:clamp(2.5rem,5vw,4rem);border-radius:22px;overflow:hidden;border:2px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta);user-select:none;touch-action:pan-y}
+.ad__lado{padding:clamp(1.5rem,4vw,3rem);min-height:26rem}
+.ad__lado h3{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:1.2rem}
+.ad__lado ul{list-style:none;display:grid;gap:.75rem;font-size:clamp(1rem,1.5vw,1.2rem);font-weight:600}
+.ad__sin{background:#E9E4DA;color:#6b6457}
+.ad__sin li::before{content:"– ";color:var(--rojo);font-weight:800}
+.ad__sin h3{color:#6b6457;text-decoration:line-through;text-decoration-color:var(--rojo)}
+.ad__con{position:absolute;inset:0;background:var(--noche);color:var(--crema);clip-path:inset(0 0 0 50%)}
+.ad__con li{position:relative;padding-left:1.4rem}.ad__con li::before{content:"";position:absolute;left:.15rem;top:.25em;width:.4rem;height:.75rem;border:solid var(--naranja);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ad__con h3 em{font-style:italic;color:var(--naranja)}
+.ad__con .ad__dentro{position:absolute;inset:0;padding:clamp(1.5rem,4vw,3rem);padding-left:calc(50% + clamp(1.5rem,4vw,3rem))}
+.ad__tirador{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:var(--naranja);cursor:ew-resize}
+.ad__tirador span{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--naranja);color:var(--noche);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ad__sin .ad__dentro{max-width:48%}
+@media (max-width:700px){.ad__lado{min-height:34rem}.ad__sin .ad__dentro{max-width:50%}.ad__lado ul{font-size:.9rem}}
+html.quieto .ad__con{position:relative;clip-path:none}
+html.quieto .ad__con .ad__dentro{position:relative;padding-left:clamp(1.5rem,4vw,3rem)}
+html.quieto .ad__tirador{display:none}
+html.quieto .ad__sin .ad__dentro{max-width:none}
+
+/* Cambio */
+.cambio__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.cambio__grid div{border-top:3px solid var(--naranja);padding-top:1rem}
+.cambio__grid b{font-family:var(--display);font-weight:900;font-style:italic;font-size:2.6rem;color:var(--naranja);display:block;line-height:1}
+.cambio__grid h3{font-size:1.35rem;margin:.3rem 0}
+.cambio__grid p{color:var(--tinta-2)}
+@media (max-width:860px){.cambio__grid{grid-template-columns:1fr}}
+
+.tiras{overflow:hidden;padding:clamp(2rem,5vw,4.5rem) 0;background:var(--crema)}
+.tira{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(4rem,13vw,12rem);line-height:1;letter-spacing:-.04em;white-space:nowrap;will-change:transform;text-transform:uppercase}
+.tira--rellena{color:var(--tinta)}
+.tira--contorno{color:transparent;-webkit-text-stroke:2px var(--naranja)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;margin-top:clamp(2rem,4vw,3rem);max-width:60rem}
+.faq details{border:2px solid var(--tinta);border-radius:16px;background:#fff;padding:1.1rem 1.4rem}
+.faq summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";color:var(--naranja);font-size:1.6rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin-top:.7rem;color:var(--tinta-2)}
+
+/* Final */
+.final{background:var(--naranja);color:var(--noche);text-align:center;overflow:hidden}
+.final h2{font-size:clamp(2.6rem,7vw,6.4rem)}
+.final h2 em{color:var(--crema)}
+.final p{max-width:44ch;margin:1.4rem auto 0;font-size:1.15rem;font-weight:600}
+.final__botones{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.2rem}
+.final .pill{background:var(--noche);color:var(--crema);box-shadow:0 4px 0 #000}
+.final .pill--ghost{background:transparent;color:var(--noche);border-color:var(--noche);box-shadow:none}
+.final .magnetico{display:inline-flex}
+.contacto{background:var(--noche);color:var(--crema)}
+.contacto__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem}
+.contacto a{text-decoration:none;font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,1.8vw,1.45rem);display:block;border-bottom:1px solid var(--linea-o);padding-bottom:.6rem;transition:color .3s}
+.contacto a:hover{color:var(--naranja)}
+.contacto small{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);margin-bottom:.3rem}
+.mapa{margin-top:2rem;border-radius:16px;overflow:hidden;min-height:300px;background:rgba(251,248,243,.06)}.mapa iframe{width:100%;height:300px;border:0;filter:invert(.9) hue-rotate(180deg) grayscale(.3)}.mapa .ggc-consent-fallback{padding:2rem;min-height:300px;display:grid;place-content:center;gap:1rem;text-align:center;background:var(--crema);color:var(--tinta)}.mapa .ggc-consent-fallback *{color:var(--tinta)}
+.redes{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2rem;font-weight:700}
+.redes a{font-size:1rem;border:0;font-family:var(--sans)}
+@media (max-width:860px){.contacto__grid{grid-template-columns:1fr 1fr}}
+.pie{background:#12131f;color:rgba(251,248,243,.7);padding:1.6rem var(--pad) 2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;font-size:.86rem}
+.pie nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.pie a,.pie button{text-decoration:underline;text-underline-offset:3px}
+.pie a:hover,.pie button:hover{color:var(--naranja)}
+.pie img{height:22px;width:auto}
+
+@media (max-width:980px){
+  .voz__grid,.movil__grid,.calc__grid,.lui__grid{grid-template-columns:minmax(0,1fr)}
+  .voz__grid>*,.movil__grid>*,.calc__grid>*,.lui__grid>*{grid-column:1 / -1 !important}
+}
+html.quieto .preloader,html.quieto #fluid,html.quieto .progreso,html.quieto .cursor-dot,html.quieto .cursor-ring{display:none}
+html.quieto *{animation:none !important;transition:none !important}
+html.quieto .marquee__track{flex-wrap:wrap;width:auto}
+html.quieto .marquee__grupo[aria-hidden]{display:none}
+html.quieto .tira{white-space:normal;font-size:clamp(3rem,10vw,8rem)}
+html.quieto .enviado{opacity:1;transform:none}
+</style>
+<script>(function(){function c(){var s=document.createElement('script');s.src='https://gg-vistas.ggelcano.workers.dev/v.js';s.async=true;document.head.appendChild(s)}if(document.readyState==='complete')c();else addEventListener('load',c)})();</script>
+</head>
+<body>
+
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__curtain"></div>
+  <div class="preloader__brand"><span><img src="assets/workshop-logo-claro.png" alt="" width="1200" height="290"></span></div>
+  <div class="preloader__counter"><span class="preloader__num">0<i>%</i></span></div>
+</div>
+<div id="fluid" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="progreso" aria-hidden="true"><span></span></div>
+
+<header class="cabecera">
+  <a class="cabecera__logo" href="#" aria-label="Workshop+, ir al inicio"><img class="cla" src="assets/workshop-logo-claro.png" alt="Workshop+" width="1200" height="290"><img class="osc" src="assets/workshop-logo.png" alt="" width="1200" height="290"></a>
+  <div class="cabecera__der">
+    <nav class="cabecera__nav" aria-label="principal">
+      <a class="roll" href="#voz" data-text="Cómo funciona"><span>Cómo funciona</span></a>
+      <a class="roll" href="#funciones" data-text="Funciones"><span>Funciones</span></a>
+      <a class="roll" href="#stock" data-text="Stock"><span>Stock</span></a>
+      <a class="roll" href="#lui" data-text="L.U.I."><span>L.U.I.</span></a>
+      <a class="roll" href="#preguntas" data-text="Preguntas"><span>Preguntas</span></a>
+    </nav>
+    <a class="pill" href="https://workshop-lite.rideonriders.com" target="_blank" rel="noopener">Pruébalo gratis</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Portada">
+    <div class="hero__rejilla" aria-hidden="true"></div>
+    <div class="hero__txt">
+      <p class="hero__kicker">Software para talleres de bicicletas</p>
+      <h1 class="hero__titulo">15 días gratis para tu taller. <em>Sin tarjeta.</em></h1>
+      <p class="hero__sub">Tú arreglas bicis, Workshop+ hace el resto: partes por voz, citas, stock y cobros, todo desde el móvil. Tú no sueltas la llave.</p>
+      <div class="hero__botones">
+        <a class="pill magnetico" href="https://workshop-lite.rideonriders.com" target="_blank" rel="noopener" data-magnetico><span class="magnetico__label">Pruébalo 15 días gratis</span></a>
+        <a class="pill pill--ghost" href="https://meet.brevo.com/ride-on" target="_blank" rel="noopener">Prefiero que me lo enseñéis</a>
+      </div>
+      <p class="hero__sello"><span>Sin compromiso</span><span>Sin tarjeta</span><span>Te cargamos tus datos</span></p>
+    </div>
+    <div class="pantalla">
+      <div class="pantalla__marco" data-pantalla>
+        <video data-hero-video muted loop playsinline autoplay preload="auto" poster="assets/workshop-pantallas-poster.webp" src="assets/workshop-pantallas.mp4" aria-label="Pantallas de Workshop+: recepción, partes, citas, catálogo, inventario y TPV"></video>
+        <button type="button" class="hero__pausa" data-pausa>Pausar</button>
+      </div>
+      <div class="chipf chipf--urg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF8C00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Atención urgente, arriba</div>
+      <div class="chipf chipf--wa" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i><div>Enviado a Marta por WhatsApp<small>Con el enlace a su parte</small></div></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Qué hace Workshop+">
+    <div class="marquee__track">
+      <div class="marquee__grupo"><span>Partes por voz</span><span>Citas online</span><span>TPV de mostrador</span><span>Stock al día</span><span>Parte por WhatsApp</span><span>Recordatorios</span></div>
+      <div class="marquee__grupo" aria-hidden="true"><span>Partes por voz</span><span>Citas online</span><span>TPV de mostrador</span><span>Stock al día</span><span>Parte por WhatsApp</span><span>Recordatorios</span></div>
+    </div>
+  </div>
+
+  <section class="seccion oscuro voz" id="voz">
+    <p class="kicker" data-reveal>Pruébalo aquí mismo</p>
+    <h2 data-reveal data-split="lines">De tu voz al <em>WhatsApp del cliente.</em></h2>
+    <p class="lead" style="margin-top:1.3rem" data-reveal>Mantén pulsado el botón como haría el mecánico con la bici delante. El parte se rellena con los precios del catálogo y se envía al cliente.</p>
+    <div class="voz__grid">
+      <div class="voz__mic">
+        <button type="button" class="mic" data-mic aria-label="Mantén pulsado y habla"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg></button>
+        <p class="mic__etq" data-mic-etq>Mantén pulsado y habla</p>
+        <canvas class="ondas" data-ondas aria-hidden="true"></canvas>
+        <p class="transcripcion" data-trans aria-live="polite">Nota de voz · 0:00</p>
+        <button type="button" class="otra" data-otra hidden>Otra vez</button>
+      </div>
+      <article class="parte" aria-label="Parte de taller de ejemplo">
+        <div class="parte__cab"><small>INFORME DE TRABAJO</small><b>Parte de taller</b><span>#2026-0214</span></div>
+        <div class="parte__bici"><div><span>Bicicleta · Marta Soler</span><b>Specialized Rockhopper — MTB</b></div><div style="text-align:right"><span>Emitido</span><b>hoy</b></div></div>
+        <ul class="parte__lineas" data-lineas></ul>
+        <div class="parte__total"><div><small>Precios del catálogo · IVA incluido</small>Total</div><b data-ptotal>0,00 €</b></div>
+        <div class="enviado" data-enviado><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i><div>Enviado a Marta por WhatsApp <span class="vv"><svg viewBox="0 0 30 24" width="22" height="16" fill="none" stroke="#34B7F1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5 5 9-10M13 16l1 1 9-10"/></svg></span><small>Con el enlace a su parte</small></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cifras" aria-label="Workshop+ en cifras">
+    <div class="cifras__grid">
+      <div class="cifra"><b><span data-cuenta data-target="8">8</span><small>min</small></b><span>menos por parte: el mecánico lo dicta en vez de escribirlo.</span></div>
+      <div class="cifra"><b><span data-cuenta data-target="5">5</span><small>h+</small></b><span>ahorradas a la semana por cada mecánico.</span></div>
+      <div class="cifra"><b>1<small>toque</small></b><span>para enviar el parte al cliente por WhatsApp.</span></div>
+      <div class="cifra"><b><span data-cuenta data-target="30">30</span><small>+</small></b><span>talleres de bicis ya trabajan con Workshop+.</span></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="como">
+    <p class="kicker" data-reveal>¿Cómo funciona?</p>
+    <h2 data-reveal data-split="lines">Tres pasos. <em>Cero papeles con grasa.</em></h2>
+    <div class="pasos">
+      <div class="pasoc" data-reveal><b>1</b><h3>Habla</h3><p>El mecánico habla desde su móvil mientras trabaja, con la bici delante. Nada de papeles con grasa ni partes a final del día.</p></div>
+      <div class="pasoc" data-reveal><b>2</b><h3>Se rellena el parte</h3><p>Los servicios salen con el precio de tu catálogo y el IVA calculado.</p></div>
+      <div class="pasoc" data-reveal><b>3</b><h3>Se envía por WhatsApp</h3><p>El cliente recibe su parte por WhatsApp, con lo hecho, lo pendiente y lo urgente.</p></div>
+    </div>
+  </section>
+
+  <section class="seccion oscuro movil" id="movil">
+    <div class="movil__grid">
+      <div class="movil__txt">
+        <p class="kicker" data-reveal>Tu taller, desde el móvil</p>
+        <h2 data-reveal data-split="lines">Tu taller en el bolsillo. <em>Sin sentarte al ordenador.</em></h2>
+        <p class="lead" data-reveal>“No tengo tiempo de sentarme al ordenador a meter cosas en un programa.” Por eso casi todo se hace desde el móvil.</p>
+        <ul data-reveal>
+          <li>El panel tiene versión de móvil, con la pantalla “Hoy”: lo abierto, las entregas del día y las citas.</li>
+          <li>El mecánico habla con la bici delante y el parte se escribe solo.</li>
+          <li>El albarán entra con una foto, sin teclear nada.</li>
+        </ul>
+      </div>
+      <div class="movil__escena">
+        <div class="telefono" data-telefono aria-label="Pantalla Hoy de Workshop+ en el móvil" role="img">
+          <div class="telefono__pantalla hoy">
+            <small>HOY</small><h4>Tu taller hoy</h4><p>7 bicis · 2 entregas hoy · 2 citas</p>
+            <div class="bici"><div><b>Marta Soler</b><span>Specialized Rockhopper · Frenos y transmisión</span></div><em class="estado e-curso">EN CURSO</em></div>
+            <div class="bici"><div><b>Pau Esteve</b><span>Orbea Rise · Horquilla</span></div><em class="estado e-entrega">ENTREGA HOY</em></div>
+            <div class="bici"><div><b>Ana Ruiz</b><span>Trek Domane · Revisión anual</span></div><em class="estado e-ok">TERMINADA</em></div>
+            <div class="bici"><div><b>Cita 17:30</b><span>Cannondale Topstone · Recepción</span></div><em class="estado e-cita">CITA</em></div>
+            <div class="bici"><div><b>Lucía Navarro</b><span>Giant TCR · Cambio de cubiertas</span></div><em class="estado e-curso">EN CURSO</em></div>
+            <div class="bici"><div><b>Diego Martín</b><span>Canyon Grizl · Ajuste de cambio</span></div><em class="estado e-entrega">ENTREGA HOY</em></div>
+            <div class="bici"><div><b>Javier Ortega</b><span>Scott Spark · Purgado de frenos</span></div><em class="estado e-curso">EN CURSO</em></div>
+            <div class="bici"><div><b>Carmen Vidal</b><span>Cube Kathmandu Hybrid · Revisión del motor</span></div><em class="estado e-ok">TERMINADA</em></div>
+            <div class="bici"><div><b>Cita 18:15</b><span>BH Ultralight · Recepción</span></div><em class="estado e-cita">CITA</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="funciones" aria-label="Funciones">
+    <div class="expe__cab">
+      <div>
+        <p class="kicker" data-reveal>Todo bajo control</p>
+        <h2 data-reveal data-split="lines">Todo el taller, <em>en un mismo sitio.</em></h2>
+      </div>
+      <div class="expe__ctrl">
+        <button type="button" class="circ" data-expe-prev aria-label="Función anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span><span data-expe-num>01</span> / 08</span>
+        <button type="button" class="circ" data-expe-next aria-label="Función siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="carril" data-expe-rail>
+      <article class="func"><span class="nuevo">NUEVO</span><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>TPV de mostrador</h3><p>Vende recambios y accesorios en la tienda, controla el stock de cada producto y haz el inventario sin hojas de cálculo.</p><div class="tags"><span>Ventas</span><span>Stock</span><span>Inventario</span><span>Pedidos automáticos</span><span>Tickets</span></div></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><h3>Citas online</h3><p>Tus clientes reservan desde un enlace o el QR del mostrador. El aviso te llega al momento.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg></div><h3>Recepción y ticket en 3 pasos</h3><p>Registra cliente, registra bici y crea la nota. Y el ticket sale impreso para el cliente.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l2 8"/></svg></div><h3>Clientes y bicis</h3><p>Cada bici con su historial de reparaciones y el desgaste de sus piezas.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Recordatorios de mantenimiento</h3><p>Al entregar la bici programas la próxima revisión, y el panel te avisa cuando toca.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3>Catálogo y precios</h3><p>Servicios, packs y recambios con su precio. El parte los suma con el IVA.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Carga del taller</h3><p>Calendario por semana o por mes con el trabajo de cada día, para saber cuándo puedes entregar.</p></article>
+      <article class="func"><div class="func__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M17 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg></div><h3>Tu equipo</h3><p>Cada mecánico lo lleva en su móvil. Asignas los partes y ves quién lleva cada bici.</p></article>
+    </div>
+  </section>
+
+  <section class="seccion oscuro" id="stock">
+    <p class="kicker" data-reveal>Stock y proveedores</p>
+    <h2 data-reveal data-split="lines">Llega el pedido. <em>El stock se actualiza solo.</em></h2>
+    <div class="alb__grid" data-alb>
+      <div class="tarjeta" data-alb-a><small>ENTRADA DE STOCK</small><h3>Albarán de proveedor #1187</h3>
+        <div class="linea"><div>Pastillas de freno<span>REF 4821</span></div><b>× 12</b></div>
+        <div class="linea"><div>Cadena 11 velocidades<span>EAN 8412345000017</span></div><b>× 6</b></div>
+        <div class="linea"><div>Cámara 700 × 25<span>REF 3310</span></div><b>× 12</b></div>
+      </div>
+      <div class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      <div class="tarjeta" data-alb-b><small>STOCK ACTUALIZADO</small><h3>Sin teclear nada</h3>
+        <div class="linea"><div>Pastillas de freno<span>antes 8 uds</span></div><b><span data-st="8:20">8</span> uds</b><span class="mas">+12</span></div>
+        <div class="linea"><div>Cadena 11 velocidades<span>antes 3 uds</span></div><b><span data-st="3:9">3</span> uds</b><span class="mas">+6</span></div>
+        <div class="linea"><div>Cámara 700 × 25<span>antes 10 uds</span></div><b><span data-st="10:22">10</span> uds</b><span class="mas">+12</span></div>
+      </div>
+    </div>
+    <div class="alb__pasos">
+      <div data-reveal><b>Foto al albarán</b>Con el móvil, o se sube el PDF.</div>
+      <div data-reveal><b>Lo lee solo</b>Reconoce cada línea: referencia, código de barras o nombre.</div>
+      <div data-reveal><b>Crea el proveedor</b>Si no estaba dado de alta, lo crea con el albarán.</div>
+      <div data-reveal><b>Confirmar entrada</b>Todo entra en el stock de una vez, sin duplicar.</div>
+      <div data-reveal><b>Aprende</b>El próximo albarán de ese proveedor se reconoce solo.</div>
+    </div>
+  </section>
+
+  <section class="seccion" id="calculadora">
+    <p class="kicker" data-reveal>Haz la cuenta</p>
+    <h2 data-reveal data-split="lines">¿Cuánto tiempo <em>recupera tu taller?</em></h2>
+    <div class="calc__grid">
+      <form class="calc__form" onsubmit="return false" data-calc aria-label="Calculadora de tiempo ahorrado">
+        <div class="rango"><label for="r-mec">Mecánicos en el taller <output data-o-mec>2</output></label><input id="r-mec" type="range" min="1" max="10" value="2" data-r-mec></div>
+        <div class="rango"><label for="r-par">Partes al día entre todos <output data-o-par>10</output></label><input id="r-par" type="range" min="1" max="40" value="10" data-r-par></div>
+      </form>
+      <div class="calc__res" aria-live="polite">
+        <div><b data-c-sem>10 h</b><span>a la semana que vuelven al banco de trabajo</span></div>
+        <div><b data-c-dia>80 min</b><span>al día que no se van en escribir partes</span></div>
+        <p>Con los datos que da Workshop+: 5 horas a la semana por mecánico y 8 minutos menos por parte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion oscuro lui" id="lui">
+    <div class="lui__grid">
+      <div class="lui__robot">
+        <img src="assets/lui.webp" alt="L.U.I., el asistente de mecánica de Workshop+" width="379" height="385" data-lui>
+        <div class="burbuja burbuja--a" data-burbuja><small>L.U.I.</small>Hoy tienes que entregar 2 bicis</div>
+        <div class="burbuja burbuja--b" data-burbuja><small>L.U.I.</small>Te han entrado 2 citas nuevas</div>
+      </div>
+      <div class="lui__txt">
+        <p class="kicker" data-reveal>Novedad · En la app del mecánico</p>
+        <h2 data-reveal data-split="lines">Conoce a <em>L.U.I.,</em> tu asistente inteligente.</h2>
+        <p class="lead" data-reveal>L.U.I. vive dentro de la app del mecánico, en su móvil. Escucha lo que le cuenta con la bici delante, le dice cómo va el día y se alegra (o se preocupa) con él. Lo que le dices acaba en el parte.</p>
+        <div class="lui__cols" data-reveal>
+          <div><h3>En el banco · el mecánico</h3><ul><li>Mantén pulsado y habla: la nota va al parte de esa bici.</li><li>Ve sus bicis asignadas y qué le falta a cada una.</li><li>Empezar, pausar y “Terminada” con un toque.</li><li>Mide lo que tarda de verdad cada reparación.</li></ul></div>
+          <div><h3>En el mostrador · el gerente</h3><ul><li>El resumen del día en cifras grandes.</li><li>Entregas de hoy y las que van tarde.</li><li>Qué está haciendo cada mecánico ahora.</li><li>Citas, caja de la semana y lo que falta en el almacén.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="antes">
+    <p class="kicker" data-reveal>Antes y después</p>
+    <h2 data-reveal data-split="lines">Del papel con grasa al parte que <em>se escribe solo.</em></h2>
+    <p class="lead" style="margin-top:1rem" data-reveal>Arrastra el tirador naranja.</p>
+    <div class="ad" data-ad>
+      <div class="ad__lado ad__sin"><div class="ad__dentro"><h3>Sin Workshop+</h3><ul><li>Papeles con grasa</li><li>Partes a final del día</li><li>Sentarte al PC al final del día</li><li>Meter el albarán a mano</li><li>Inventario en hojas de cálculo</li><li>Pedidos y stock a mano, con errores</li></ul></div></div>
+      <div class="ad__lado ad__con" data-ad-con><div class="ad__dentro"><h3>Con <em>Workshop+</em></h3><ul><li>El mecánico habla y el parte se escribe solo</li><li>El cliente recibe su parte por WhatsApp</li><li>Desde el móvil, entre bici y bici</li><li>Foto al albarán y entra solo</li><li>Precios del catálogo con el IVA calculado</li><li>Pedidos y stock en automático</li><li>Citas online con enlace o QR</li></ul></div></div>
+      <div class="ad__tirador" data-ad-tir role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="cambio" style="padding-top:0">
+    <p class="kicker" data-reveal>Cambiar de programa</p>
+    <h2 data-reveal data-split="lines">Cámbiate <em>en un día.</em></h2>
+    <p class="lead" style="margin-top:1rem" data-reveal>Tú nos pasas el archivo, nosotros hacemos el resto. Exportas los clientes y el stock de tu programa anterior, y te lo dejamos cargado. Tú no tecleas nada.</p>
+    <div class="cambio__grid">
+      <div data-reveal><b>1</b><h3>Exportas tus clientes y tu stock</h3><p>Desde el programa que usas ahora.</p></div>
+      <div data-reveal><b>2</b><h3>Nos pasas el archivo</h3><p>Tal cual lo saca tu programa.</p></div>
+      <div data-reveal><b>3</b><h3>Nosotros lo cargamos</h3><p>Tus clientes y tu stock, listos para trabajar.</p></div>
+    </div>
+  </section>
+
+  <section class="tiras" aria-hidden="true">
+    <div class="tira tira--rellena" data-tira="1">Tú arreglas bicis · Tú arreglas bicis · Tú arreglas bicis</div>
+    <div class="tira tira--contorno" data-tira="-1">Workshop+ hace el resto · Workshop+ hace el resto</div>
+  </section>
+
+  <section class="seccion" id="preguntas" style="background:var(--crema-2)">
+    <p class="kicker" data-reveal>Preguntas frecuentes</p>
+    <h2 data-reveal data-split="lines">Antes de <em>probarlo.</em></h2>
+    <div class="faq">
+      <details data-reveal><summary>¿Cómo empiezo la prueba?</summary><p>Crea tu cuenta y tienes 15 días de prueba. Gratis, sin compromiso y sin tarjeta.</p></details>
+      <details data-reveal><summary>¿Necesito tarjeta?</summary><p>No. La prueba es gratis, sin compromiso y sin tarjeta.</p></details>
+      <details data-reveal><summary>¿Cuánto cuesta después de la prueba?</summary><p>Depende de tu taller. Al acabar la prueba hablamos contigo y te preparamos una propuesta a tu medida. Si no te encaja, no pagas nada.</p></details>
+      <details data-reveal><summary>¿Cómo lo usan mis mecánicos?</summary><p>Desde el móvil. Cada mecánico lo lleva en su móvil y habla con la bici delante. Tú asignas los partes y ves quién lleva cada bici.</p></details>
+      <details data-reveal><summary>¿Tengo que estar en el ordenador?</summary><p>No. Casi todo se hace desde el móvil, y el panel tiene versión de móvil con la pantalla “Hoy”: lo abierto, las entregas del día y las citas.</p></details>
+      <details data-reveal><summary>¿Cómo meto el stock que ya tengo?</summary><p>No tienes que meterlo tú. Nos pasas el archivo de tu programa anterior y te lo dejamos cargado.</p></details>
+      <details data-reveal><summary>¿Cómo recibe el cliente el parte?</summary><p>Por WhatsApp, con lo hecho, lo pendiente y lo urgente, y con el enlace a su parte.</p></details>
+      <details data-reveal><summary>¿Puedo ver una demo antes?</summary><p>Sí. Una demo por videollamada o una visita al taller. Te lo explicamos con tus bicis y tus precios.</p></details>
+    </div>
+  </section>
+
+  <section class="seccion final">
+    <h2 data-reveal data-split="lines">Desbloquea tu taller <em>hoy.</em></h2>
+    <p data-reveal>Crea tu cuenta y tienes 15 días de prueba. Gratis, sin compromiso y sin tarjeta. Después te preparamos una propuesta a tu medida.</p>
+    <div class="final__botones" data-reveal>
+      <a class="pill" href="https://workshop-lite.rideonriders.com" target="_blank" rel="noopener">Crea tu cuenta</a>
+      <a class="pill pill--ghost" href="https://meet.brevo.com/ride-on" target="_blank" rel="noopener">Pedir una demo</a>
+    </div>
+  </section>
+
+  <section class="seccion contacto" id="contacto">
+    <p class="kicker">Contacto</p>
+    <div class="contacto__grid">
+      <div><small>WhatsApp</small><a href="https://wa.me/34670835855" target="_blank" rel="noopener">+34 670 835 855</a></div>
+      <div><small>Correo</small><a href="mailto:info@rideonriders.com">info@rideonriders.com</a></div>
+      <div><small>Dónde</small><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Nuc%C3%ADa%20Alicante" target="_blank" rel="noopener">La Nucía · Alicante</a></div>
+      <div><small>Demo</small><a href="https://meet.brevo.com/ride-on" target="_blank" rel="noopener">Reserva tu demo</a></div>
+    </div>
+    <div class="mapa"><iframe src="https://www.google.com/maps?q=La%20Nuc%C3%ADa%2C%20Alicante&amp;output=embed" title="Mapa de La Nucía, Alicante, donde está Ride On" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="redes">
+      <a href="https://www.youtube.com/@RIDEONRidersMechanics" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/therideonriders/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@therideonriders" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/rideonridersmechanics" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/company/ride-on-riders-mechanics/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://discord.com/invite/84stGjj8Gx" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <img src="assets/powered-by-rideon.png" alt="Powered by Ride On" width="558" height="146">
+    <nav>
+      <a href="legal/aviso-legal.html">Aviso legal</a>
+      <a href="legal/politica-privacidad.html">Privacidad</a>
+      <a href="legal/politica-cookies.html">Cookies</a>
+      <button type="button" onclick="if(window.GGConsent){window.GGConsent.open();}">Configurar cookies</button>
+      <button type="button" data-quietud>Reducir animaciones</button>
+    </nav>
+    <span>Propuesta de diseño · G&amp;G Elcano</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const QUIETO = document.documentElement.classList.contains('quieto');
+const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
+const eur = (x) => x.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+{ const b = document.querySelector('[data-quietud]'); b.textContent = QUIETO ? 'Activar animaciones' : 'Reducir animaciones';
+  b.addEventListener('click', () => { try { localStorage.setItem('ro-quieto', QUIETO ? '0' : '1'); } catch (e) {} location.reload(); }); }
+
+/* Vídeo de pantallas con pausa */
+{ const v = document.querySelector('[data-hero-video]'), b = document.querySelector('[data-pausa]');
+  const pinta = () => { b.textContent = v.paused ? 'Ver vídeo' : 'Pausar'; };
+  if (QUIETO) { v.removeAttribute('autoplay'); v.pause(); } else v.play().catch(() => {});
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); }); v.addEventListener('play', pinta); v.addEventListener('pause', pinta); pinta(); }
+
+/* ── PARTE POR VOZ: mantén pulsado y el parte se escribe solo (datos de ejemplo de la propia web de Workshop+) ── */
+(function parteVoz(){
+  const TEXTO = 'Marta, la Rockhopper: cambio de pastillas delanteras, purgado de frenos, que tenía el tacto esponjoso, limpieza de transmisión y centrado de la rueda trasera. Le he puesto pastillas Shimano J05A.';
+  const LINEAS = [['Cambio de pastillas', 35], ['Purgado de frenos', 30], ['Limpieza transmisión', 25], ['Centrado de rueda', 20], ['Pastillas Shimano J05A', 28]];
+  const mic = document.querySelector('[data-mic]'), etq = document.querySelector('[data-mic-etq]'), tr = document.querySelector('[data-trans]');
+  const ul = document.querySelector('[data-lineas]'), tot = document.querySelector('[data-ptotal]'), env = document.querySelector('[data-enviado]'), otra = document.querySelector('[data-otra]');
+  const cv = document.querySelector('[data-ondas]'), cx = cv.getContext('2d');
+  let pos = 0, hablando = false, hecho = false, t0 = 0, tocado = false, total = 0, nl = 0;
+  const final = () => { tr.textContent = '“' + TEXTO + '”'; ul.innerHTML = LINEAS.map((l) => `<li><span>${l[0]}<em>REALIZADO</em></span><b>${eur(l[1])}</b></li>`).join(''); tot.textContent = eur(138); env.classList.add('si'); };
+  if (QUIETO) { final(); mic.disabled = true; etq.textContent = 'Así queda el parte'; return; }
+  const dim = () => { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }; dim(); addEventListener('resize', dim);
+  function ondas(t){
+    const w = cv.width, h = cv.height, n = 46, bw = w / n; cx.clearRect(0, 0, w, h); cx.fillStyle = '#FF8C00';
+    for (let i = 0; i < n; i++) { const a = hablando ? (0.25 + 0.75 * Math.abs(Math.sin(t / 140 + i * 0.7) * Math.sin(t / 310 + i * 0.23))) : 0.06; const bh = Math.max(3, a * h); cx.globalAlpha = hablando ? 1 : 0.4; cx.fillRect(i * bw + bw * 0.25, (h - bh) / 2, bw * 0.5, bh); }
+    requestAnimationFrame(ondas);
+  }
+  requestAnimationFrame(ondas);
+  function añadirLinea(){
+    if (nl >= LINEAS.length) return; const l = LINEAS[nl++]; total += l[1];
+    const li = document.createElement('li'); li.innerHTML = `<span>${l[0]}<em>REALIZADO</em></span><b>${eur(l[1])}</b>`; ul.appendChild(li);
+    if (window.gsap) gsap.from(li, { x: 30, autoAlpha: 0, duration: 0.5, ease: 'expo.out' });
+    tot.textContent = eur(total);
+  }
+  let reloj = 0;
+  function paso(){
+    if (!hablando || hecho) return;
+    pos = Math.min(TEXTO.length, pos + 2);
+    const seg = Math.floor((performance.now() - t0) / 1000);
+    tr.innerHTML = TEXTO.slice(0, pos) + '<span class="cursor"></span>';
+    etq.textContent = 'Nota de voz · 0:' + String(Math.min(59, seg)).padStart(2, '0');
+    const marcas = [0.22, 0.42, 0.62, 0.82, 0.98];
+    while (nl < LINEAS.length && pos / TEXTO.length >= marcas[nl]) añadirLinea();
+    if (pos >= TEXTO.length) { hecho = true; soltar(true); return; }
+    reloj = setTimeout(paso, 38);
+  }
+  function empezar(){ if (hecho) return; tocado = true; hablando = true; mic.classList.add('activo'); t0 = performance.now(); paso(); }
+  function soltar(fin){
+    hablando = false; mic.classList.remove('activo'); clearTimeout(reloj);
+    if (hecho || fin) { tr.textContent = '“' + TEXTO + '”'; while (nl < LINEAS.length) añadirLinea(); etq.textContent = 'Parte listo'; setTimeout(() => env.classList.add('si'), 450); otra.hidden = false; }
+    else if (pos > 0) etq.textContent = 'Sigue pulsando para terminar';
+  }
+  mic.addEventListener('pointerdown', (e) => { e.preventDefault(); empezar(); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => mic.addEventListener(ev, () => { if (hablando) soltar(false); }));
+  mic.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !hablando) { e.preventDefault(); empezar(); } });
+  mic.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') soltar(false); });
+  otra.addEventListener('click', () => { pos = 0; nl = 0; total = 0; hecho = false; ul.innerHTML = ''; tot.textContent = eur(0); env.classList.remove('si'); tr.textContent = 'Nota de voz · 0:00'; etq.textContent = 'Mantén pulsado y habla'; otra.hidden = true; });
+  /* si nadie lo toca, se hace solo al verlo para que se entienda */
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { if (!tocado) { empezar(); } }, 1600); } }, { threshold: 0.55 }).observe(document.querySelector('.parte'));
+})();
+
+/* Calculadora de horas */
+(function(){
+  const m = document.querySelector('[data-r-mec]'), p = document.querySelector('[data-r-par]');
+  const om = document.querySelector('[data-o-mec]'), op = document.querySelector('[data-o-par]'), cs = document.querySelector('[data-c-sem]'), cd = document.querySelector('[data-c-dia]');
+  function pinta(){ om.textContent = m.value; op.textContent = p.value; cs.textContent = (m.value * 5) + ' h'; const min = p.value * 8; cd.textContent = min >= 60 ? (Math.floor(min / 60) + ' h ' + (min % 60 ? (min % 60) + ' min' : '')).trim() : min + ' min'; }
+  m.addEventListener('input', pinta); p.addEventListener('input', pinta); pinta();
+})();
+
+/* Antes y después: deslizador */
+(function(){
+  const ad = document.querySelector('[data-ad]'), con = document.querySelector('[data-ad-con]'), tir = document.querySelector('[data-ad-tir]');
+  if (QUIETO) return;
+  let v = 50, arr = false;
+  const pon = (x) => { v = Math.max(4, Math.min(96, x)); con.style.clipPath = `inset(0 0 0 ${v}%)`; tir.style.left = v + '%'; tir.setAttribute('aria-valuenow', Math.round(v)); con.querySelector('.ad__dentro').style.paddingLeft = `calc(${v}% + clamp(1.5rem,4vw,3rem))`; };
+  const desde = (e) => { const r = ad.getBoundingClientRect(); pon((e.clientX - r.left) / r.width * 100); };
+  tir.addEventListener('pointerdown', (e) => { arr = true; tir.setPointerCapture(e.pointerId); });
+  tir.addEventListener('pointermove', (e) => { if (arr) desde(e); });
+  ['pointerup', 'pointercancel'].forEach((ev) => tir.addEventListener(ev, () => { arr = false; }));
+  ad.addEventListener('click', (e) => { if (e.target !== tir && !tir.contains(e.target)) desde(e); });
+  tir.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') pon(v - 5); if (e.key === 'ArrowRight') pon(v + 5); });
+  window.__adPon = pon;
+})();
+
+/* Carrusel de funciones */
+(function(){
+  const rail = document.querySelector('[data-expe-rail]'), cards = Array.from(rail.children);
+  const num = document.querySelector('[data-expe-num]'), prev = document.querySelector('[data-expe-prev]'), next = document.querySelector('[data-expe-next]');
+  const paso = () => (cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth);
+  function act(){ const x = rail.scrollLeft; num.textContent = String(Math.min(Math.round(x / paso()) + 1, cards.length)).padStart(2, '0'); prev.disabled = x <= 4; next.disabled = x >= rail.scrollWidth - rail.clientWidth - 4; }
+  rail.addEventListener('scroll', act, { passive: true }); addEventListener('resize', act);
+  prev.addEventListener('click', () => rail.scrollBy({ left: -paso(), behavior: 'smooth' }));
+  next.addEventListener('click', () => rail.scrollBy({ left: paso(), behavior: 'smooth' }));
+  let arr = false, x0 = 0, l0 = 0;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; arr = true; x0 = e.clientX; l0 = rail.scrollLeft; rail.classList.add('arrastrando'); rail.setPointerCapture(e.pointerId); });
+  rail.addEventListener('pointermove', (e) => { if (arr) rail.scrollLeft = l0 - (e.clientX - x0); });
+  ['pointerup', 'pointercancel'].forEach((ev) => rail.addEventListener(ev, () => { arr = false; rail.classList.remove('arrastrando'); }));
+  act();
+})();
+
+if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Lenis || QUIETO) {
+  const p = document.querySelector('.preloader'); if (p) p.style.display = 'none';
+  if (!QUIETO) document.documentElement.classList.add('quieto');
+  document.querySelectorAll('[data-st]').forEach((el) => { el.textContent = el.dataset.st.split(':')[1]; });
+  const cab = document.querySelector('.cabecera'); const sol = () => cab.classList.toggle('scrolled', scrollY > 80); addEventListener('scroll', sol, { passive: true }); sol();
+} else {
+
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+CustomEase.create('hop', '0.56, 0, 0.35, 0.98');
+const FINE = matchMedia('(pointer: fine)').matches && matchMedia('(any-hover: hover)').matches;
+const lenis = new Lenis({ autoRaf: false });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((t) => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.stop();
+window.__lenis = lenis;
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const id = a.getAttribute('href'); if (id.length < 2) { e.preventDefault(); lenis.scrollTo(0); return; }
+  const el = document.querySelector(id); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -40 }); }
+}));
+
+/* Pantalla y teléfono en 3D que siguen al cursor */
+if (FINE) {
+  const pm = document.querySelector('[data-pantalla]');
+  const ry = gsap.quickTo(pm, 'rotationY', { duration: 0.8, ease: 'power3.out' }), rx = gsap.quickTo(pm, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+  addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; ry(-14 + x * 16); rx(6 - y * 10); }, { passive: true });
+}
+
+/* ── ESTELA FLUIDA ── */
+import('https://cdn.jsdelivr.net/npm/webgl-fluid-enhanced@0.8.0/+esm').then((mod) => {
+  const cont = document.getElementById('fluid');
+  const sim = new mod.default(cont);
+  Object.assign(cont.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '9000', pointerEvents: 'none' });
+  dispatchEvent(new Event('resize'));
+  sim.setConfig({ simResolution: MOBILE ? 96 : 128, dyeResolution: MOBILE ? 512 : 1024, densityDissipation: 2.2, velocityDissipation: 1.4,
+    pressureIterations: MOBILE ? 8 : 10, curl: 28, splatRadius: MOBILE ? 0.12 : 0.1, splatForce: 5000, hover: false, colorful: false,
+    colorPalette: ['#FF8C00', '#FFB457', '#CF6A00'], transparent: true, bloom: false, sunrays: false });
+  sim.start();
+  let fluidPaused = false;
+  const setFluid = (run) => { if (run === !fluidPaused) return; fluidPaused = sim.togglePause(); gsap.to(cont, { opacity: run ? 1 : 0, duration: run ? 0.25 : 1.1, ease: 'power1.out', overwrite: true }); };
+  let idleT = 0; const wake = () => { setFluid(true); clearTimeout(idleT); idleT = setTimeout(() => setFluid(false), 1400); }; wake();
+  const fcv = cont.querySelector('canvas'); const sx = () => (fcv && fcv.clientWidth) ? fcv.width / fcv.clientWidth : (devicePixelRatio || 1);
+  let lastX = null, lastY = null, accX = 0, accY = 0, curX = 0, curY = 0, pending = false;
+  const flush = () => { pending = false; if (Math.abs(accX) + Math.abs(accY) > 4) { wake(); sim.splatAtLocation(curX * sx(), curY, accX, accY); } accX = accY = 0; };
+  const feed = (x, y) => { if (lastX !== null) { accX += (x - lastX) * 2.5; accY += (y - lastY) * 2.5; } lastX = x; lastY = y; curX = x; curY = y; if (!pending) { pending = true; requestAnimationFrame(flush); } };
+  const reset = () => { lastX = lastY = null; accX = accY = 0; };
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') feed(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('touchstart', (e) => { const t = e.touches[0]; if (t) { lastX = t.clientX; lastY = t.clientY; } }, { passive: true });
+  addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) feed(t.clientX, t.clientY); }, { passive: true });
+  addEventListener('touchend', reset, { passive: true }); addEventListener('touchcancel', reset, { passive: true });
+  document.addEventListener('visibilitychange', () => { document.hidden ? setFluid(false) : wake(); });
+  window.__fluidBurst = () => { const W = innerWidth, H = innerHeight; wake(); for (let i = 0; i <= 5; i++) { const t = i / 5; setTimeout(() => { wake(); sim.splatAtLocation(W * (0.15 + t * 0.7) * sx(), H * (0.6 - Math.sin(t * Math.PI) * 0.22), 180 * (1 - t * 0.4), -70 * Math.cos(t * Math.PI)); }, i * 70); } };
+  /* en las secciones oscuras la estela se pinta en modo screen */
+  document.querySelectorAll('.oscuro, .hero, .contacto').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => cont.classList.toggle('fluid--screen', self.isActive) }));
+}).catch(() => {});
+
+if (FINE) (function(){
+  const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+  const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' }), dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
+  const rx = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
+  let visto = false;
+  addEventListener('pointermove', (e) => { if (!visto) { gsap.to([dot, ring], { opacity: 1, duration: 0.4 }); visto = true; } dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+  document.querySelectorAll('a, button, summary').forEach((el) => { el.addEventListener('mouseenter', () => gsap.to(ring, { scale: 1.9, duration: 0.35 })); el.addEventListener('mouseleave', () => gsap.to(ring, { scale: 1, duration: 0.35 })); });
+})();
+
+document.fonts.ready.then(() => {
+  const mm = gsap.matchMedia();
+  mm.add({ isDesktop: '(min-width: 981px)', isMobile: '(max-width: 980px)' }, (ctx) => {
+    function revealHero(){
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      const st = SplitText.create('.hero__titulo', { type: 'words, chars', mask: 'chars' });
+      tl.from(st.chars, { yPercent: 120, duration: 1, stagger: 0.012 }, 0.2);
+      tl.from('.hero__sub', { autoAlpha: 0, y: 20, duration: 0.9 }, 0.5);
+      tl.from('.hero__kicker', { autoAlpha: 0, y: 18, duration: 0.8 }, 0.35);
+      tl.from('.hero__botones > *, .hero__sello', { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.1 }, 0.7);
+      tl.from('.pantalla__marco', { autoAlpha: 0, y: 80, rotationX: 30, duration: 1.4 }, 0.3);
+      tl.from('.chipf', { autoAlpha: 0, scale: 0.6, duration: 0.8, stagger: 0.15, ease: 'back.out(2)' }, 0.9);
+      tl.from('.cabecera', { autoAlpha: 0, y: -16, duration: 0.8 }, 0.3);
+      return tl;
+    }
+    const num = document.querySelector('.preloader__num'), pr = { v: 0 };
+    const minima = new Promise((res) => gsap.to(pr, { v: 100, duration: 1.9, ease: 'steps(14)', onUpdate: () => { num.firstChild.textContent = Math.round(pr.v); }, onComplete: res }));
+    const real = new Promise((res) => { if (document.readyState === 'complete') res(); else addEventListener('load', res, { once: true }); setTimeout(res, 5000); });
+    Promise.all([minima, real]).then(() => {
+      gsap.timeline()
+        .to('.preloader__num', { yPercent: -110, duration: 0.65, ease: 'expo.in' })
+        .to('.preloader__brand span', { yPercent: -110, duration: 0.5, ease: 'expo.in' }, '<')
+        .to('.preloader__curtain', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'hop' }, '-=0.1')
+        .set('.preloader', { display: 'none' })
+        .add(revealHero(), '-=0.75')
+        .call(() => lenis.start(), null, '-=1.2')
+        .call(() => window.__fluidBurst && window.__fluidBurst(), null, '-=0.9');
+    });
+    ScrollTrigger.create({ start: 80, onUpdate: (s) => document.querySelector('.cabecera').classList.toggle('scrolled', s.scroll() > innerHeight * 0.85) });
+    gsap.to('.hero__txt', { yPercent: -12, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 25%', scrub: true } });
+    gsap.to('.pantalla', { yPercent: -8, scale: 0.94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.progreso span', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+
+    gsap.utils.toArray('.cifra').forEach((el, i) => gsap.fromTo(el, { y: 60 + i * 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.cifras', start: 'top 95%', end: 'top 50%', scrub: 1 } }));
+    document.querySelectorAll('[data-cuenta]').forEach((el) => { const c = { v: 0 }, obj = +el.dataset.target; gsap.to(c, { v: obj, duration: 1.6, ease: 'power2.out', snap: { v: 1 }, scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => { el.textContent = Math.round(c.v); } }); });
+
+    { const tr = document.querySelector('.marquee__track'); const marq = gsap.to(tr, { xPercent: -50, ease: 'none', duration: 26, repeat: -1 }); marq.totalTime(26 * 1000);
+      let obj = 1; ScrollTrigger.create({ onUpdate: (s) => { const v = s.getVelocity(); obj = gsap.utils.clamp(-6, 6, (v < 0 ? -1 : 1) * Math.max(1, Math.abs(v) / 500)); } });
+      gsap.ticker.add(() => { marq.timeScale(gsap.utils.interpolate(marq.timeScale(), obj, 0.06)); obj += (1 - obj) * 0.04; }); }
+
+    /* Pasos: tarjetas que caen escalonadas */
+    gsap.utils.toArray('.pasoc').forEach((el, i) => gsap.fromTo(el, { y: 100 + i * 40, rotate: i % 2 ? 4 : -4 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.pasos', start: 'top 95%', end: 'top 45%', scrub: 1 } }));
+
+    /* Teléfono 3D: gira con el scroll y la lista de bicis se desliza */
+    gsap.fromTo('[data-telefono]', { rotationY: -32, rotationX: 14, rotationZ: -6 }, { rotationY: 18, rotationX: -6, rotationZ: 3, ease: 'none', scrollTrigger: { trigger: '.movil', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    gsap.fromTo('.telefono__pantalla .bici', { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '.movil', start: 'top 70%', end: 'center 50%', scrub: 1 } });
+
+    /* Albarán: las líneas viajan al stock y los contadores suben */
+    { const tl = gsap.timeline({ scrollTrigger: { trigger: '[data-alb]', start: 'top 75%', end: 'bottom 45%', scrub: 1 } });
+      tl.fromTo('[data-alb-a] .linea', { x: 0 }, { x: () => ctx.conditions.isDesktop ? 60 : 0, autoAlpha: 0.35, stagger: 0.15, ease: 'none' }, 0)
+        .fromTo('[data-alb-b] .linea', { x: () => ctx.conditions.isDesktop ? -60 : 0, autoAlpha: 0.2 }, { x: 0, autoAlpha: 1, stagger: 0.15, ease: 'none' }, 0.1);
+      document.querySelectorAll('[data-st]').forEach((el, i) => { const [a, b] = el.dataset.st.split(':').map(Number), c = { v: a };
+        tl.to(c, { v: b, ease: 'none', duration: 0.5, onUpdate: () => { el.textContent = Math.round(c.v); } }, 0.2 + i * 0.15); }); }
+
+    /* L.U.I. flota y sus avisos aparecen */
+    gsap.to('[data-lui]', { y: -16, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.utils.toArray('[data-burbuja]').forEach((el, i) => gsap.fromTo(el, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, ease: 'back.out(2)', duration: 0.7, scrollTrigger: { trigger: '.lui', start: 'top ' + (60 - i * 10) + '%', once: true } }));
+
+    /* Antes y después: el tirador avanza solo con el scroll hasta que el usuario lo coge */
+    { let cogido = false; document.querySelector('[data-ad-tir]').addEventListener('pointerdown', () => { cogido = true; });
+      ScrollTrigger.create({ trigger: '[data-ad]', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: (s) => { if (!cogido && window.__adPon) window.__adPon(88 - s.progress * 76); } }); }
+
+    document.querySelectorAll('[data-tira]').forEach((el) => { const d = +el.dataset.tira; gsap.fromTo(el, { xPercent: d * 8 }, { xPercent: d * -8, ease: 'none', scrollTrigger: { trigger: '.tiras', start: 'top bottom', end: 'bottom top', scrub: 1 } }); });
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.classList.contains('pasoc')) return;
+      if (el.dataset.split === 'lines') SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (s) => gsap.from(s.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }) });
+      else gsap.fromTo(el, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+    if (FINE) document.querySelectorAll('[data-magnetico]').forEach((el) => {
+      const lab = el.querySelector('.magnetico__label');
+      const xT = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' }), yT = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
+      const lx = gsap.quickTo(lab, 'x', { duration: 0.6, ease: 'power3.out' }), ly = gsap.quickTo(lab, 'y', { duration: 0.6, ease: 'power3.out' });
+      el.addEventListener('mousemove', (e) => { const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); xT(dx * 0.3); yT(dy * 0.3); lx(dx * 0.3); ly(dy * 0.3); });
+      el.addEventListener('mouseleave', () => gsap.to([el, lab], { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.3)' }));
+    });
+    ScrollTrigger.refresh();
+  });
+});
+}
+</script>
+<script defer src="legal/cookie-banner.js"></script>
+</body>
+</html>
