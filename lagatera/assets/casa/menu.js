@@ -1,0 +1,7 @@
+(function(){var c=document.querySelector('.cab'),b=c.querySelector('.cab-menu');function pon(v){c.classList.toggle('abierto',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Cerrar':'Menú'}
+b.addEventListener('click',function(){pon(!c.classList.contains('abierto'))});c.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))pon(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')pon(false)});document.addEventListener('click',function(e){if(!c.contains(e.target))pon(false)})})();
+/* Los enlaces del menú llevan a su sección al momento, también al venir de otra página */
+(function(){function ir(id,suave){var e=id&&document.getElementById(id);if(!e)return false;var y=id==='inicio'?0:e.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:suave&&Math.abs(y-scrollY)<innerHeight*1.6&&!document.documentElement.classList.contains('quieto')?'smooth':'instant'});return true}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-abrir-bolsa'))return;var id=a.getAttribute('href').slice(1);if(ir(id,true)){e.preventDefault();history.replaceState(null,'','#'+id)}});
+var h=location.hash.slice(1),tocado=false;if(h&&document.getElementById(h)&&document.querySelector('.red')){['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){tocado=true},{once:true,passive:true})});var f=function(){if(!tocado)ir(h)};f();addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f)}})();

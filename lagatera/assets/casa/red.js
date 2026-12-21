@@ -76,4 +76,4 @@ if(QUIETO){pr=.66;pinta(3)}else{
  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(sec);let ult=0;
  (function bucle(ms){requestAnimationFrame(bucle);if(!vis||document.hidden)return;const dt=Math.min(.05,(ms-ult)/1000||.016);ult=ms;pr+=(prog()-pr)*(1-Math.exp(-dt*7));pinta(ms/1000)})(0);
 }
-}catch(e){console.warn('Sin 3D en este navegador',e&&e.message)}
+}catch(e){document.querySelector('.red-pin').classList.add('sin3d');console.warn('Sin 3D en este navegador',e&&e.message)}
