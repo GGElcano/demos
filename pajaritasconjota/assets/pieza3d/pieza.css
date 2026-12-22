@@ -1,0 +1,35 @@
+.pieza3d{background:#12191e;color:#f3f1ee}
+.es{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
+.es-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#12191e}
+.es-escena.agarrada{cursor:grabbing}
+.es-escena:focus-visible{outline:2px solid #f3f1ee;outline-offset:-4px}
+.es-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.es::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,19,23,.93) 0%,rgba(14,19,23,.74) 24%,rgba(14,19,23,0) 48%)}
+.es-txt,.es-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(400px,32vw)}
+.es-txt{top:clamp(112px,17vh,180px);pointer-events:none}
+.es-txt h2{font-family:'Crimson Text',Georgia,serif;font-weight:600;font-size:clamp(40px,4.4vw,70px);line-height:.98;letter-spacing:-.01em;margin-bottom:18px}
+.es-txt p{font-size:17px;line-height:1.55;color:#d9d6d1;max-width:34ch}
+.es-ficha{bottom:clamp(34px,6.5vh,70px)}
+.es-trajes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.es-trajes button{width:40px;height:40px;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.4);transition:box-shadow .2s,border-color .2s}
+.es-trajes button:hover{border-color:#fff}
+.es-trajes button[aria-pressed=true]{border-color:#12191e;box-shadow:0 0 0 2px #fff}
+.es-trajes button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.es-nombre{font-family:'Crimson Text',Georgia,serif;font-weight:600;font-size:clamp(28px,2.6vw,40px);line-height:1.06;min-height:2.12em;display:flex;align-items:flex-end}
+.es-precio{font-size:19px;margin:8px 0 20px;color:#d9d6d1}
+.es-mandos{display:flex;flex-wrap:wrap;gap:10px;max-width:290px}
+.es-ver{flex:1 0 100%;background:#dc0351;color:#fff}.es-ver:hover{background:#f01865}
+.es-paso{flex:1;border:1px solid rgba(243,241,238,.5);color:#f3f1ee;padding:0 20px}.es-paso:hover{background:#f3f1ee;color:#12191e}
+.es-mandos .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.es-sinwebgl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;padding:110px 5vw 50px 44vw}
+.es-sinwebgl[hidden]{display:none}.es-sinwebgl img{width:auto;max-width:100%;max-height:30%;object-fit:contain}
+@media(max-width:860px){
+.es{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.es::after{display:none}
+.es-txt,.es-ficha{position:static;width:auto;padding:0 18px}
+.es-txt{order:1;padding-top:104px;padding-bottom:22px}.es-txt h2{font-size:42px;margin-bottom:12px}.es-txt p{font-size:16px}
+.es-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.es-sinwebgl{order:2;position:relative;height:430px;padding:20px}
+.es-ficha{order:3;padding-top:22px;padding-bottom:52px}
+.es-trajes{justify-content:space-between;margin-bottom:18px}.es-trajes button{width:44px;height:44px}
+.es-nombre{min-height:0}.es-mandos{max-width:none}
+}
