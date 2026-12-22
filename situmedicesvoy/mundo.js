@@ -344,7 +344,7 @@ export function crearMundo(op) {
     ritmo(dt); primero = true;
     const vivo = !q && (ps < .985 || !sinMover.matches);
     const mueve = modo !== 'guiado' || Math.abs(p - ps) > .0005 || Math.abs(cerca(m.yaw, e.yaw) - e.yaw) > .0006 || Math.abs(m.pitch - e.pitch) > .0006 || vuelo.t < 1 && vuelo.activo || llegada < 1 || conFotos < fotosYa || est.some((x, i) => Math.abs(x.e - (i === sel ? 1 : i === encima ? .45 : 0)) > .004 || Math.abs(x.a - (pasa(i) ? 1 : 0)) > .004) || t - tocado < 400 || letras && letras.enCurso || ent < 1;
-    if (vivo || mueve) raf = requestAnimationFrame(cuadro);
+    if ((vivo || mueve) && !raf) raf = requestAnimationFrame(cuadro);   // elegir destino desde aquí dentro ya lo deja pedido: sin mirar «raf» quedaban dos bucles, y uno más con cada giro
   }
   let primero = false, cuenta = 0, acum = 0, arranque = 0;
   function ritmo(dt) { // si el aparato va justo se baja un poco la nitidez, nunca por debajo de 1,5

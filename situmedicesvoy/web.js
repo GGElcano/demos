@@ -1,12 +1,12 @@
 // Interacción de la web. El 3D va aparte en mundo.js y solo se carga si el navegador puede con él.
-import { D } from './datos.js?v=de9f3cdb';
+import { D } from './datos.js?v=623f504b';
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = () => raiz.classList.contains('quieto');
 const base = document.body.dataset.base || '';
 const hay3d = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const raton = matchMedia('(hover:hover) and (pointer:fine)').matches;
-const mundo = () => import('./mundo.js?v=de9f3cdb');
+const mundo = () => import('./mundo.js?v=623f504b');
 const num = s => D.findIndex(d => d.slug === s);
 
 /* ---------- la barra se oscurece cuando pasa por encima de algo oscuro ---------- */
@@ -58,7 +58,7 @@ if (viaje) (function portada() {
     lienzo: $('.escena canvas'), escena, D, letras: true, inicio: ini, foto: d => 'img/d/' + d.slug + '.webp', anclas, progreso, agarre, trasPintar,
     medallon: innerWidth <= 860 ? .083 : .071,
     alElegir: pinta, alTocar: () => { tocado = true; },
-    alGirar: g => { giraBt.textContent = g ? 'Páralo con el dedo' : 'Girar el globo'; giraBt.classList.toggle('sol', !g); giraBt.classList.toggle('hueca', g); },
+    alGirar: g => { giraBt.textContent = g ? (innerWidth <= 860 ? 'Páralo' : 'Páralo con el dedo') : 'Girar el globo'; giraBt.classList.toggle('sol', !g); giraBt.classList.toggle('hueca', g); },
     sin3d: () => { M = null; escena.classList.remove('hay3d'); por.classList.remove('hay3d'); raiz.classList.add('sin3d'); por.inert = false; oscuro.style.opacity = hilo.style.opacity = 0; viaje.removeAttribute('data-noche'); glo.setAttribute('data-noche', ''); $('h2', glo).textContent = '¿Y si decide el azar?'; $('.globo-txt p').textContent = 'Cada vez sale uno de los 44 destinos. Si eliges un mes, solo salen los que están en su mejor época.'; giraBt.textContent = 'Otro destino'; barra(); }
   };
   pinta(ini);
