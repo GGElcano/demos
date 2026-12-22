@@ -1,12 +1,12 @@
 // Interacción de la web. El 3D va aparte en mundo.js y solo se carga si el navegador puede con él.
-import { D } from './datos.js?v=3f51e747';
+import { D } from './datos.js?v=de9f3cdb';
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = () => raiz.classList.contains('quieto');
 const base = document.body.dataset.base || '';
 const hay3d = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const raton = matchMedia('(hover:hover) and (pointer:fine)').matches;
-const mundo = () => import('./mundo.js?v=3f51e747');
+const mundo = () => import('./mundo.js?v=de9f3cdb');
 const num = s => D.findIndex(d => d.slug === s);
 
 /* ---------- la barra se oscurece cuando pasa por encima de algo oscuro ---------- */
@@ -59,7 +59,7 @@ if (viaje) (function portada() {
     medallon: innerWidth <= 860 ? .083 : .071,
     alElegir: pinta, alTocar: () => { tocado = true; },
     alGirar: g => { giraBt.textContent = g ? 'Páralo con el dedo' : 'Girar el globo'; giraBt.classList.toggle('sol', !g); giraBt.classList.toggle('hueca', g); },
-    sin3d: () => { M = null; escena.classList.remove('hay3d'); por.classList.remove('hay3d'); raiz.classList.add('sin3d'); giraBt.textContent = 'Otro destino al azar'; }
+    sin3d: () => { M = null; escena.classList.remove('hay3d'); por.classList.remove('hay3d'); raiz.classList.add('sin3d'); por.inert = false; oscuro.style.opacity = hilo.style.opacity = 0; viaje.removeAttribute('data-noche'); glo.setAttribute('data-noche', ''); $('h2', glo).textContent = '¿Y si decide el azar?'; $('.globo-txt p').textContent = 'Cada vez sale uno de los 44 destinos. Si eliges un mes, solo salen los que están en su mejor época.'; giraBt.textContent = 'Otro destino'; barra(); }
   };
   pinta(ini);
   if (hay3d()) mundo().then(m => { M = m.crearMundo(op); window.__M = M; const mira = () => { if (escena.classList.contains('hay3d')) por.classList.add('hay3d'); }; mira(); new MutationObserver(mira).observe(escena, { attributes: true }); ronda(); }).catch(e => { console.warn(e); op.sin3d(); });
@@ -70,7 +70,7 @@ if (viaje) (function portada() {
     setInterval(() => { if (!M || tocado || document.hidden || M.progreso > .25 || $('dialog[open]')) return; turno = (turno + 1) % gira6.length; M.elige(gira6[turno]); M.foto(gira6[(turno + 1) % gira6.length]); }, 5600);
   }
   const elige = i => { tocado = true; M ? M.elige(i) : pinta(i); };
-  giraBt.addEventListener('click', () => { tocado = true; if (!M) { let i; do i = Math.floor(Math.random() * D.length); while (i === actual); pinta(i); return; } M.girando ? M.para() : M.gira(); });
+  giraBt.addEventListener('click', () => { tocado = true; if (!M) { const ok = D.map((d, i) => i).filter(i => i !== actual && (!mesSel || D[i].meses.includes(mesSel))); pinta(ok[Math.floor(Math.random() * ok.length)]); return; } M.girando ? M.para() : M.gira(); });
   let mesSel = 0;
   $$('[data-paso]', viaje).forEach(b => b.addEventListener('click', () => {
     tocado = true; if (M) return M.paso(+b.dataset.paso);
