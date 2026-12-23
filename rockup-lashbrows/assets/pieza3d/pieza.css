@@ -1,0 +1,33 @@
+.pieza3d{background:#120c13;color:#fff}
+.ep{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:680px;overflow:hidden}
+.ep-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(70% 70% at 65% 45%,#4a1c35 0%,#120c13 80%)}
+.ep-escena.agarrada{cursor:grabbing}
+.ep-escena:focus-visible{outline:2px solid #ee639f;outline-offset:-4px}
+.ep-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ep::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,12,19,.88) 0%,rgba(18,12,19,.62) 26%,rgba(18,12,19,0) 46%)}
+.ep-txt,.ep-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(430px,35vw)}
+.ep-txt{top:clamp(112px,17vh,170px);pointer-events:none}
+.ep-txt h2{font-weight:900;font-size:clamp(38px,4.6vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:18px}
+.ep-txt p{font-size:17px;line-height:1.55;color:#eadfe6;max-width:34ch}
+.ep-ficha{bottom:clamp(30px,6vh,64px)}
+.ep-lado{font-family:'Kaushan Script','Brush Script MT',cursive;font-size:clamp(52px,5.4vw,84px);line-height:1.05;color:#ff79b1}
+.ep-nombre{font-size:18px;margin:4px 0 20px}.ep-nombre b{font-weight:800}.ep-nombre span{color:#eadfe6;margin-left:8px;white-space:nowrap}
+.ep-mandos{display:flex;flex-wrap:wrap;gap:10px}
+.ep .btn{font-weight:700;padding:0 24px}
+.ep-girar{background:#ee639f;color:#141114}.ep-girar:hover{background:#ff8cbb}
+.ep-ver{border:1px solid rgba(255,255,255,.55);color:#fff}.ep-ver:hover{background:#fff;color:#141114}
+.ep .btn:focus-visible,.ep-lista button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ep-lista{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px;font-size:15px}
+.ep-lista button{color:#d9cbd4;min-height:34px;border-bottom:2px solid transparent}
+.ep-lista button:hover{color:#fff}.ep-lista button[aria-pressed="true"]{color:#fff;font-weight:700;border-color:#ee639f}
+.ep-fijo{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:3vw;padding:110px 5vw 40px 42vw}
+.ep-fijo[hidden]{display:none}.ep-fijo figure{flex:1;max-width:340px;text-align:center}.ep-fijo img{width:100%;height:auto;border-radius:50%;border:8px solid #ee639f;margin-bottom:12px}
+@media(max-width:860px){
+.ep{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.ep::after{display:none}
+.ep-txt,.ep-ficha{position:static;width:auto;padding:0 18px}
+.ep-txt{order:1;padding-top:104px;padding-bottom:18px}.ep-txt h2{font-size:42px;margin-bottom:10px}.ep-txt p{font-size:16px}
+.ep-escena{order:2;position:relative;inset:auto;height:min(58svh,500px);min-height:430px}
+.ep-fijo{order:2;position:relative;height:430px;padding:20px}
+.ep-ficha{order:3;padding-top:14px;padding-bottom:48px;background:#120c13}
+.ep-lado{font-size:54px}.ep-mandos .btn{flex:1 1 auto}.ep-lista button{min-height:44px}
+}
