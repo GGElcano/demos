@@ -1,0 +1,31 @@
+.pieza3d{background:#1d2a40;color:#f3f5f8}
+.mt{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:640px;overflow:hidden}
+.mt-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:linear-gradient(#26364f,#8d9db6 70%,#d9c3b4)}
+.mt-escena.agarrada{cursor:grabbing}
+.mt-escena:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.mt-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.mt::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,30,48,.86) 0%,rgba(20,30,48,.72) 16%,rgba(20,30,48,.42) 31%,rgba(20,30,48,.14) 44%,rgba(20,30,48,0) 58%)}
+.mt-txt,.mt-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(400px,34vw)}
+.mt-txt{top:clamp(110px,20vh,200px);pointer-events:none}
+.mt-txt h2{font-family:var(--f-marca);font-weight:700;font-size:clamp(36px,4vw,62px);line-height:1.04;letter-spacing:-.025em;color:#fff;margin-bottom:18px}
+.mt-txt p{font-size:17px;line-height:1.55;color:#dfe5ee;max-width:34ch}
+.mt-ficha{bottom:clamp(34px,7vh,70px)}
+.mt-serv{font-family:var(--f-marca);font-weight:700;font-size:clamp(25px,2.3vw,34px);line-height:1.14;letter-spacing:-.015em}
+.mt-nombre{font-size:18px;margin:6px 0 20px;color:#dfe5ee}
+.mt-mandos{display:flex;flex-wrap:wrap;gap:10px;max-width:280px}
+.mt-ver{flex:1 0 100%;background:#fff;color:#26344b}.mt-ver:hover{background:#dbe3ef}
+.mt-paso{flex:1;border:1px solid rgba(255,255,255,.55);color:#fff;padding:0 22px}.mt-paso:hover{background:#fff;color:#26344b}
+.mt-paso[disabled]{opacity:.4;pointer-events:none}
+.mt-mandos .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mt-ruta{list-style:none;display:flex;gap:6px;margin-top:22px;max-width:280px}
+.mt-ruta li{flex:1;height:3px;background:rgba(255,255,255,.28);transition:background .3s}.mt-ruta li.ya{background:#fff}
+.mt-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.mt-foto[hidden]{display:none}
+@media(max-width:860px){
+.mt{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.mt::after{display:none}
+.mt-txt,.mt-ficha{position:static;width:auto;padding:0 18px}
+.mt-txt{order:1;padding-top:104px;padding-bottom:22px}.mt-txt h2{margin-bottom:12px}.mt-txt p{font-size:16px}
+.mt-escena,.mt-foto{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.mt-ficha{order:3;padding-top:22px;padding-bottom:52px}
+.mt-mandos,.mt-ruta{max-width:none}
+}
