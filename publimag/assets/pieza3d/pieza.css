@@ -1,0 +1,49 @@
+.pieza3d{background:#24262c;color:#f3f3f5}
+.pu{position:relative;height:min(100vh,960px);height:min(100svh,960px);min-height:720px;overflow:hidden}
+.pu-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#24262c}
+.pu-escena.agarrada{cursor:grabbing}
+.pu-escena:focus-visible{outline:2px solid #fb23ff;outline-offset:-4px}
+.pu-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.pu::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(24,25,30,.94) 0%,rgba(24,25,30,.8) 27%,rgba(24,25,30,0) 45%)}
+.pu-txt,.pu-taller{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(390px,31vw)}
+.pu-txt{top:clamp(104px,14vh,150px)}
+.pu-txt h2{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:700;font-size:clamp(38px,3.9vw,62px);line-height:.98;margin-bottom:16px;text-wrap:balance}
+.pu-txt p{font-size:17px;line-height:1.5;color:#d3d4da;max-width:36ch}
+.pu-taller{bottom:clamp(30px,6vh,60px);display:grid;gap:18px}
+.pu-taller fieldset{border:0;display:flex;align-items:center;gap:14px}
+.pu-taller legend{float:left;font-size:14px;color:#d3d4da;min-width:44px}
+.pu-taller fieldset>div{display:flex;gap:10px;flex-wrap:wrap}
+.pu-campo{display:grid;gap:8px;font-size:14px;color:#d3d4da}
+.pu-campo input{font:inherit;font-size:19px;color:#151515;background:#fff;border:0;border-radius:10px;padding:13px 16px;width:100%}
+.pu-campo input:focus-visible,.pu-taller button:focus-visible,.pu-mandos .btn:focus-visible,.pu-logo:focus-within{outline:3px solid #fb23ff;outline-offset:3px}
+.pu-tintas button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--t)}
+.pu-tintas button[aria-pressed=true]{box-shadow:0 0 0 3px #24262c,0 0 0 5px #fff}
+.pu-letras button{min-height:38px;padding:0 4px;font-size:18px;color:#c4c5cc;border-bottom:2px solid transparent}
+.pu-letras button[data-pu-letra=rotulo]{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-right:12px}
+.pu-letras button[data-pu-letra=firma]{font-family:'Yellowtail',cursive;font-size:25px}
+.pu-letras button[aria-pressed=true]{color:#fff;border-color:#fb23ff}
+.pu-acc{display:flex;gap:10px;flex-wrap:wrap}
+.pu-estampa{background:#fb23ff;color:#1b0320;font-weight:600}.pu-estampa:hover{background:#fd6bff}
+.pu-logo{border:1px solid rgba(255,255,255,.55);cursor:pointer;position:relative}.pu-logo:hover{background:#fff;color:#151515}
+.pu-logo input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.pu-nota{font-size:13px;color:#b3b4bc}
+.pu-ficha{position:absolute;z-index:2;right:clamp(18px,4vw,56px);bottom:clamp(30px,6vh,60px);width:min(560px,52vw);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:18px 20px 18px 26px;border-radius:18px;background:rgba(24,25,30,.86)}
+.pu-nombre{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:700;font-size:27px;line-height:1.08}
+.pu-precio{font-size:16px;margin-top:4px;color:#d3d4da}
+.pu-mandos{display:flex;gap:8px;flex-shrink:0}
+.pu-mandos .btn{min-height:46px;padding:0 18px;font-size:14px}
+.pu-ver{background:#fff;color:#151515}.pu-ver:hover{background:#e3e3e8}
+.pu-paso{border:1px solid rgba(255,255,255,.45)}.pu-paso:hover{background:#fff;color:#151515}
+.pu-sinwebgl{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:2vw;padding:110px 5vw 170px 40vw}
+.pu-sinwebgl[hidden]{display:none}.pu-sinwebgl img{min-width:0;max-width:46%;max-height:100%;object-fit:contain}
+@media(max-width:1180px) and (min-width:861px){.pu-ficha{flex-direction:column;align-items:flex-start;gap:14px;width:auto}}
+@media(max-width:860px){
+.pu{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.pu::after{display:none}
+.pu-txt,.pu-taller,.pu-ficha{position:static;width:auto;padding:0 18px}
+.pu-txt{order:1;padding-top:104px;padding-bottom:20px}.pu-txt h2{font-size:39px;margin-bottom:12px}.pu-txt p{font-size:16px}
+.pu-escena{order:2;position:relative;inset:auto;height:min(62svh,520px);min-height:430px}
+.pu-sinwebgl{order:2;position:relative;height:430px;padding:20px;justify-content:center}
+.pu-ficha{order:3;flex-direction:column;align-items:stretch;gap:14px;padding:18px 18px 6px;background:none;border-radius:0}
+.pu-mandos .btn{flex:1;padding:0 8px;min-height:48px}
+.pu-taller{order:4;padding-top:26px;padding-bottom:56px}.pu-acc .btn{flex:1}
+}
