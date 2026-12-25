@@ -1,0 +1,29 @@
+.pieza3d{background:#0b0c12;color:#f4f1ea}
+.ms{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:640px;overflow:hidden}
+.ms-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#0b0c12}
+.ms-escena.agarrada{cursor:grabbing}
+.ms-escena:focus-visible{outline:2px solid #e5b025;outline-offset:-4px}
+.ms-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ms::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,9,14,.9) 0%,rgba(8,9,14,.66) 24%,rgba(8,9,14,0) 46%)}
+.ms-txt,.ms-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
+.ms-txt{top:clamp(116px,19vh,190px);pointer-events:none}
+.ms-txt h2{font-family:'Rammetto One','Arial Black',sans-serif;font-weight:400;font-size:clamp(32px,3.7vw,58px);line-height:1.08;color:#e5b025;margin-bottom:20px}
+.ms-txt p{font-size:17px;line-height:1.55;color:#e6e2d9;max-width:34ch}
+.ms-ficha{bottom:clamp(36px,8vh,80px)}
+.ms-fecha{font-size:17px;color:#e6e2d9}
+.ms-nombre{font-weight:800;font-size:clamp(26px,2.3vw,36px);line-height:1.12;margin:6px 0 22px;min-height:2.24em}
+.ms-mandos{display:flex;flex-wrap:wrap;gap:10px;max-width:280px}
+.ms-ver{flex:1 0 100%;background:#e5b025;color:#201a08}.ms-ver:hover{background:#f4c546}
+.ms-paso{flex:1;border:1px solid rgba(244,241,234,.5);color:#f4f1ea;padding:0 22px}.ms-paso:hover{background:#f4f1ea;color:#1c1c1c}
+.ms-mandos .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ms-sinwebgl{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:2vw;padding:120px 5vw 60px 42vw}
+.ms-sinwebgl[hidden]{display:none}.ms-sinwebgl img{min-width:0;width:31%;height:auto}
+@media(max-width:860px){
+.ms{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.ms::after{display:none}
+.ms-txt,.ms-ficha{position:static;width:auto;padding:0 18px}
+.ms-txt{order:1;padding-top:104px;padding-bottom:22px}.ms-txt h2{font-size:32px;margin-bottom:12px}.ms-txt p{font-size:16px}
+.ms-escena{order:2;position:relative;inset:auto;height:min(66svh,560px);min-height:430px}
+.ms-sinwebgl{order:2;position:relative;height:430px;padding:20px;justify-content:center}
+.ms-ficha{order:3;padding-top:22px;padding-bottom:52px}.ms-nombre{min-height:0}
+.ms-mandos{max-width:none}
+}
