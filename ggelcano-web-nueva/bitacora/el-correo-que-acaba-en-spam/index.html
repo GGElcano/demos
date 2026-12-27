@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por qué tus correos de empresa acaban en spam</title>
+<meta name="description" content="Mandas un presupuesto y acaba en la carpeta de spam. Qué son SPF, DKIM y DMARC, y cómo comprobar en dos minutos si te está pasando.">
+<link rel="canonical" href="https://www.ggelcano.com/bitacora/el-correo-que-acaba-en-spam/">
+<meta name="theme-color" content="#223f83">
+<link rel="icon" href="/demos/ggelcano-web-nueva/favicon.ico" sizes="32x32">
+<link rel="icon" href="/demos/ggelcano-web-nueva/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/demos/ggelcano-web-nueva/apple-touch-icon.png">
+<link rel="manifest" href="/demos/ggelcano-web-nueva/site.webmanifest">
+<meta property="og:title" content="El presupuesto que se quedó en la carpeta de spam">
+<meta property="og:description" content="Mandaste el presupuesto y el cliente no llegó a verlo. Qué tres firmas de tu dominio lo evitan y cómo comprobar en dos minutos si te está pasando.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://www.ggelcano.com/bitacora/el-correo-que-acaba-en-spam/">
+<meta property="og:image" content="https://www.ggelcano.com/assets/calle/bitacora/el-correo-que-acaba-en-spam.jpg">
+<link rel="stylesheet" href="../bitacora.css?v=202612271432">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ggelcano.com/bitacora/el-correo-que-acaba-en-spam/#article",
+      "headline": "El presupuesto que se quedó en la carpeta de spam",
+      "description": "Mandas un presupuesto y acaba en la carpeta de spam. Qué son SPF, DKIM y DMARC, y cómo comprobar en dos minutos si te está pasando.",
+      "image": "https://www.ggelcano.com/assets/calle/bitacora/el-correo-que-acaba-en-spam.jpg",
+      "inLanguage": "es",
+      "datePublished": "2026-09-07",
+      "dateModified": "2026-12-23",
+      "author": { "@type": "Organization", "name": "G&G Elcano", "url": "https://www.ggelcano.com/" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "G&G Elcano",
+        "url": "https://www.ggelcano.com/",
+        "logo": { "@type": "ImageObject", "url": "https://www.ggelcano.com/assets/logo-cuadrado.png" }
+      },
+      "isPartOf": { "@id": "https://www.ggelcano.com/bitacora/#blog" },
+      "mainEntityOfPage": "https://www.ggelcano.com/bitacora/el-correo-que-acaba-en-spam/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ggelcano.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Bitácora", "item": "https://www.ggelcano.com/bitacora/" },
+        { "@type": "ListItem", "position": 3, "name": "El correo que acaba en spam", "item": "https://www.ggelcano.com/bitacora/el-correo-que-acaba-en-spam/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Por qué mis correos acaban en spam si no envío publicidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque el filtro mira señales: si tu dominio tiene puestas sus firmas y qué historial tiene el buzón desde el que escribes. Un presupuesto legítimo enviado desde un dominio sin firmar se parece bastante a un intento de suplantación, y ante la duda el buzón prefiere apartarlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué son SPF, DKIM y DMARC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tres apuntes que se ponen en el dominio. SPF dice qué servidores pueden enviar en tu nombre, DKIM pone un sello a cada mensaje que demuestra que salió de ahí sin manipular, y DMARC dice qué hacer cuando algo no cuadra, además de mandarte informes de quién envía correo diciendo ser tú."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto se tarda en arreglarlo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La parte técnica, una tarde. La reputación no depende solo de ti y va más despacio: un dominio nuevo necesita semanas de uso normal antes de aguantar envíos grandes. Por eso nadie serio te puede garantizar la bandeja de entrada."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/demos/ggelcano-web-nueva/assets/consentimiento.js" defer></script>
+<link rel="preload" href="/demos/ggelcano-web-nueva/assets/calle/letras/young-serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/demos/ggelcano-web-nueva/assets/calle/letras/barlow-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/demos/ggelcano-web-nueva/assets/calle/cabpie.css?v=202612271432">
+<script src="/demos/ggelcano-web-nueva/assets/calle/antes.js?v=202612271432"></script>
+</head>
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header id="cab">
+  <a class="marca" href="/demos/ggelcano-web-nueva/" aria-label="G&amp;G Elcano, inicio"><img src="/demos/ggelcano-web-nueva/assets/sello-negativo.svg" alt="G&amp;G Elcano" width="116" height="116"></a>
+  <a class="btn cab-m" href="/demos/ggelcano-web-nueva/#contacto">Pedir la propuesta</a>
+  <button id="hamb" type="button" aria-expanded="false" aria-controls="menum"><b class="hamb-t">Menú</b></button>
+  <noscript><style>#cab{position:absolute}#cab :is(#hamb,.cab-m){display:none}#hambs{margin:22px 0 0;color:#fff;font:400 24px/1 var(--titulo)}#cab.dia #hambs{color:var(--tinta)}</style><a id="hambs" href="#pie">Menú</a></noscript>
+</header>
+<nav id="menum" aria-label="Principal" hidden>
+  <ul>
+    <li><a href="/demos/ggelcano-web-nueva/#trabajos">Trabajos</a></li>
+    <li><a href="/demos/ggelcano-web-nueva/#servicios">Servicios</a></li>
+    <li><a href="/demos/ggelcano-web-nueva/#redes">Redes sociales</a></li>
+    <li><a href="/demos/ggelcano-web-nueva/#presupuesto">Precios</a></li>
+    <li><a href="/demos/ggelcano-web-nueva/bitacora/" aria-current="true">Bitácora</a></li>
+    <li><a href="/demos/ggelcano-web-nueva/athendo/">Athendo <small>Recepcionista con IA</small></a></li>
+    <li><a href="/demos/ggelcano-web-nueva/piezor/">Piezor <small>Precios de piezas de desguace</small></a></li>
+  </ul>
+  <a class="btn senal" href="/demos/ggelcano-web-nueva/#contacto">Pedir la propuesta</a>
+</nav>
+
+<main id="contenido">
+
+  <section class="g-hero noche">
+    <div class="g-hero-media" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 640px)" srcset="/demos/ggelcano-web-nueva/assets/calle/bitacora/el-correo-que-acaba-en-spam-800.jpg">
+        <img src="/demos/ggelcano-web-nueva/assets/calle/bitacora/el-correo-que-acaba-en-spam.jpg" alt="" loading="eager" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="g-hero-inner">
+      <nav class="g-migas" aria-label="Migas de pan">
+        <a href="/demos/ggelcano-web-nueva/">Inicio</a><span aria-hidden="true">/</span><a href="/demos/ggelcano-web-nueva/bitacora/">Bitácora</a><span aria-hidden="true">/</span>El correo que acaba en spam
+      </nav>
+      <p class="b-sello">7 de septiembre de 2026<span class="b-sep" aria-hidden="true"></span>El oficio</p>
+      <h1>El presupuesto que se quedó en la carpeta de spam</h1>
+      <p class="g-standfirst">Lo mandaste el martes y no contestó nadie. Diste el cliente
+        por perdido. Cuatro días después lo llamas por otra cosa y te dice la frase que
+        más rabia da del mundo comercial: <q>pues a mí no me ha llegado nada</q>.</p>
+    </div>
+  </section>
+
+  <article class="g-body">
+
+    <p class="g-entradilla">Algunos clientes se pierden sin haber dicho que no, porque nunca leyeron lo que les mandaste. Desde fuera parece que no les interesaba.</p>
+
+    <p>Pasa más de lo que parece en negocios pequeños, y casi siempre se descubre por
+      casualidad: alguien mira su carpeta de spam buscando otra cosa y ahí están tus tres
+      últimos correos, ordenaditos, sin abrir. Cuando eso ocurre, lo normal es que tu dominio no esté diciendo quién eres de la manera que esperan los
+      buzones que reciben.</p>
+
+    <h2 id="por-que-pasa">Por qué pasa, aunque no hagas nada raro</h2>
+
+    <p>El correo electrónico se inventó confiado. Cuando se diseñó, cualquiera podía
+      escribir en el remite lo que le diera la gana, y durante años eso no fue un
+      problema. Luego llegaron las estafas, la suplantación de bancos y los correos
+      falsos a nombre de empresas reales, y los buzones grandes tuvieron que ponerse a
+      desconfiar por defecto.</p>
+
+    <p>Hoy, cuando tu correo llega a un buzón ajeno, alguien decide en milisegundos si te
+      pone en la bandeja principal o en la carpeta gris. Y no lo decide leyendo tu
+      mensaje: lo decide mirando si tu dominio tiene puestas sus firmas y qué historial
+      arrastra la dirección desde la que escribes. Un presupuesto honrado, enviado desde
+      un dominio sin firmar, se parece técnicamente a un intento de suplantación. El
+      filtro, ante la duda, prefiere equivocarse contigo antes que colar una estafa.</p>
+
+    <blockquote class="g-pullquote">
+      El filtro comprueba si puedes demostrar que eres quien dices ser.
+    </blockquote>
+
+    <h2 id="las-tres-firmas">Las tres firmas de tu dominio</h2>
+
+    <p>Son tres apuntes que se ponen una vez en la configuración del dominio. No cambian
+      nada de tu forma de escribir ni de tu programa de correo. Puedes no entender cómo
+      funcionan por dentro, pero conviene saber qué contesta cada una.</p>
+
+    <aside class="g-datos">
+      <p class="g-caja-titulo">Qué dice cada una</p>
+      <dl>
+        <dt>SPF</dt>
+        <dd>La lista de quién tiene permiso para enviar correo en tu nombre. Si tu correo
+          es de Google y tu facturación manda avisos desde otro sitio, los dos tienen que
+          estar en esa lista.</dd>
+        <dt>DKIM</dt>
+        <dd>Un sello que viaja pegado a cada mensaje y demuestra que salió de tu casa y
+          que nadie lo ha tocado por el camino.</dd>
+        <dt>DMARC</dt>
+        <dd>La instrucción de qué hacer cuando algo no cuadra, y los informes de quién
+          anda enviando correo diciendo ser tú. Es la que suele faltar.</dd>
+      </dl>
+    </aside>
+
+    <p>Ponerlas es trabajo de una tarde para quien lleve tu dominio, y no hay que
+      repetirlo. La única regla que conviene recordar es que si algún día cambias de
+      proveedor de correo, hay que revisarlas, porque se quedan apuntando al sitio
+      antiguo y ahí empiezan los misterios.</p>
+
+    <h2 id="lo-otro">Lo otro que te manda a la carpeta gris</h2>
+
+    <p>Las firmas son la mitad de la historia. La otra mitad son costumbres del día a
+      día que hacen daño sin que lo parezca.</p>
+
+    <ul>
+      <li><strong>Escribir desde una cuenta gratuita con el nombre de la empresa.</strong>
+        Un presupuesto que sale de una dirección de correo genérica firmado como si fuera
+        una empresa es el patrón que los filtros llevan años aprendiendo a
+        castigar. Y, de paso, te resta seriedad delante de quien lo lee.</li>
+      <li><strong>Mandar cincuenta correos iguales de golpe</strong> desde el buzón de
+        siempre. El buzón de trabajo está pensado para conversaciones, no para tandas. Si
+        necesitas avisar a toda tu lista de clientes, eso se hace con una herramienta de
+        envíos y con permiso previo, no con copia oculta.</li>
+      <li><strong>Un dominio recién estrenado.</strong> Los primeros días de un dominio
+        nuevo nadie se fía de él. Se arregla usándolo con normalidad un tiempo, no
+        pagando por acelerarlo.</li>
+      <li><strong>Adjuntos pesados y enlaces acortados.</strong> Un PDF de veinte megas y
+        un enlace que esconde el destino real son dos señales clásicas. Mejor el archivo
+        aligerado y el enlace entero, con tu dominio a la vista.</li>
+      <li><strong>Escribir a direcciones que ya no existen.</strong> Cada correo devuelto
+        cuenta en tu contra. Si vas a escribir a una lista vieja, límpiala antes.</li>
+    </ul>
+
+    <h2 id="como-saberlo">Cómo saber si te está pasando a ti</h2>
+
+    <p>No hace falta ninguna herramienta para el primer diagnóstico, que además es el más
+      fiable.</p>
+
+    <ol>
+      <li><strong>Pregunta a tres clientes de confianza</strong> si tus correos les
+        aparecen en la bandeja normal. Que miren la carpeta de spam delante de ti. En dos
+        minutos sabes más que con cualquier informe.</li>
+      <li><strong>Mándate un correo a ti mismo</strong> a una cuenta personal de otro
+        proveedor distinto al de la empresa, con un adjunto y un enlace, como si fueras
+        un cliente. Mira dónde cae.</li>
+      <li><strong>Repasa tus últimos presupuestos sin respuesta.</strong> Si el silencio
+        se concentra en clientes de un mismo proveedor de correo, no es casualidad.</li>
+      <li><strong>Pide a quien lleva tu dominio que te enseñe las tres firmas</strong> y
+        que te diga cuáles están puestas. Es una pregunta legítima y la respuesta se
+        entiende sin saber informática: están o no están.</li>
+    </ol>
+
+    <aside class="g-destacado">
+      <p class="g-caja-titulo">Cómo se nota que tus correos no llegan</p>
+      <ul>
+        <li>Clientes que te dicen <q>no me ha llegado</q> más de una vez al mes.</li>
+        <li>Correos importantes que solo se leen cuando llamas por teléfono avisando.</li>
+        <li>Facturas o avisos automáticos de tu web que nadie ve nunca.</li>
+        <li>Te llegan devoluciones de correos que tú no has enviado, con tu nombre en el
+          remite.</li>
+        <li>Cambiasteis de proveedor de correo hace poco y desde entonces <q>va raro</q>.</li>
+      </ul>
+    </aside>
+
+    <h2 id="lo-que-no-te-cuentan">Qué puede fallar aunque lo hagas todo bien</h2>
+
+    <p><strong>Aun con todo en regla, algún correo acabará en spam.</strong> Un buzón concreto puede apartarte un día sin que hayas hecho nada mal. Quien te venda
+      entrega garantizada te está vendiendo algo que no controla, igual que quien te
+      garantiza el primer puesto en Google.</p>
+
+    <p><strong>Las herramientas de test dan una nota, no la verdad.</strong> Sirven para
+      ver si las firmas están puestas. No sirven para saber qué hará el buzón de tu
+      cliente, que también mira si tú y él os escribís.</p>
+
+    <p><strong>La reputación se construye despacio.</strong> Se gana escribiendo a quien te abre y te contesta, y se pierde rápido con una tanda de
+      envíos a una lista comprada. Ese atajo sale caro y encima es ilegal en España sin
+      consentimiento.</p>
+
+    <p><strong>Si te suplantan, te enteras tarde.</strong> El único aviso decente son los
+      informes de DMARC. Sin ellos, alguien puede pasarse meses escribiendo a tus
+      clientes con tu nombre y tú te enteras el día que uno te llama enfadado.</p>
+
+    <h2 id="por-donde-empezar">Por dónde empezar el lunes</h2>
+
+    <p>Si solo vas a hacer una cosa, que sea comprobar que tu dominio tiene las tres
+      firmas puestas y en verde. Es lo más barato que se puede hacer por tus ventas: no
+      trae clientes nuevos, pero deja de perder los que ya te estaban diciendo que sí.</p>
+
+    <p>Y si lo segundo que vas a hacer es dejar de mandar presupuestos desde una cuenta
+      gratuita, mejor todavía. Tu dominio ya lo pagas. Úsalo también para el correo.</p>
+
+    <h2 id="preguntas">Preguntas que nos hacen</h2>
+
+    <div class="g-faq">
+      <details>
+        <summary>¿Por qué mis correos acaban en spam si no envío publicidad?</summary>
+        <p>Porque el filtro mira señales: si tu dominio tiene puestas sus firmas y qué historial tiene el buzón desde el que escribes. Un
+          presupuesto legítimo enviado desde un dominio sin firmar se parece bastante a
+          un intento de suplantación, y ante la duda el buzón prefiere apartarlo.</p>
+      </details>
+      <details>
+        <summary>¿Qué son SPF, DKIM y DMARC?</summary>
+        <p>Tres apuntes que se ponen en el dominio. SPF dice qué servidores pueden enviar
+          en tu nombre, DKIM pone un sello a cada mensaje que demuestra que salió de ahí
+          sin manipular, y DMARC dice qué hacer cuando algo no cuadra, además de mandarte
+          informes de quién envía correo diciendo ser tú.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto se tarda en arreglarlo?</summary>
+        <p>La parte técnica, una tarde. La reputación no depende solo de ti y va más despacio:
+          un dominio nuevo necesita semanas de uso normal antes de aguantar envíos
+          grandes. Por eso nadie serio te puede garantizar la bandeja de entrada.</p>
+      </details>
+    </div>
+
+    <div class="g-hermanas">
+      <p class="g-caja-titulo">Seguir leyendo</p>
+      <ul>
+        <li><a href="/demos/ggelcano-web-nueva/bitacora/doce-preguntas-antes-de-encargar-tu-web/">Doce preguntas para quien te va a montar la web</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/bitacora/el-whatsapp-de-las-once-y-media/">El WhatsApp que se contesta a las once y media de la noche</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/guias/como-aparecer-en-google-negocio-local/">Cómo aparecer en Google con un negocio local</a></li>
+      </ul>
+    </div>
+
+    <p class="g-fecha">Publicado el 7 de septiembre de 2026 y revisado el 23 de diciembre de 2026.</p>
+
+  </article>
+
+  <section class="g-cta noche">
+    <h2>Comprobamos si tus correos están llegando</h2>
+    <p>Miramos tu dominio y te decimos por escrito qué firmas tiene y cuáles le faltan. Si hay que arreglarlo, sabes el precio antes de empezar.</p>
+    <a class="btn-cta" href="/demos/ggelcano-web-nueva/?mira=correo#contacto">Comprobar mis correos</a>
+  </section>
+
+</main>
+
+<footer id="pie">
+  <div class="caja pie-g">
+    <div class="pie-m">
+      <img class="sello-pie" loading="lazy" src="/demos/ggelcano-web-nueva/assets/sello-negativo.svg" alt="G&amp;G Elcano" width="190" height="190">
+      <div>
+        <p>Somos un estudio digital de Bilbao. Hacemos tiendas online y webs para negocios de toda España, y llevamos sus redes sociales y sus anuncios.</p>
+        <a class="pie-correo" href="mailto:accounting@ggelcano.com">accounting@ggelcano.com</a>
+      </div>
+    </div>
+    <div>
+      <h3>El estudio</h3>
+      <ul>
+        <li><a href="/demos/ggelcano-web-nueva/#trabajos">Trabajos</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/#servicios">Servicios</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/#redes">Redes sociales</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/presupuesto/">Calcular el precio</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/#metodo">Cómo trabajamos</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/#quienes">Quiénes somos</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/#contacto">Pedir la propuesta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Para leer</h3>
+      <ul>
+        <li><a href="/demos/ggelcano-web-nueva/bitacora/">Bitácora</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/guias/">Guías</a></li>
+      </ul>
+      <h3>Nuestros programas</h3>
+      <ul>
+        <li><a href="/demos/ggelcano-web-nueva/athendo/">Athendo <small>Recepcionista con IA</small></a></li>
+        <li><a href="/demos/ggelcano-web-nueva/piezor/">Piezor <small>Precios de piezas de desguace</small></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="/demos/ggelcano-web-nueva/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/privacidad/">Política de privacidad</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/cookies/">Política de cookies</a></li>
+        <li><a href="/demos/ggelcano-web-nueva/encargado-tratamiento/">Acuerdo de protección de datos con clientes</a></li>
+        <li><a href="#" data-gg-cookies>Cambiar cookies</a></li>
+        <li><a href="#" data-gg-quieto>Pausar animaciones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="caja pie-b">
+    <span>© <span id="anio">2026</span> G&amp;G Elcano, Bilbao</span>
+  </div>
+</footer>
+
+<script src="/demos/ggelcano-web-nueva/assets/calle/web.js?v=202612271432" defer></script>
+</body>
+</html>
