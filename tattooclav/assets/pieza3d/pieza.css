@@ -1,0 +1,30 @@
+.pieza3d{background:#191714;color:#f3efe8}
+.ms{position:relative;height:min(100vh,920px);height:min(100svh,920px);min-height:660px;overflow:hidden}
+.ms-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#191714}
+.ms-escena.agarrada{cursor:grabbing}
+.ms-escena:focus-visible{outline:2px solid #ffdc18;outline-offset:-4px}
+.ms-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ms::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,16,14,.97) 0%,rgba(18,16,14,.92) 24%,rgba(18,16,14,0) 46%)}
+.ms-txt,.ms-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(390px,31vw)}
+.ms-txt{top:clamp(104px,15vh,150px);pointer-events:none}
+.ms-txt h2{font-family:'Raleway',system-ui,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,50px);line-height:1.04;letter-spacing:-.02em;margin-bottom:16px}
+.ms-txt p{font-size:17px;line-height:1.5;color:#d8d2c7}
+.ms-ficha{bottom:clamp(30px,6vh,64px)}
+.ms-paso-n{font-family:'Raleway',system-ui,sans-serif;font-weight:800;font-size:clamp(26px,2.3vw,36px);line-height:1.1;color:#ffdc18}
+.ms-exp{font-size:16px;line-height:1.5;margin:8px 0 18px;color:#d8d2c7;min-height:3em}
+.ms-prod{font-size:15px;margin-bottom:20px;color:#d8d2c7}.ms-prod b{display:block;color:#fff;font-weight:600;font-size:17px}
+.ms-mandos{display:flex;flex-wrap:wrap;gap:10px;max-width:290px}
+.ms-ver{flex:1 0 100%;background:#ffdc18;color:#191919}.ms-ver:hover{background:#fff}
+.ms-mueve{flex:1;border:1px solid rgba(243,239,232,.5);color:#f3efe8;padding:0 22px}.ms-mueve:hover{background:#f3efe8;color:#191919}
+.ms-mandos .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ms-sinwebgl{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:3vw;padding:120px 5vw 60px 42vw}
+.ms-sinwebgl[hidden]{display:none}.ms-sinwebgl img{min-width:0;max-width:46%;height:auto;object-fit:contain}
+@media(max-width:860px){
+.ms{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.ms::after{display:none}
+.ms-txt,.ms-ficha{position:static;width:auto;padding:0 18px}
+.ms-txt{order:1;padding-top:104px;padding-bottom:22px}.ms-txt h2{font-size:33px;margin-bottom:12px}.ms-txt p{font-size:16px}
+.ms-escena{order:2;position:relative;inset:auto;height:min(60svh,500px);min-height:430px}
+.ms-sinwebgl{order:2;position:relative;height:430px;padding:20px;justify-content:center}
+.ms-ficha{order:3;padding-top:24px;padding-bottom:52px}
+.ms-mandos{max-width:none}
+}
