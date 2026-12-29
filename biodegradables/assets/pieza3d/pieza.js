@@ -8,7 +8,18 @@ const N = PRODUCTOS.length, HUECO = .62, INICIO = 1; // se empieza en el segundo
 const SITIO = []; PRODUCTOS.reduce((x, p, i) => { SITIO[i] = i ? x + p.media : 0; return SITIO[i] + p.media + HUECO; }, 0);
 const cercano = x => SITIO.reduce((m, s, i) => Math.abs(s - x) < Math.abs(SITIO[m] - x) ? i : m, 0);
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también con el ajuste del sistema; la escena no se mueve por su cuenta, pero los cambios al tocarla van suaves
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
+// la escena se monta a trozos de 14 ms como mucho y entre uno y otro la página sigue viva (bajar no se para); la grabadora de vídeos (__paso) la monta de una vez
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
 const euro = v => v.toFixed(2).replace(/\.00$/, '').replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 let actual = -1, invitados = 50, irA = d => pintaFicha(Math.max(0, Math.min(N - 1, actual + d))), alCambiar = () => {};
 
@@ -38,7 +49,7 @@ function sinWebgl() {
   $('.mj-txt p').textContent = 'Di cuántos seréis y pasa de un producto a otro con los botones. Te decimos los paquetes que hacen falta de cada cosa.';
   irA = d => pintaFicha(Math.max(0, Math.min(N - 1, actual + d)));
 }
-function hayWebgl() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
+function hayWebgl() { return !!window.WebGL2RenderingContext; }
 if (!hayWebgl()) sinWebgl();
 else {
   const cerca = new IntersectionObserver(es => {
@@ -54,7 +65,9 @@ let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647
 
 async function montar(T) {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  r.debug.checkShaderErrors = false; // preguntar por los fallos de cada material para la página entera
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  r.setSize(escena.clientWidth, escena.clientHeight, false); // el tamaño, ya: pedirlo al final obligaba a esperar a que la tarjeta acabara todo lo pendiente
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = T.PCFSoftShadowMap;
   const maxAni = Math.min(8, r.capabilities.getMaxAnisotropy());
@@ -63,12 +76,14 @@ async function montar(T) {
   const tex = (c, rx = 1, ry = 1) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = maxAni; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t; };
   const X0 = 0, X1 = SITIO[N - 1], MEDIO = X1 / 2, LARGO = X1 + 7;
 
+  await respira();
   // sol de tarde desde arriba a la izquierda; viaja con la cámara para que la sombra sea siempre fina
   S.add(new T.HemisphereLight('#eaf4ff', '#4a5a2a', 1.25));
   const sol = new T.DirectionalLight('#ffe7bd', 3.3); sol.castShadow = true;
   sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -7, right: 7, top: 5, bottom: -4, near: 1, far: 22 });
   sol.shadow.bias = -.0005; sol.shadow.normalBias = .02; sol.shadow.radius = 5; S.add(sol, sol.target);
 
+  await respira();
   // tablero de madera clara
   const TZ = 4.5, madera = lienzo(2048, 1024, (g, w, h) => {
     const n = 5, a = h / n;
@@ -88,6 +103,7 @@ async function montar(T) {
   const mCanto = new T.MeshStandardMaterial({ map: tex(madera, LARGO / 9, .14), color: '#d9cbb6', roughness: .8 });
   const canto = new T.Mesh(new T.BoxGeometry(LARGO, .62, .12), mCanto); canto.position.set(MEDIO, -.312, TZ / 2 - .211); S.add(canto);
 
+  await respira();
   // camino de lino con su trama, sus arrugas y su flequillo
   const lino = lienzo(1024, 512, (g, w, h) => {
     g.fillStyle = '#e9ebe2'; g.fillRect(0, 0, w, h);
@@ -100,6 +116,7 @@ async function montar(T) {
   gL.computeVertexNormals();
   const camino = new T.Mesh(gL, new T.MeshStandardMaterial({ map: tex(lino, LARGO / 5, 1), roughness: 1 })); camino.rotation.x = -Math.PI / 2; camino.position.set(MEDIO, .012, -.1); camino.receiveShadow = true; S.add(camino);
 
+  await respira();
   // luz entre las hojas: manchas de sombra sobre la mesa
   const sombraHojas = lienzo(1024, 512, (g, w, h) => {
     g.clearRect(0, 0, w, h);
@@ -112,11 +129,13 @@ async function montar(T) {
   const velo = new T.Mesh(new T.PlaneGeometry(LARGO, TZ), new T.MeshBasicMaterial({ map: tHojas, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
   velo.rotation.x = -Math.PI / 2; velo.position.set(MEDIO, .001, -.15); velo.renderOrder = 1; S.add(velo);
 
+  await respira();
   // hoja: lámina curvada con nervio
   const hoja = (l, a) => { const g = new T.PlaneGeometry(a, l, 2, 4), p = g.attributes.position; g.translate(0, l / 2, 0);
     for (let i = 0; i < p.count; i++) { const v = p.getY(i) / l, u = p.getX(i) / (a / 2); p.setX(i, u * a / 2 * Math.sin(Math.PI * Math.min(.985, v * .93 + .06)) ** .8); p.setZ(i, Math.abs(u) * a * .2 - v * v * l * .16); } g.computeVertexNormals(); return g; };
   const O = new T.Object3D(), C = new T.Color();
 
+  await respira();
   // seto de laurel al fondo, hoja a hoja
   const muro = new T.Mesh(new T.PlaneGeometry(LARGO + 16, 9), new T.MeshBasicMaterial({ color: '#1c2f0f' })); muro.position.set(MEDIO, 1.5, -5.1); S.add(muro);
   const nH = 14500, seto = new T.InstancedMesh(hoja(.42, .19), new T.MeshStandardMaterial({ roughness: .5, side: T.DoubleSide }), nH);
@@ -127,6 +146,7 @@ async function montar(T) {
   }
   seto.frustumCulled = false; S.add(seto);
 
+  await respira();
   // ramas de olivo: unas tumbadas en la mesa y otras colgando arriba
   const gO = hoja(.3, .072), mO = new T.MeshStandardMaterial({ roughness: .62, side: T.DoubleSide }), mTallo = new T.MeshStandardMaterial({ color: '#6b5a3c', roughness: 1 });
   const ramas = [], cuelgan = [];
@@ -149,6 +169,7 @@ async function montar(T) {
     g.position.set(x, 3.72 + azar() * .2, -1.6 - azar() * .9); g.userData.f = azar() * 6;
   }
 
+  await respira();
   // productos: cada sitio de la mesa se llena más cuantos más invitados hay
   const carga = new T.TextureLoader(), fotos = {};
   await Promise.all([...new Set(PRODUCTOS.flatMap(p => [p.foto, p.extra].filter(Boolean)))].map(async f => { const t = await carga.loadAsync(new URL('./' + f, import.meta.url).href); t.colorSpace = T.SRGBColorSpace; t.anisotropy = maxAni; fotos[f] = t; }));
@@ -175,6 +196,7 @@ async function montar(T) {
         .forEach(([x, z, nv]) => pon(i, p.foto, w, x, y0, z, nv, 0));
     }
   });
+  await respira();
   // tamaño de cada pieza según los invitados, con un pequeño rebote al aparecer
   let creciendo = true;
   function crece(dt, ya) {
@@ -186,6 +208,7 @@ async function montar(T) {
     }
   }
 
+  await respira();
   // recorrido: la cámara va por delante de la mesa
   let pos = SITIO[INICIO], meta = pos, arrastra = false, visible = false, pide = 0, antes = 0, reloj = 0, movil = false, posSombra = 9e9;
   function coloca() {
@@ -203,15 +226,15 @@ async function montar(T) {
   function cuadro(ms) {
     pide = 0; if (!visible) { antes = 0; return; }
     const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.25, real);
-    if (antes && !arrastra && pos === meta && !creciendo && real < .03 && !quieto()) { despierta(); return; } // en reposo, la mitad de cuadros
-    antes = ms; reloj += dt; mideRitmo(real); const q = quieto();
+    if (antes && !arrastra && pos === meta && !creciendo && real < .03 && !sinVida()) { despierta(); return; } // en reposo, la mitad de cuadros
+    antes = ms; reloj += dt; mideRitmo(real); const q = quieto(), solo = !sinVida();
     if (q) pos = meta; else { pos += (meta - pos) * (1 - Math.exp(-dt * (arrastra ? 20 : 5.4))); if (Math.abs(meta - pos) < .0006) pos = meta; }
     const antesC = creciendo; if (creciendo) crece(dt, q);
-    if (!q && !lento) { cuelgan.forEach(g => { g.rotation.z = Math.sin(reloj * .8 + g.userData.f) * .045; g.rotation.x = Math.sin(reloj * .6 + g.userData.f * 2) * .03; }); tHojas.offset.set(Math.sin(reloj * .5) * .004, Math.sin(reloj * .37) * .006); }
+    if (solo && !lento) { cuelgan.forEach(g => { g.rotation.z = Math.sin(reloj * .8 + g.userData.f) * .045; g.rotation.x = Math.sin(reloj * .6 + g.userData.f * 2) * .03; }); tHojas.offset.set(Math.sin(reloj * .5) * .004, Math.sin(reloj * .37) * .006); }
     coloca();
     if (pos !== posSombra || antesC) { r.shadowMap.needsUpdate = true; posSombra = pos; }
     r.render(S, cam);
-    if (pos !== meta || creciendo || (!q && !lento)) despierta(); else antes = 0;
+    if (pos !== meta || creciendo || (solo && !lento)) despierta(); else antes = 0;
   }
   // si el equipo va justo se quedan quietas las ramas y baja algo la resolución, sin llegar a verse borroso; los dos primeros segundos no cuentan
   let nR = 0, sR = 0, lento = false, arranque = 0;
@@ -251,11 +274,11 @@ async function montar(T) {
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
 
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  crece(0, quieto()); creciendo = true;
-  if (!quieto()) pos = SITIO[INICIO] + 4; // al llegar, la cámara entra recorriendo un trozo de mesa
-  medida(); new ResizeObserver(medida).observe(escena);
+  crece(0, sinVida()); creciendo = true;
+  pos = meta = SITIO[actual]; if (!sinVida()) pos += 4; // al llegar, la cámara entra recorriendo un trozo de mesa
+  medida(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(() => { creciendo = true; despierta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);

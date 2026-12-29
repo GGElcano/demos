@@ -9,7 +9,18 @@ const PASOS = [
 const raiz = document.querySelector('[data-tz]'), escena = raiz.querySelector('[data-escena]');
 const q1 = s => raiz.querySelector(s), ULT = PASOS.length - 1, INI = 1;
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también con el ajuste del sistema; la escena no se mueve por su cuenta, pero los cambios al tocarla van suaves
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
+// la escena se monta a trozos de 14 ms como mucho y entre uno y otro la página sigue viva (bajar no se para); la grabadora de vídeos (__paso) la monta de una vez
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
 const acota = (v, a, b) => Math.max(a, Math.min(b, v));
 let actual = INI, irA = i => pinta(i);
 const botones = [...raiz.querySelectorAll('[data-tz-ir]')], caja = q1('[data-tz-ficha]'), lista = q1('[data-tz-lista]');
@@ -32,7 +43,7 @@ function sinWebgl() {
   escena.hidden = true; escena.style.display = 'none'; q1('[data-tz-foto]').hidden = false;
   q1('.tz-txt p').textContent = 'Elige cuánto tiempo quieres trabajar con Ana y mira qué incluye.'; irA = pinta;
 }
-function hayWebgl() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
+function hayWebgl() { return !!window.WebGL2RenderingContext; }
 if (!hayWebgl()) sinWebgl();
 else {
   const cerca = new IntersectionObserver(es => {
@@ -45,13 +56,16 @@ let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647
 
 async function montar(T) {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  r.debug.checkShaderErrors = false; // preguntar por los fallos de cada material para la página entera
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  r.setSize(escena.clientWidth, escena.clientHeight, false); // el tamaño, ya: pedirlo al final obligaba a esperar a que la tarjeta acabara todo lo pendiente
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
   const S = new T.Scene(); S.background = new T.Color('#0a3342');
   const cam = new T.PerspectiveCamera(28, 1, .1, 60), D = 8.4, YT = .86;
   const maxAni = Math.min(8, r.capabilities.getMaxAnisotropy());
 
+  await respira();
   // luces: viajan con la cámara para que cada foto quede bien iluminada
   S.add(new T.HemisphereLight('#dff1f7', '#0b2a36', 1.15));
   const foco = new T.SpotLight('#ffe9cc', 330, 30, .62, .85, 1.8), diana = new T.Object3D();
@@ -59,6 +73,7 @@ async function montar(T) {
   foco.shadow.bias = -.0004; foco.shadow.normalBias = .02; foco.shadow.radius = 6; foco.target = diana; S.add(foco, diana);
   const contra = new T.DirectionalLight('#7fd0ea', .9); S.add(contra, contra.target);
 
+  await respira();
   // pared de despacho con molduras
   const yeso = document.createElement('canvas'); yeso.width = yeso.height = 512; const g = yeso.getContext('2d');
   g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
@@ -74,6 +89,7 @@ async function montar(T) {
   const mold = new T.InstancedMesh(gM, mMold, ULT + 5), mm = new T.Matrix4(); mold.castShadow = mold.receiveShadow = true; mold.frustumCulled = false;
   for (let i = 0; i < ULT + 5; i++) mold.setMatrixAt(i, mm.makeTranslation((i - 2) * D, .75, -1.15)); S.add(mold);
 
+  await respira();
   // cordón: tres hilos de siete cabos retorcidos; el trenzado se calcula en la tarjeta gráfica
   const uX = { value: 0 }, uFrente = { value: 0 }, uT = { value: 0 }, uTira = { value: 0 };
   const DS = .05, NS = 400, NR = 8, NC = 21, pos = new Float32Array(NC * NS * (NR + 1) * 3), idx = [];
@@ -114,6 +130,7 @@ async function montar(T) {
   const mS = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); mS.onBeforeCompile = sh => { sh.esSombra = true; trenzaV(sh); };
   cordon.customDepthMaterial = mS; S.add(cordon);
 
+  await respira();
   // fotos en papel grueso, colgadas del cordón con dos lazadas
   const L = 2.62, carga = new T.TextureLoader();
   const fotos = await Promise.all(PASOS.map(p => carga.loadAsync(new URL('./c-' + p[0] + '.webp', import.meta.url).href)));
@@ -135,7 +152,7 @@ async function montar(T) {
     S.add(G); return { G, f };
   });
 
-  let u = quieto() ? INI : 0, meta = INI, arrastra = false, visible = false, pide = 0, antes = 0, reloj = 0, movil = false, bal = 0, vBal = 0, ladoX = 0, ladoM = 0;
+  let u = sinVida() ? actual : 0, meta = actual, arrastra = false, visible = false, pide = 0, antes = 0, reloj = 0, movil = false, bal = 0, vBal = 0, ladoX = 0, ladoM = 0;
   function coloca() {
     const x = u * D; cam.position.set(x + ladoX * .5, .35, movil ? 12.4 : 13); cam.lookAt(x, movil ? -.42 : .04, 0);
     foco.position.set(x - 3.2, 5.6, 9.5); diana.position.set(x + .2, -.3, 0); contra.position.set(x + 6, 2, 5); contra.target.position.set(x, 0, 0);
@@ -154,14 +171,14 @@ async function montar(T) {
   function cuadro(ms) {
     pide = 0; if (!visible) { antes = 0; return; }
     const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.1, real); antes = ms; mideRitmo(real);
-    const q = quieto(), previo = u; if (!q) reloj += dt;
+    const q = quieto(), solo = !sinVida(), previo = u; if (solo) reloj += dt;
     u += (meta - u) * (q ? 1 : 1 - Math.exp(-dt * (arrastra ? 20 : 4.2))); if (Math.abs(meta - u) < .0004) u = meta;
     const v = q ? 0 : acota((u - previo) / dt, -2.5, 2.5);
     vBal += (-bal * 46 - vBal * 4.2 + v * 1.5) * dt; bal += vBal * dt; if (q) bal = vBal = 0;
     ladoX += ((q ? 0 : ladoM) - ladoX) * (1 - Math.exp(-dt * 3));
     uT.value = reloj; uTira.value += ((q ? 0 : v) - uTira.value) * (1 - Math.exp(-dt * 6));
     coloca(); r.render(S, cam);
-    if (u !== meta || (!q && (!lento || Math.abs(vBal) > .002))) despierta(); else antes = 0;
+    if (u !== meta || (solo && !lento) || (!q && (Math.abs(vBal) > .002 || Math.abs(bal) > .0008 || Math.abs(ladoM - ladoX) > .003 || Math.abs(uTira.value) > .003))) despierta(); else antes = 0;
   }
   // si el equipo va justo quita sombras blandas y baja algo la resolución, sin verse borroso; los dos primeros segundos no cuentan
   let nR = 0, sR = 0, lento = false, arranque = 0;
@@ -190,9 +207,9 @@ async function montar(T) {
     despierta();
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  medida(); new ResizeObserver(medida).observe(escena);
+  medida(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);

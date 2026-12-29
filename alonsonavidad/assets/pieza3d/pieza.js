@@ -4,7 +4,18 @@ const LOGO = ["M49.2344 16.692C49.2344 12.7811 52.0841 9.61102 55.5998 9.61102C5
 const raiz = document.querySelector('[data-ln]'), $ = s => raiz.querySelector(s);
 const escena = $('[data-escena]'), N = LOTES.length, ENVIO = 349;
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también con el ajuste del sistema; la escena no se mueve por su cuenta, pero los cambios al tocarla van suaves
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
+// la escena se monta a trozos de 14 ms como mucho y entre uno y otro la página sigue viva (bajar no se para); la grabadora de vídeos (__paso) la monta de una vez
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
 const euro = n => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.').replace(',00', '') + ' €';
 let actual = -1, irA = () => {}, avanza = d => pintaFicha(actual + d);
 
@@ -46,7 +57,7 @@ function sinWebgl() {
   avanza = d => pintaFicha(actual + d);
   $('[data-ln-img]').src = 'assets/pieza3d/lote-' + actual + '.webp';
 }
-function hayWebgl() { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } }
+function hayWebgl() { return !!window.WebGL2RenderingContext; }
 if (!hayWebgl()) sinWebgl();
 else {
   const cerca = new IntersectionObserver(es => {
@@ -62,7 +73,9 @@ const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); re
 
 async function montar(T) {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  r.debug.checkShaderErrors = false; // preguntar por los fallos de cada material para la página entera
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  r.setSize(escena.clientWidth, escena.clientHeight, false); // el tamaño, ya: pedirlo al final obligaba a esperar a que la tarjeta acabara todo lo pendiente
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = T.PCFSoftShadowMap;
   const maxAni = Math.min(8, r.capabilities.getMaxAnisotropy());
@@ -70,6 +83,7 @@ async function montar(T) {
   const cam = new T.PerspectiveCamera(28, 1, .1, 60);
   const tex = (c, rx = 1, ry = 1, color = true) => { const t = new T.CanvasTexture(c); if (color) t.colorSpace = T.SRGBColorSpace; t.anisotropy = maxAni; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t; };
 
+  await respira();
   // reflejos: una nave clara con ventanales, para que el acero de los rodillos tenga algo que reflejar
   const cielo = tex(lienzo(1024, 512, (g, w, h) => {
     const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, '#f4f8fc'); d.addColorStop(.48, '#b4c3d3'); d.addColorStop(.55, '#6f8094'); d.addColorStop(1, '#3f4c5c'); g.fillStyle = d; g.fillRect(0, 0, w, h);
@@ -83,6 +97,7 @@ async function montar(T) {
   sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -6.4, right: 6.4, top: 4.2, bottom: -4.2, near: 1, far: 18 }); sol.shadow.bias = -.0005; sol.shadow.normalBias = .012; sol.shadow.radius = 5;
   S.add(sol, sol.target);
 
+  await respira();
   // suelo de hormigón pulido
   const horm = lienzo(1024, 1024, (g, w, h) => {
     g.fillStyle = '#aab6c3'; g.fillRect(0, 0, w, h);
@@ -93,6 +108,7 @@ async function montar(T) {
   const suelo = new T.Mesh(new T.PlaneGeometry(50, 34), new T.MeshStandardMaterial({ map: tex(horm, 12, 8), roughness: .58, metalness: .05 }));
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = -1.05; suelo.receiveShadow = true; S.add(suelo);
 
+  await respira();
   // cartón
   const carton = (w, h, dibuja, base = '#c4966180'.slice(0, 7)) => lienzo(w, h, g => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -108,10 +124,12 @@ async function montar(T) {
   })) });
   const mCinta = new T.MeshPhysicalMaterial({ color: '#0a4285', roughness: .42, sheen: 1, sheenRoughness: .35, sheenColor: new T.Color('#7fb0ec'), side: T.DoubleSide });
 
+  await respira();
   // geometrías compartidas por todas las cajas
   const gLargo = new T.BoxGeometry(W, H, G), gLado = new T.BoxGeometry(G, H, D - G * 2), gFondo = new T.BoxGeometry(W, G, D), gTapa = new T.BoxGeometry(W + .02, G, D + .02), gLabio = new T.BoxGeometry(W - .1, .15, G * .7);
   const ANC = .15, XC = .6;
   const gB1 = new T.PlaneGeometry(ANC, H), gB2 = new T.PlaneGeometry(ANC, D + .02);
+  await respira();
   // lazo: tira de raso que sigue una curva
   function tira(puntos, ancho, seg = 40) {
     const c = new T.CatmullRomCurve3(puntos.map(p => new T.Vector3(...p))), v = [], ix = [], uv = [];
@@ -124,6 +142,7 @@ async function montar(T) {
     tira([[0, .035, .02], [-.1, .05, .1], [-.24, .02, .16], [-.36, .025, .22]], .11, 18), tira([[0, .035, .02], [.1, .055, .11], [.22, .02, .2], [.33, .03, .25]], .11, 18)];
   const gNudo = new T.SphereGeometry(.058, 20, 14); gNudo.scale(1, .8, 1.25);
 
+  await respira();
   // viruta de papel: rizos sueltos que asoman por el borde
   const viruta = (() => {
     const v = [], n = [], c = [], ix = []; let b = 0; const col = new T.Color();
@@ -175,6 +194,7 @@ async function montar(T) {
     S.add(g); return { g, tapa, lote, vir, lecho };
   });
 
+  await respira();
   // transportador: perfiles, patas y rodillos que giran de verdad con la línea
   const LARGO = 22, mPerfil = new T.MeshStandardMaterial({ color: '#0b3a70', roughness: .38, metalness: .25 }), mPata = new T.MeshStandardMaterial({ color: '#8d9aa8', roughness: .36, metalness: .8 });
   for (const z of [-.8, .8]) { const p = new T.Mesh(new T.BoxGeometry(LARGO, .2, .07), mPerfil); p.position.set(0, -.12, z); p.castShadow = p.receiveShadow = true; S.add(p); if (z > 0) for (const y of [-.055, -.185]) { const f = new T.Mesh(new T.BoxGeometry(LARGO, .012, .01), mPata); f.position.set(0, y, z + .037); S.add(f); } }
@@ -189,6 +209,7 @@ async function montar(T) {
   const O = new T.Object3D();
   function giraRodillos(a) { for (let i = 0; i < NR; i++) { O.position.set((i - NR / 2 + .5) * PASOR, -RR, 0); O.rotation.set(0, 0, a + i * .9); O.updateMatrix(); rod.setMatrixAt(i, O.matrix); } rod.instanceMatrix.needsUpdate = true; }
 
+  await respira();
   // al fondo, palés con cajas ya cerradas
   const palK = [], palA = [], palM = [];
   for (const [px, pz, al] of [[-6.6, -5.6, 3], [-3.9, -6.3, 2], [-1.3, -7.2, 3], [1.5, -6.6, 2], [4.1, -5.7, 3], [6.9, -6.3, 2], [-8.8, -9.6, 4], [-5.6, -9.9, 3], [-2.6, -10.4, 4], [.6, -10, 3], [3.6, -9.6, 4], [6.9, -10, 3], [10, -9.6, 4]]) {
@@ -200,6 +221,7 @@ async function montar(T) {
   instancia(new T.PlaneGeometry(.15, .585), mCinta, palK, o => { o.translateX(XC); o.translateZ(.503); });
   instancia(new T.BoxGeometry(2.1, .13, 2.15), new T.MeshStandardMaterial({ color: '#b88f5e', roughness: .9 }), palM);
 
+  await respira();
   // movimiento: pos = lote que está en el centro (con decimales mientras se arrastra)
   const SEP = 2.78; let pos = 0, meta = 0, arrastra = false, visible = false, pide = 0, antes = 0, ultima = 99, zoom = 1;
   function coloca() {
@@ -259,10 +281,10 @@ async function montar(T) {
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
 
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  meta = pos = 0; if (!quieto()) pos = -1.6; // al llegar, la línea arranca y trae la primera caja
-  medida(); new ResizeObserver(medida).observe(escena);
+  meta = pos = actual; if (!sinVida()) pos -= 1.6; // al llegar, la línea arranca y trae la primera caja
+  medida(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   mqQuieto.addEventListener('change', despierta);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });

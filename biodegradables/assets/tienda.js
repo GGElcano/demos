@@ -48,6 +48,14 @@
     document.querySelectorAll('.pieza').forEach(function(p){var ok=!f||(' '+p.dataset.cats+' ').indexOf(' '+f+' ')>=0;if(ok)tot++;var ver=ok&&(!max||n<max);if(ver)n++;p.hidden=!ver});
     if(mas){mas.href='tienda.html'+(f?'#'+f:'');mas.textContent=mas.getAttribute('data-txt').replace('{n}',tot)}
   }
+  // 28-dic: al cambiar de apartado, las piezas se funden en vez de saltar (al cargar la página, no)
+  var listo=false;
+  function cambia(hacer){
+    if(!listo||!rej||!rej.animate||document.documentElement.classList.contains('quieto')){hacer();return}
+    if(cambia.a){cambia.a.onfinish=null;cambia.a.cancel()}
+    var a=cambia.a=rej.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'});
+    a.onfinish=function(){hacer();a.cancel();cambia.a=rej.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})};
+  }
   document.addEventListener('click',function(e){
     var x;
     if((x=e.target.closest('[data-abrir-bolsa]'))){e.preventDefault();if(bolsa){bolsa.classList.add('abierta');pintar()}return}
@@ -58,7 +66,7 @@
     if((x=e.target.closest('[data-quieto]'))){var q=!document.documentElement.classList.contains('quieto');document.documentElement.classList.toggle('quieto',q);try{localStorage.setItem('gg-quieto',q?'1':'')}catch(_){}x.textContent=q?'Activar animaciones':'Reducir animaciones';return}
     if((x=e.target.closest('[data-filtro]'))){
       document.querySelectorAll('[data-filtro]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
-      filtrar(x.dataset.filtro);
+      cambia(function(){filtrar(x.dataset.filtro)});
       if(!max&&history.replaceState)history.replaceState(null,'',x.dataset.filtro?'#'+x.dataset.filtro:location.pathname);
     }
   });
@@ -67,6 +75,26 @@
   addEventListener('hashchange',porHash);
   if(rej){var h0=location.hash.slice(1);if(h0&&document.querySelector('[data-filtro="'+h0+'"]'))porHash();else filtrar('')}
   var bq=document.querySelector('[data-quieto]');if(bq&&document.documentElement.classList.contains('quieto'))bq.textContent='Activar animaciones';
+  // El rótulo cabe siempre debajo de la barra y de los textos de arriba, sea cual sea la letra: si no, encoge y baja lo justo (28-dic-2026, en portátiles los pisaba)
+  document.querySelectorAll('.portada,.fiesta').forEach(function(sec){
+    var m=sec.querySelector('.marca');if(!m||!m.textContent.trim()||m.querySelector('img,svg'))return;
+    var ctx=document.createElement('canvas').getContext('2d'),barra=sec.classList.contains('portada')&&document.querySelector('.barra');
+    function tinta(){ // dónde empieza y acaba de verdad la letra pintada, que no es la caja del texto
+      var c=getComputedStyle(m),r=document.createRange(),t=m.textContent.trim(),y=sec.getBoundingClientRect().top;r.selectNodeContents(m);r=r.getBoundingClientRect();
+      if(c.textTransform==='uppercase')t=t.toUpperCase();ctx.font=c.fontStyle+' '+c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+      var k=ctx.measureText(t),pie=r.top-y+k.fontBoundingBoxAscent,alto=k.fontBoundingBoxAscent+k.fontBoundingBoxDescent;
+      return r.height>alto*1.5?null:{de:pie-k.actualBoundingBoxAscent,a:pie+Math.max(0,k.actualBoundingBoxDescent),iz:r.left,dr:r.right,f:parseFloat(c.fontSize)};
+    }
+    function encaja(){
+      m.style.fontSize=m.style.translate='';if(innerWidth<=760)return;
+      var t=tinta();if(!t)return; // en dos líneas lo coloca su propio CSS
+      var y=sec.getBoundingClientRect().top,tope=barra?barra.offsetTop+barra.offsetHeight+10:0;
+      sec.querySelectorAll('.e-ai,.e-ad').forEach(function(e){var b=e.getBoundingClientRect();if(b.width&&b.right>t.iz-8&&b.left<t.dr+8)tope=Math.max(tope,b.bottom-y+12)});
+      if(t.de>=tope)return;
+      m.style.fontSize=t.f*Math.max(.72,Math.min(1,(t.a-tope)/(t.a-t.de)))+'px';t=tinta();if(t)m.style.translate='0 '+(tope-t.de)+'px';
+    }
+    encaja();if(document.fonts)document.fonts.ready.then(encaja);addEventListener('resize',encaja);
+  });
   // el producto de la portada sigue un poco al ratón
   if(matchMedia('(hover:hover)').matches){
     document.querySelectorAll('.portada,.fiesta').forEach(function(sec){
@@ -75,5 +103,5 @@
       sec.addEventListener('pointerleave',function(){fig.style.setProperty('--ry','0deg');fig.style.setProperty('--rx','0deg')});
     });
   }
-  pintar();
+  pintar();listo=true;
 })();

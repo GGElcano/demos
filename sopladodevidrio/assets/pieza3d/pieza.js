@@ -10,7 +10,18 @@ const PIEZAS = [
 const raiz = document.querySelector('[data-sp]'), q = s => raiz.querySelector(s);
 const escena = q('[data-escena]');
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también con el ajuste del sistema; la escena no se mueve por su cuenta, pero los cambios al tocarla van suaves
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
+// la escena se monta a trozos de 14 ms como mucho y entre uno y otro la página sigue viva (bajar no se para); la grabadora de vídeos (__paso) la monta de una vez
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const paso = (a, b, v) => { v = lim((v - a) / (b - a)); return v * v * (3 - 2 * v); };
 const FASES = [
@@ -49,7 +60,7 @@ function sinWebgl() {
   alCambiar = () => { p = meta = 1; im.src = 'assets/pieza3d/v-' + PIEZAS[cual].id + '.webp'; im.alt = PIEZAS[cual].n; };
   pinta();
 }
-const hayWebgl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
+const hayWebgl = () => { return !!window.WebGL2RenderingContext; };
 pinta();
 if (!hayWebgl()) sinWebgl();
 else {
@@ -66,7 +77,9 @@ let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647
 
 async function montar(T) {
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  r.debug.checkShaderErrors = false; // preguntar por los fallos de cada material para la página entera
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  r.setSize(escena.clientWidth, escena.clientHeight, false); // el tamaño, ya: pedirlo al final obligaba a esperar a que la tarjeta acabara todo lo pendiente
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
   const ani = Math.min(8, r.capabilities.getMaxAnisotropy());
@@ -74,6 +87,7 @@ async function montar(T) {
   const cam = new T.PerspectiveCamera(29, 1, .1, 60);
   const tex = c => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = ani; return t; };
 
+  await respira();
   // reflejos para el acero: una ventana fría a un lado y la boca del horno al otro
   const E = new T.Scene(), luzE = (c, k, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); E.add(m); };
   E.background = new T.Color('#15110e');
@@ -84,6 +98,7 @@ async function montar(T) {
   const [taller, ...fotos] = await Promise.all([carga.loadAsync(url('taller')), ...PIEZAS.map(z => carga.loadAsync(url('v-' + z.id)))]);
   [taller, ...fotos].forEach(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = ani; });
 
+  await respira();
   // al fondo, la foto real de su nave de hornos, a media luz
   const fondo = new T.Mesh(new T.PlaneGeometry(17, 9.35), new T.ShaderMaterial({
     uniforms: { t: { value: taller }, k: { value: 1 } },
@@ -100,6 +115,7 @@ async function montar(T) {
   const brasa = new T.PointLight('#ff6a14', 3.4, 8, 1.6); brasa.position.set(0, 1.2, -.9); S.add(brasa);
   const luzV = new T.PointLight('#ff6a14', 6, 5, 1.8); S.add(luzV);
 
+  await respira();
   // acero gastado
   const gasto = (base, n) => lienzo(1024, 512, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -112,11 +128,13 @@ async function montar(T) {
   const mHierro = new T.MeshStandardMaterial({ color: '#1b1a19', roughness: .5, metalness: .7 });
   const pon = (g, m, x, y, z, o = S) => { const a = new T.Mesh(g, m); a.position.set(x, y, z); a.receiveShadow = true; o.add(a); return a; };
 
+  await respira();
   // mesa de acero del taller
   pon(new T.BoxGeometry(7.4, .1, 3.2), mMesa, 0, -.05, .1);
   pon(new T.BoxGeometry(7.4, .2, .06), mHierro, 0, -.2, 1.66);
   pon(new T.BoxGeometry(7.2, 2.4, .05), new T.MeshStandardMaterial({ color: '#0b0a0a', roughness: 1 }), 0, -1.5, 1.4);
 
+  await respira();
   // horno: chapa, marco remachado, ladrillo refractario y el fuego dentro
   const horno = new T.Group(); horno.position.set(0, 1.38, -2.05); S.add(horno);
   const BOCA = .8, cara = new T.Shape(); cara.moveTo(-1.55, -1.6); cara.lineTo(1.55, -1.6); cara.lineTo(1.55, 1.2); cara.quadraticCurveTo(1.55, 1.45, 1.3, 1.45); cara.lineTo(-1.3, 1.45); cara.quadraticCurveTo(-1.55, 1.45, -1.55, 1.2); cara.closePath();
@@ -148,6 +166,7 @@ async function montar(T) {
   const brillo = (e, o) => { const s = new T.Sprite(new T.SpriteMaterial({ map: halo, transparent: true, opacity: o, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false })); s.scale.setScalar(e); S.add(s); return s; };
   const haloH = brillo(4.8, .34); haloH.position.set(0, 1.38, -1.7);
 
+  await respira();
   // el vidrio en caliente: una masa que gira, crece y toma la silueta de la pieza real
   const NR = 40, U = { uR: { value: new Float32Array(NR) }, uH: { value: 1 }, uGiro: { value: 0 }, uCalor: { value: 1 }, uColor: { value: 0 }, uVer: { value: 1 }, uC1: { value: new T.Color() }, uC2: { value: new T.Color() }, uC3: { value: new T.Color() } };
   const gv = new T.CylinderGeometry(1, 1, 1, 96, 90, true);
@@ -180,6 +199,7 @@ async function montar(T) {
   const haloV = brillo(1, 1), charco = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: halo, transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false }));
   charco.rotation.x = -Math.PI / 2; charco.position.y = .004; S.add(charco);
 
+  await respira();
   // caña de soplar
   const cana = new T.Group(); S.add(cana);
   const acero = new T.MeshStandardMaterial({ color: '#d8d4ce', roughness: .36, metalness: .55, map: tMesa });
@@ -187,6 +207,7 @@ async function montar(T) {
   const punta = pon(new T.CylinderGeometry(.058, .088, .34, 32), new T.MeshStandardMaterial({ color: '#4a3a30', roughness: .55, metalness: .8, emissive: '#ff3a04', emissiveIntensity: .4 }), 0, .13, 0, cana); punta.castShadow = true;
   const uCana = new T.Vector3(), ARR = new T.Vector3(0, 1, 0), DE = new T.Vector3(.62, .5, .74).normalize();
 
+  await respira();
   // las piezas de verdad, con su foto recortada
   const mancha = tex(lienzo(128, 128, (g, w) => { const d = g.createRadialGradient(64, 64, 4, 64, 64, 64); d.addColorStop(0, 'rgba(0,0,0,.85)'); d.addColorStop(.5, 'rgba(0,0,0,.42)'); d.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = d; g.fillRect(0, 0, w, w); }));
   const piezas = PIEZAS.map((z, i) => {
@@ -217,6 +238,7 @@ async function montar(T) {
   }
   alCambiar = () => { giroF = 0; ordena(); };
 
+  await respira();
   // gota (recién sacada del horno), burbuja y silueta final, todas en 40 anillos
   const gota = [], burbuja = [];
   const altura = i => .5 - .5 * Math.cos(Math.PI * i / (NR - 1));
@@ -225,6 +247,7 @@ async function montar(T) {
     gota.push(Math.max(v < .5 ? .08 * (1 - v * 2) : 0, bola(.31, 1.12)));
     burbuja.push(Math.max(v < .5 ? .09 * (1 - v * 2) : 0, bola(.64, 1.18)));
   }
+  await respira();
   // el perfil de cada pieza, medido en su foto, pasado a los mismos anillos
   PIEZAS.forEach(z => { z.s = gota.map((_, i) => { const x = altura(i) * (z.r.length - 1), k = Math.min(z.r.length - 2, Math.floor(x)); return i === NR - 1 ? 0 : z.r[k] + (z.r[k + 1] - z.r[k]) * (x - k); }); });
   let giro = 0, vGiro = 0, giroF = 0, reloj = 0;
@@ -264,15 +287,15 @@ async function montar(T) {
   let arrastra = false, visible = false, pide = 0, antes = 0;
   function cuadro(ms) {
     pide = 0; if (!visible) { antes = 0; return; }
-    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.1, real), Q = quieto();
-    if (antes && !arrastra && p === meta && Math.abs(vGiro) < .01 && real < .03 && !Q) { despierta(); return; }
+    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.1, real), Q = quieto(), solo = !sinVida();
+    if (antes && !arrastra && p === meta && Math.abs(vGiro) < .01 && real < .03 && solo) { despierta(); return; }
     antes = ms; mideRitmo(real);
     p += (meta - p) * (Q ? 1 : 1 - Math.exp(-dt * 6)); if (Math.abs(meta - p) < .0006) p = meta;
-    if (!Q) { reloj += dt; if (!arrastra) { giro += vGiro * dt; if (p < .86) giro += dt * .9; vGiro *= Math.exp(-dt * 2.4); if (Math.abs(vGiro) < .01) vGiro = 0; giroF += -Math.sin(giroF) * dt * 1.6; } }
+    if (!Q) { if (solo) reloj += dt; if (!arrastra) { giro += vGiro * dt; if (solo && p < .86) giro += dt * .9; vGiro *= Math.exp(-dt * 2.4); if (Math.abs(vGiro) < .01) vGiro = 0; giroF += -Math.sin(giroF) * dt * 1.6; if (Math.abs(giroF) < .002) giroF = 0; } }
     fuego.material.uniforms.uT.value = reloj;
-    const lat = Q || lento ? 1 : 1 + Math.sin(reloj * 7.1) * .03 + Math.sin(reloj * 11.7 + 1) * .025; brasa.intensity = 2.2 * lat; haloH.material.opacity = .34 * lat;
+    const lat = !solo || lento ? 1 : 1 + Math.sin(reloj * 7.1) * .03 + Math.sin(reloj * 11.7 + 1) * .025; brasa.intensity = 2.2 * lat; haloH.material.opacity = .34 * lat;
     coloca(); r.render(S, cam);
-    if (p !== meta || (!Q && !lento) || vGiro) despierta(); else antes = 0;
+    if (p !== meta || (solo && !lento) || vGiro || (!Q && giroF && p > .86)) despierta(); else antes = 0;
   }
   // si el equipo va justo se quitan las sombras y el parpadeo del fuego, sin perder nitidez; los dos primeros segundos no cuentan
   let nR = 0, sR = 0, lento = false, arranque = 0;
@@ -309,9 +332,9 @@ async function montar(T) {
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
 
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  medida(); new ResizeObserver(medida).observe(escena);
+  medida(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);
