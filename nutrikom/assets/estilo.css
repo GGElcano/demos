@@ -9,7 +9,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* menú: una barra de vidrio y nada más */
 .barra{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.barra-logo img{height:30px;width:auto}
+.barra-logo img{height:30px;width:auto;object-fit:contain;object-position:0 50%}
 .barra nav{display:flex;gap:28px;font-size:14px;letter-spacing:.02em}
 .barra nav a{opacity:.82}.barra nav a:hover{opacity:1}
 .barra-bolsa{font-size:14px}
@@ -17,22 +17,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:760px){.barra nav{display:none}.barra{padding:10px 18px}.barra-logo img{height:24px}}
 
 /* portada */
+/* 28-dic: la caja de la foto recortada se quedaba en media pantalla (left:50%) y la aplastaba a lo ancho. Ahora mide lo que mide la foto, y si no cabe baja entera. --prop = ancho / alto, lo pone construir.py */
 .portada{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(120% 75% at 50% 18%,#f7f7f7 0%,var(--fondo) 46%,var(--fondo-2) 100%)}
 .marca{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-family:var(--f-marca);font-weight:400;font-size:clamp(96px,27vw,440px);line-height:.8;letter-spacing:-.02em;color:#0f0f0f;user-select:none;white-space:nowrap}
-.figura{position:absolute;left:50%;bottom:0;transform:translateX(-50%) perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);height:min(86vh,1060px);height:min(86svh,1060px);z-index:2}
-.figura img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18)) drop-shadow(0 6px 10px rgba(0,0,0,.12));animation:sube 1.6s cubic-bezier(.2,.7,.2,1) both,flota 7s ease-in-out 1.6s infinite}
+.figura{position:absolute;left:50%;bottom:0;width:max-content;max-height:calc(92vw / var(--prop,1));transform:translateX(-50%) perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);height:min(86vh,1060px);height:min(86svh,1060px);z-index:2}
+.figura img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18)) drop-shadow(0 6px 10px rgba(0,0,0,.12));animation:sube 1.6s cubic-bezier(.2,.7,.2,1) both,flota 7s ease-in-out 1.6s infinite}
 .figura::after{content:'';position:absolute;left:50%;bottom:-1.5%;width:78%;height:5%;transform:translateX(-50%);animation:sombra 7s ease-in-out 1.6s infinite;background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));z-index:-1}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(-1.4deg)}}
 @keyframes sombra{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(.86);opacity:.7}}
 html.quieto .figura img,html.quieto .figura::after{animation:none}html.quieto .figura{transition:none}
-.esquina{position:absolute;z-index:3;font-size:13px;line-height:1.5;color:var(--suave);max-width:250px}
+.esquina{position:absolute;z-index:3;font-size:13px;line-height:1.5;color:var(--suave);max-width:250px;text-wrap:balance}/* «750» en un renglón y «ml» solo en el siguiente queda mal */
 .esquina strong{display:block;color:var(--tinta);font-weight:500}
 .esquina a{border-bottom:1px solid currentColor}
 .e-ai{left:clamp(18px,4vw,56px);top:120px}
 .e-ad{right:clamp(18px,4vw,56px);top:120px;text-align:right}
 .e-bi{left:clamp(18px,4vw,56px);bottom:clamp(22px,5vh,48px)}
 .e-bd{right:clamp(18px,4vw,56px);bottom:clamp(22px,5vh,48px);text-align:right}
+@media(min-width:761px) and (max-height:830px){.e-ai,.e-ad{top:102px}}/* portátil bajo: los textos de arriba, más pegados a la barra; el rótulo se ajusta solo a lo que queda (tienda.js) */
 @media(max-width:760px){.marca{font-size:31vw;top:30%}.figura{height:62svh;bottom:118px}.figura::after{bottom:-1%}.e-ai,.e-ad{display:none}.esquina{font-size:12px;max-width:44vw}}
 
 /* atelier */
@@ -84,12 +86,15 @@ html.quieto .figura img,html.quieto .figura::after{animation:none}html.quieto .f
 @media(max-width:860px){.ficha{grid-template-columns:1fr;padding-top:96px}.ficha-info{position:static}}
 
 /* bolsa */
-.bolsa{position:fixed;inset:0;z-index:80;display:none}
-.bolsa.abierta{display:block}
-.bolsa-fondo{position:absolute;inset:0;background:rgba(0,0,0,.28)}
-.bolsa-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#f6f6f6;padding:28px;display:flex;flex-direction:column;gap:18px}
+.bolsa{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+.bolsa.abierta{visibility:visible;pointer-events:auto;transition-delay:0s}
+.bolsa-fondo{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .4s ease}
+.bolsa.abierta .bolsa-fondo{opacity:1}
+.bolsa-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#f6f6f6;padding:28px;display:flex;flex-direction:column;gap:18px;transform:translateX(102%);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.bolsa.abierta .bolsa-panel{transform:none}
+html.quieto .bolsa,html.quieto .bolsa-fondo,html.quieto .bolsa-panel{transition:none}
 .bolsa-cab{display:flex;justify-content:space-between;align-items:center}.bolsa-cab h2{font-family:var(--f-marca);font-weight:400;font-size:32px}
-.bolsa-lista{flex:1;overflow:auto;display:grid;gap:16px;align-content:start}
+.bolsa-lista{flex:1;overflow:auto;overscroll-behavior:contain;display:grid;gap:16px;align-content:start}
 .bolsa-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;font-size:14px}
 .bolsa-item img{width:72px;height:96px;object-fit:cover}
 .bolsa-total{display:flex;justify-content:space-between;font-size:16px;border-top:1px solid var(--linea);padding-top:16px}
@@ -171,9 +176,57 @@ html.quieto .perso-vista canvas{animation:none}
 .promo .hito-et{color:#fff;font-size:13px;top:28px}
 .ficha-promo p{margin:0 0 14px}.ficha-promo .meta-viva{padding-bottom:26px}
 
+/* 28-dic-2026, paso suave entre hojas (Sergio: «las transiciones entre hojas tiene que ser más smooth, eso siempre»). Lo mueve paso.js */
+@view-transition{navigation:auto}
+html{background:var(--fondo)}
+.barra{view-transition-name:barra}/* la barra no se mueve ni parpadea: solo cambia lo de debajo */
+::view-transition{background:var(--fondo)}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+::view-transition-group(barra){border-radius:999px}
+::view-transition-old(barra){display:none}::view-transition-new(barra){animation:none}
+/* primero se va una hoja y luego entra la otra: si se cruzan, se leen los dos textos a la vez */
+::view-transition-old(root){animation:hoja-sale .24s ease-in both;mix-blend-mode:normal}
+::view-transition-new(root){animation:hoja-entra .5s cubic-bezier(.2,.7,.2,1) .16s both;mix-blend-mode:normal}
+@keyframes hoja-sale{to{opacity:0}}
+@keyframes hoja-entra{from{opacity:0;transform:translateY(16px)}}
+::view-transition-old(foto),::view-transition-new(foto){width:100%;height:100%;object-fit:cover;overflow:clip}
+html.paso-entera::view-transition-old(foto),html.paso-entera::view-transition-new(foto){object-fit:contain}
+html.con-paso .figura img{animation-delay:-1.6s,0s!important}/* al volver, el producto ya está en su sitio: no entra otra vez */
+html.sale body{opacity:0;transition:opacity .2s ease}
+html.entra body{animation:entra .45s ease both}
+@keyframes entra{from{opacity:0}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+/* al bajar, la hoja que se va queda debajo de la que entra y se mueve más despacio. Nada aparece al bajar: eso está prohibido */
+main>section{position:relative;z-index:1}.pie{position:relative;z-index:2}
+.portada~section,.portada~section~section{box-shadow:0 -22px 60px -18px rgba(0,0,0,.2)}
+@supports (animation-timeline:view()){
+.portada,.portada~section{overflow-anchor:none}/* si no, al volver atrás la página queda descolocada lo que se ha movido la hoja */
+html:not(.quieto) .portada,html:not(.quieto) .portada~section:not(.promo){animation:hoja linear both;animation-timeline:view();animation-range:exit}
+}
+@keyframes hoja{to{transform:translateY(min(24%,24vh))}}
+/* en el móvil, las fotos de la ficha se pasan con el dedo y el nombre y el precio quedan a la vista */
+/* elegir día: cursos, talleres y visitas que se venden por fecha */
+.fechas{border:0;margin:0 0 26px;padding:0;min-width:0}.fechas legend{padding:0;font-size:14px;color:var(--suave);margin-bottom:10px}
+.fechas-meses{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:14px}.fechas-meses button{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--suave);cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.fechas-meses button[aria-pressed=true]{color:var(--tinta);border-color:currentColor}
+.fechas-dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.dia{position:relative;cursor:pointer}.dia[hidden]{display:none}.dia input{position:absolute;inset:0;opacity:0;margin:0;cursor:inherit}
+.dia span{display:block;padding:10px 12px;border:1px solid var(--linea,#d6d8da);border-radius:10px;background:#fff;color:var(--tinta);transition:background .25s,color .25s,border-color .25s}.dia b{display:block;font-weight:500;font-size:15px}.dia small{font-size:13px;color:var(--suave);transition:color .25s}
+.dia:hover span{border-color:var(--tinta)}.dia input:checked+span{background:var(--tinta);border-color:var(--tinta);color:#fff}.dia input:checked+span small{color:inherit}.dia input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:2px}
+.dia input:disabled{cursor:default}.dia input:disabled+span{background:transparent;border-color:transparent;color:var(--suave)}.dia:has(input:disabled){cursor:default}
+.fechas-elegida{margin:14px 0 0;font-size:15px;color:var(--tinta)}.fechas-nota{margin:4px 0 0;font-size:13px;color:var(--suave)}
+@media(max-width:480px){.fechas-meses{column-gap:14px}.fechas-dias{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dia span{padding:9px 8px}.dia small{font-size:12px}}
+html:not(.quieto) .dia.entra{animation:dia .35s cubic-bezier(.2,.7,.2,1) both}@keyframes dia{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:860px){.ficha{grid-template-columns:minmax(0,1fr)}
+.ficha-fotos{display:flex;align-items:center;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*clamp(18px,4vw,56px));padding:0 clamp(18px,4vw,56px);scroll-padding:0 clamp(18px,4vw,56px)}
+.ficha-fotos::-webkit-scrollbar{display:none}
+.ficha-fotos img{flex:0 0 auto;width:auto;height:auto;min-width:min(56vw,240px);max-width:86vw;max-height:min(54svh,104vw);object-fit:contain;scroll-snap-align:start}/* cada foto con su forma: nunca se le cortan los lados al producto */
+.ficha-fotos img:only-child{width:100%;height:auto;max-width:100%;max-height:none}}
+
 :root{--fondo:#e6e6e8;--fondo-2:#d0d1d5;--tinta:#151515;--suave:#5d6063;--f-marca:'Archivo Black','Arial Black',system-ui,sans-serif;--f-texto:'Figtree',system-ui,sans-serif}
 .portada{background:radial-gradient(120% 75% at 50% 18%,#f7f7f8 0%,var(--fondo) 46%,var(--fondo-2) 100%)}
 .fiesta{background:radial-gradient(110% 80% at 50% 20%,#2b2b2e 0%,#18181a 60%,#0c0c0d 100%)}.fiesta .marca{color:#ef3b2d}
+.fiesta .marca{font-size:clamp(56px,24.0vw,400px)}
+.barra{background:rgba(255,255,255,.72)}
 .portada .marca{font-size:clamp(80px,17vw,300px)}
 @media(max-width:760px){.portada .marca{font-size:17vw}}
 :root{--promo-bg:#ef3b2d}.marca{font-weight:400;letter-spacing:-.02em;color:#111}.fiesta .esquina{color:#a9a9ae}.fiesta .esquina strong{color:#f2f2f2}.ficha-info h1,.atelier-txt h2,.cat-cab h2,.bolsa-cab h2,.pie-marca{font-family:'Archivo Black','Arial Black',system-ui,sans-serif;font-weight:400}.pie-marca{color:#ef3b2d}.pieza img{object-fit:contain;background:#fff;padding:6%}.ficha-fotos img{background:#fff}.portada .figura{height:min(56vh,640px);height:min(56svh,640px);bottom:3vh}.fiesta .figura{height:min(56vh,640px);bottom:3vh}.portada .marca,.fiesta .marca{top:35%}@media(max-width:760px){.portada .marca,.fiesta .marca{top:28%}.portada .figura,.fiesta .figura{height:50svh;bottom:120px}}

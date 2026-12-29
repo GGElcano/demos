@@ -6,7 +6,9 @@ const escena = raiz.querySelector('[data-escena]');
 const $ = n => raiz.querySelector('[data-dia-' + n + ']');
 const INICIO = 1, N = DIA.length, HORAS = DIA.map(d => d.h);
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también el ajuste del sistema; nada se mueve por su cuenta, pero al tocarla cambia suave
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
 const euro = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
 const tope = (v, a, b) => Math.max(a, Math.min(b, v));
 let actual = -1, irA = i => pintaMomento(tope(i, 0, N - 1));
@@ -65,8 +67,17 @@ else {
 let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647; // la cocina sale siempre igual
 function lienzo(w, h, pinta) { const c = document.createElement('canvas'); c.width = w; c.height = h; pinta(c.getContext('2d'), w, h); return c; }
 
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
+
 async function montar(T) {
-  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.debug.checkShaderErrors = false; r.setSize(escena.clientWidth, escena.clientHeight, false);
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = T.PCFSoftShadowMap;
@@ -321,10 +332,10 @@ async function montar(T) {
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
 
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  if (!quieto()) t = -.75; // al llegar amanece y la mañana avanza hasta media mañana
-  medida(); new ResizeObserver(medida).observe(escena);
+  if (!sinVida()) t = -.75; // al llegar amanece y la mañana avanza hasta media mañana
+  medida(); coloca(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);

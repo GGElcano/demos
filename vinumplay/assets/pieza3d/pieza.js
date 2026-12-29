@@ -13,7 +13,9 @@ const raiz = document.querySelector('[data-mc]');
 const escena = raiz.querySelector('[data-escena]');
 const N = VINOS.length, mod = i => ((i % N) + N) % N;
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también el ajuste del sistema; nada se mueve por su cuenta, pero al tocarla cambia suave
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
 let actual = 0, irA = () => {};
 const q = s => raiz.querySelector('[data-mc-' + s + ']');
 
@@ -52,8 +54,17 @@ function lienzo(w, h, pinta) { const c = document.createElement('canvas'); c.wid
 let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647; // el escenario sale siempre igual
 const suave = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
+
 async function montar(T) {
-  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.debug.checkShaderErrors = false; r.setSize(escena.clientWidth, escena.clientHeight, false);
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = T.PCFSoftShadowMap;
@@ -252,19 +263,19 @@ async function montar(T) {
   let posS = 9, nR = 0, sR = 0, lento = false, arranque = 0;
   function cuadro(ms) {
     pide = 0; if (!visible) { antes = 0; return; }
-    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.1, real), qu = quieto(), previo = pos;
+    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.1, real), qu = quieto(), sv = sinVida(), previo = pos;
     if (antes && !arrastra && pos === meta && Math.abs(vIncl) < .02 && real < .03 && !qu) { despierta(); return; } // en reposo, la mitad de cuadros
-    antes = ms; mideRitmo(real); if (!qu) reloj += dt;
+    antes = ms; mideRitmo(real); if (!sv) reloj += dt;
     if (qu) pos = meta; else pos += (meta - pos) * (1 - Math.exp(-dt * (arrastra ? 20 : 5.5)));
     if (Math.abs(meta - pos) < .0006) pos = meta;
     // el vino se mece con el tirón, como en la mano
     const v = qu ? 0 : (pos - previo) / dt, ac = Math.max(-9, Math.min(9, (v - velo) / dt)); velo = v;
     if (qu) incl = vIncl = 0; else for (let k = 0; k < 4; k++) { const h = dt / 4; vIncl += (-incl * 95 - vIncl * 3.4 + ac * 1.5 + v * 5) * h; incl = Math.max(-.42, Math.min(.42, incl + vIncl * h)); }
-    giroO = reloj * 5; if (!qu && !lento && Math.abs(incl) < .02) vIncl += Math.sin(reloj * 1.7) * .012;
+    giroO = reloj * 5; if (!sv && !lento && Math.abs(incl) < .02) vIncl += Math.sin(reloj * 1.7) * .012;
     coloca();
     if (pos !== posS) { r.shadowMap.needsUpdate = true; posS = pos; }
     r.render(S, cam);
-    if (pos !== meta || (!qu && (!lento || Math.abs(vIncl) > .02 || VINOS[mod(Math.round(pos))][9]))) despierta(); else antes = 0;
+    if (pos !== meta || (!qu && (Math.abs(vIncl) > .02 || Math.abs(incl) > .004)) || (!sv && (!lento || VINOS[mod(Math.round(pos))][9]))) despierta(); else antes = 0;
   }
   // si el equipo va justo, deja de mecerse en reposo y baja algo la resolución, nunca hasta verse borroso; los dos primeros segundos no cuentan
   function mideRitmo(s) {
@@ -301,10 +312,10 @@ async function montar(T) {
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
 
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  if (!quieto()) pos = -.9; // al llegar, se sirve la primera copa
-  medida(); new ResizeObserver(medida).observe(escena);
+  if (!sinVida()) pos = -.9; // al llegar, se sirve la primera copa
+  medida(); coloca(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);

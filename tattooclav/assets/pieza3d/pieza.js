@@ -9,7 +9,9 @@ const PASOS = [
 const raiz = document.querySelector('[data-ms]'), escena = raiz.querySelector('[data-escena]');
 const N = PASOS.length, L = 3.5;
 const mqQuieto = matchMedia('(prefers-reduced-motion: reduce)');
-const quieto = () => mqQuieto.matches || document.documentElement.classList.contains('quieto');
+// quieto: el botón «Reducir animaciones», todo al instante. sinVida: también el ajuste del sistema; nada se mueve por su cuenta, pero al tocarla cambia suave
+const quieto = () => document.documentElement.classList.contains('quieto');
+const sinVida = () => mqQuieto.matches || quieto();
 const mod = (a, n) => ((a % n) + n) % n;
 let actual = 0, irA = () => {};
 const $ = k => raiz.querySelector('[data-ms-' + k + ']');
@@ -39,8 +41,17 @@ else {
 const lienzo = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
 let sem = 11; const azar = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
 
+let ultimo = 0;
+const respira = () => window.__paso || performance.now() - ultimo < 14 ? 0 : new Promise(f => { const t = setTimeout(f, 90); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); f(); })); }).then(() => { ultimo = performance.now(); });
+async function prepara(r, S, cam) { // materiales y texturas, listos antes del primer cuadro y sin parar la página
+  if (window.__paso) return;
+  await Promise.race([r.compileAsync(S, cam), new Promise(f => setTimeout(f, 8000))]);
+  const ts = new Set(); S.traverse(o => { for (const m of [].concat(o.material || [])) for (const v of [...Object.values(m), ...Object.values(m.uniforms || {}).map(u => u.value)]) if (v && v.isTexture && v.image) ts.add(v); });
+  for (const t of ts) { r.initTexture(t); await respira(); }
+}
+
 async function montar(T) {
-  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.debug.checkShaderErrors = false; r.setSize(escena.clientWidth, escena.clientHeight, false);
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
   r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = T.PCFSoftShadowMap;
@@ -207,11 +218,11 @@ async function montar(T) {
   function vivo() { const p = mod(pos, N); return !lento && ((p > .55 && p < 1.5) || (p > 2.55 && p < 3.5)); }
   function cuadro(ms) {
     pide = 0; if (!visible) { antes = 0; return; }
-    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.2, real), q = quieto(), previo = pos; antes = ms; ritmo(real); if (!q) reloj += dt;
+    const real = antes ? (ms - antes) / 1000 : .016, dt = Math.min(.2, real), q = quieto(), sv = sinVida(), previo = pos; antes = ms; ritmo(real); if (!sv) reloj += dt;
     pos += (meta - pos) * (q ? 1 : 1 - Math.exp(-dt * (arrastra ? 20 : 5))); if (Math.abs(meta - pos) < .0006) pos = meta;
     vel += ((q ? 0 : Math.max(-3, Math.min(3, (pos - previo) / dt))) - vel) * (1 - Math.exp(-dt * 8)); if (Math.abs(vel) < .003) vel = 0;
     coloca(); if (pos !== posS || vel) { r.shadowMap.needsUpdate = true; posS = pos; } r.render(S, cam);
-    if (pos !== meta || vel || (!q && vivo())) despierta(); else antes = 0;
+    if (pos !== meta || vel || (!sv && vivo())) despierta(); else antes = 0;
   }
   function despierta() { if (!pide && visible) pide = requestAnimationFrame(cuadro); }
   irA = d => { meta = Math.round(meta) + d; despierta(); };
@@ -228,9 +239,9 @@ async function montar(T) {
     despierta();
   };
   escena.addEventListener('pointerup', suelta); escena.addEventListener('pointercancel', suelta);
-  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); escena.appendChild(cv);
+  const cv = r.domElement; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'opacity:0;transition:opacity ' + (quieto() ? '0s' : '.7s ease'); escena.appendChild(cv);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); visible = false; sinWebgl(); });
-  medida(); new ResizeObserver(medida).observe(escena);
+  medida(); coloca(); await prepara(r, S, cam); r.shadowMap.needsUpdate = true; r.render(S, cam); cv.style.opacity = 1; new ResizeObserver(medida).observe(escena);
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; antes = 0; despierta(); }, { threshold: .02 }).observe(escena);
   new MutationObserver(despierta).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   mqQuieto.addEventListener('change', despierta);
