@@ -1,0 +1,31 @@
+.pieza3d{background:#1c130c;color:#f3ede5}
+.ms{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:640px;overflow:hidden}
+.ms-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#1c130c}
+.ms-escena.agarrada{cursor:grabbing}
+.ms-escena:focus-visible{outline:2px solid #e8b77a;outline-offset:-4px}
+.ms-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ms::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,13,7,.93) 0%,rgba(22,13,7,.8) 22%,rgba(22,13,7,.28) 40%,rgba(22,13,7,0) 52%)}
+.ms-txt,.ms-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(400px,31vw)}
+.ms-txt{top:clamp(112px,19vh,190px);pointer-events:none}
+.ms-txt h2{font-family:var(--f-marca);font-weight:600;font-size:clamp(32px,3.7vw,58px);line-height:1.06;letter-spacing:-.025em;margin-bottom:18px;text-wrap:balance}
+.ms-txt p{font-size:17px;line-height:1.55;color:#ddd2c4;max-width:32ch}
+.ms-ficha{bottom:clamp(34px,7vh,72px)}
+.ms-nombre{font-family:var(--f-marca);font-weight:500;font-size:clamp(23px,2vw,32px);line-height:1.15;letter-spacing:-.015em}
+.ms-sub{font-size:16px;line-height:1.45;margin:8px 0 22px;color:#ddd2c4;min-height:2.9em;max-width:34ch}
+.ms-mandos{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:330px}
+.ms-mandos .btn{padding:0 14px}
+.ms-reserva{background:#e8b77a;color:#23160c}.ms-reserva:hover{background:#f3cd9b}
+.ms-ver{background:#f3ede5;color:#23160c}.ms-ver:hover{background:#fff}
+.ms-paso{border:1px solid rgba(243,237,229,.5);color:#f3ede5}.ms-paso:hover{background:#f3ede5;color:#23160c}
+.ms-mandos .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ms-foto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:120px 5vw 60px 40vw}
+.ms-foto[hidden]{display:none}.ms-foto img{max-height:100%;object-fit:contain}
+@media(max-width:860px){
+.ms{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.ms::after{display:none}
+.ms-txt,.ms-ficha{position:static;width:auto;padding:0 18px}
+.ms-txt{order:1;padding-top:104px;padding-bottom:22px}.ms-txt h2{font-size:34px;margin-bottom:10px}.ms-txt p{font-size:16px}
+.ms-escena{order:2;position:relative;inset:auto;height:min(64svh,560px);min-height:430px}
+.ms-foto{order:2;position:relative;height:430px;padding:20px}
+.ms-ficha{order:3;padding-top:22px;padding-bottom:52px}.ms-sub{min-height:2.9em}
+.ms-mandos{max-width:none}
+}
