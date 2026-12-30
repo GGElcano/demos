@@ -15,6 +15,7 @@ function pinta(i) {
   actual = i; const c = COSAS[i];
   q$('[data-mt-nombre]').textContent = c.n; q$('[data-mt-uso]').textContent = c.u; q$('[data-mt-dato]').textContent = c.d;
   q$('[data-mt-ver]').href = 'producto/' + c.s + '.html';
+  q$('[data-mt-wa]').href = 'https://wa.me/34645779616?text=' + encodeURIComponent('Hola, quería precio de ' + c.n);
   raiz.querySelectorAll('[data-mt-ir]').forEach((x, k) => x.setAttribute('aria-pressed', k === i));
 }
 const irA = i => { i = lim(i, 0, COSAS.length - 1); if (visor) visor.ir(i); else pinta(i); };
