@@ -26,3 +26,18 @@
 .ct-ficha{padding-top:22px;padding-bottom:50px;gap:20px}
 .ct-mandos{justify-content:stretch}.ct-ver{flex:1 0 100%}.ct-paso{flex:1;padding:0 14px;white-space:nowrap}
 }
+/* 30-dic: la letra blanca pasaba por detrás del texto y no se leía; sombra solo en la franja de arriba y texto en una línea. */
+@media(min-width:861px){
+.ct::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,16,12,.9) 0%,rgba(14,16,12,.72) 24%,rgba(14,16,12,0) 40%)}
+.ct-txt p{max-width:none}
+}
+@media(min-width:861px) and (max-height:920px){
+.ct{min-height:580px}
+.ct-txt{top:clamp(102px,15.5vh,138px)}
+.ct-txt h2{font-size:clamp(36px,6.6vh,60px)}
+.ct-txt p{font-size:16px;margin-top:8px}
+.ct-ficha{bottom:clamp(18px,3.4vh,34px)}
+.ct-nombre{font-size:clamp(24px,4vh,36px)}
+.ct-precio{font-size:17px;margin-top:4px}
+.ct-mandos .btn{min-height:44px}
+}
