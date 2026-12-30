@@ -1,0 +1,33 @@
+.pieza3d{background:#1c1613;color:#faf6f1}
+.mt{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
+.mt-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#b9b0a3}
+.mt-escena.agarrada{cursor:grabbing}
+.mt-escena:focus-visible{outline:2px solid #ffe100;outline-offset:-4px}
+.mt-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.mt::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,22,19,.9) 0%,rgba(28,22,19,.76) 22%,rgba(28,22,19,.3) 38%,rgba(28,22,19,0) 52%)}
+.mt-txt,.mt-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
+.mt-txt{top:clamp(112px,17vh,170px);pointer-events:none}
+.mt-txt h2{font-family:var(--f-marca);font-weight:400;font-size:clamp(34px,3.5vw,56px);line-height:1.04;letter-spacing:-.01em;margin-bottom:18px}
+.mt-txt p{font-size:17px;line-height:1.5;color:#e6ddd3;max-width:34ch}
+.mt-ficha{bottom:clamp(30px,6vh,64px)}
+.mt-nombre{font-weight:600;letter-spacing:-.015em;font-size:clamp(23px,1.9vw,30px);line-height:1.15}
+.mt-uso{font-size:16px;line-height:1.45;color:#e6ddd3;margin-top:8px;max-width:36ch;min-height:2.9em}
+.mt-dato{font-size:18px;font-weight:500;margin:8px 0 18px}
+.mt-mandos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.mt-mas{background:#ffe100;color:#1c1613}.mt-mas:hover{background:#fff07a}
+.mt-nombre a{color:inherit;text-decoration:underline transparent 1px;text-underline-offset:.16em;transition:text-decoration-color .2s}.mt-nombre a:hover{text-decoration-color:currentColor}
+.mt-pasos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
+.mt-pasos button{background:none;border:0;color:#cfc4b8;font:inherit;font-size:15px;text-align:left;padding:10px 0 8px;border-bottom:2px solid transparent;cursor:pointer}
+.mt-pasos button:hover{color:#fff}.mt-pasos button[aria-pressed=true]{color:#fff;border-color:#ffe100}
+.mt button:focus-visible,.mt a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:861px){.mt-txt{width:min(480px,40vw)}.mt-txt h2{font-size:clamp(30px,3.2vw,50px)}.mt-pasos{display:flex;gap:0 20px}}
+@media(max-width:860px){
+.mt{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.mt::after{display:none}
+.mt-txt,.mt-ficha{position:static;width:auto;padding:0 18px}
+.mt-txt{order:1;padding-top:104px;padding-bottom:22px}.mt-txt h2{font-size:38px;margin-bottom:12px}.mt-txt p{font-size:16px}
+.mt-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.mt-ficha{order:3;padding-top:22px;padding-bottom:48px}
+.mt-mandos .btn{flex:1;padding-left:12px;padding-right:12px;white-space:nowrap}
+.mt-pasos{grid-template-columns:repeat(3,1fr);gap:2px 14px}
+}
+@media(min-width:861px) and (max-height:820px){.mt-txt{top:112px;width:min(460px,38vw)}.mt-txt h2{font-size:clamp(32px,3vw,42px);margin-bottom:10px}.mt-txt p{font-size:16px}.mt-ficha{bottom:24px}.mt-nombre{font-size:24px}.mt-dato{margin:4px 0 12px}.mt-mandos{margin-bottom:10px}.mt-pasos button{padding:7px 0 6px}}
