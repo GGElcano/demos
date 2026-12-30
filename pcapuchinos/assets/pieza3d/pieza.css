@@ -1,0 +1,36 @@
+.pieza3d{background:#17150f;color:#f7f5ef}
+.bn{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
+.bn-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#5b5a3c}
+.bn-escena.agarrada{cursor:grabbing}
+.bn-escena:focus-visible{outline:2px solid #dcae4a;outline-offset:-4px}
+.bn-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.bn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(23,21,15,.93) 0%,rgba(23,21,15,.86) 22%,rgba(23,21,15,.42) 36%,rgba(23,21,15,0) 50%)}
+.bn-txt,.bn-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
+.bn-txt{top:clamp(112px,17vh,170px);pointer-events:none}
+.bn-txt h2{font-family:var(--f-marca);font-weight:400;font-size:clamp(36px,4vw,64px);line-height:1;margin-bottom:18px}
+.bn-txt p{font-size:17px;line-height:1.5;color:#dcd8cd;max-width:34ch}
+.bn-ficha{bottom:clamp(30px,6vh,64px)}
+.bn-nombre{font-family:var(--f-marca);font-size:clamp(28px,2.5vw,38px);line-height:1.08}
+.bn-uso{font-size:16px;line-height:1.45;color:#dcd8cd;margin-top:8px;max-width:36ch;min-height:2.9em}
+.bn-precio{font-size:21px;margin:8px 0 18px}
+.bn-mandos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.bn-mas{background:#dcae4a;color:#17150f}.bn-mas:hover{background:#ecc46a}
+.bn-ver{border:1px solid rgba(247,245,239,.55);color:#f7f5ef}.bn-ver:hover{background:#f7f5ef;color:#17150f}
+.bn-pasos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
+.bn-pasos button{background:none;border:0;color:#c9c4b6;font:inherit;font-size:15px;text-align:left;padding:10px 0 8px;border-bottom:2px solid transparent;cursor:pointer}
+.bn-pasos button:hover{color:#fff}.bn-pasos button[aria-pressed=true]{color:#fff;border-color:#dcae4a}
+.bn button:focus-visible,.bn a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){
+.bn{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.bn::after{display:none}
+.bn-txt,.bn-ficha{position:static;width:auto;padding:0 18px}
+.bn-txt{order:1;padding-top:104px;padding-bottom:22px}.bn-txt h2{font-size:38px;margin-bottom:12px}.bn-txt p{font-size:16px}
+.bn-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.bn-ficha{order:3;padding-top:22px;padding-bottom:48px}
+.bn-mandos .btn{flex:1;padding-left:12px;padding-right:12px;white-space:nowrap}
+.bn-pasos{grid-template-columns:repeat(3,1fr);gap:2px 14px}
+}
+@media(min-width:861px) and (max-height:820px){.bn-txt{top:112px;width:min(460px,38vw)}.bn-txt h2{font-size:clamp(32px,3vw,42px);margin-bottom:10px}.bn-txt p{font-size:16px}.bn-ficha{bottom:24px}.bn-nombre{font-size:28px}.bn-precio{margin:4px 0 12px}.bn-mandos{margin-bottom:10px}.bn-pasos button{padding:7px 0 6px}}
+
+.bn-txt h2,.bn-nombre{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+.bn .btn[hidden]{display:none}
+@media(min-width:861px){.bn-pasos{grid-template-columns:repeat(5,auto);gap:2px 20px}}
