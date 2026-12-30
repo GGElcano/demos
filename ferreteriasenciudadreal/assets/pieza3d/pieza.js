@@ -8,7 +8,7 @@ const COSAS = [
 ];
 const raiz = document.querySelector('[data-pm]'), escena = raiz.querySelector('[data-escena]'), q$ = s => raiz.querySelector(s), R = 'assets/pieza3d/foto/';
 const lim = (v, a, b) => Math.max(a, Math.min(b, v)), euro = v => v.toFixed(2).replace('.', ',').replace(',00', '') + ' €', dos = k => String(k).padStart(2, '0');
-let actual = 2, visor = null; // se abre a mediodía: hay día hacia los dos lados
+let actual = 3, visor = null; // se abre por la tarde, con el WD-40: es lo más de ferretería y hay día hacia los dos lados
 function pinta(i) {
   actual = i; const c = COSAS[i], b = q$('[data-pm-mas]'), w = q$('[data-pm-pide]'), nom = q$('[data-pm-nombre]');
   nom.textContent = c.n.replace('U-', 'U-\u2060'); nom.href = 'producto/' + c.s + '.html'; q$('[data-pm-uso]').textContent = c.u; q$('[data-pm-precio]').textContent = c.p ? euro(c.p) : 'Precio a consultar';
