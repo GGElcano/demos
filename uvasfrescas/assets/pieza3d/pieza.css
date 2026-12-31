@@ -1,10 +1,10 @@
 .pieza3d{background:#2a1029;color:#fbf6fa}
 .vn{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
-.vn-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:linear-gradient(#8b86bd,#f0b9a0 52%,#55643a 60%,#2a1029)}
+.vn-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#6f7a4a}
 .vn-escena.agarrada{cursor:grabbing}
 .vn-escena:focus-visible{outline:2px solid #cfe08a;outline-offset:-4px}
 .vn-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
-.vn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(42,16,41,.93) 0%,rgba(42,16,41,.8) 24%,rgba(42,16,41,0) 50%)}
+.vn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(42,16,41,.9) 0%,rgba(42,16,41,.76) 22%,rgba(42,16,41,.3) 38%,rgba(42,16,41,0) 52%)}
 .vn-txt,.vn-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
 .vn-txt{top:clamp(112px,17vh,170px);pointer-events:none}
 .vn-txt h2{font-family:var(--f-marca);font-weight:400;font-size:clamp(36px,4vw,64px);line-height:1;margin-bottom:18px}
@@ -15,33 +15,18 @@
 .vn-precio{font-size:21px;margin:8px 0 18px}
 .vn-mandos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .vn-mas{background:#dbe89a;color:#2a1029}.vn-mas:hover{background:#edf6bd}
-.vn-ver{border:1px solid rgba(251,246,250,.55);color:#fbf6fa}.vn-ver:hover{background:#fbf6fa;color:#2a1029}
+.vn-nombre a{color:inherit;text-decoration:underline transparent 1px;text-underline-offset:.16em;transition:text-decoration-color .2s}.vn-nombre a:hover{text-decoration-color:currentColor}
 .vn-horas{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
 .vn-horas button{background:none;border:0;color:#d9c6d7;font:inherit;font-size:15px;text-align:left;padding:10px 0 8px;border-bottom:2px solid transparent;cursor:pointer}
 .vn-horas button:hover{color:#fff}.vn-horas button[aria-pressed=true]{color:#fff;border-color:#dbe89a}
 .vn button:focus-visible,.vn a:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.vn-foto{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding:120px 5vw 60px 42vw}
-.vn-foto[hidden]{display:none}.vn-foto img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 @media(max-width:860px){
 .vn{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.vn::after{display:none}
 .vn-txt,.vn-ficha{position:static;width:auto;padding:0 18px}
 .vn-txt{order:1;padding-top:104px;padding-bottom:22px}.vn-txt h2{font-size:38px;margin-bottom:12px}.vn-txt p{font-size:16px}
 .vn-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
-.vn-foto{order:2;position:relative;height:430px;padding:20px}
 .vn-ficha{order:3;padding-top:22px;padding-bottom:48px}
 .vn-mandos .btn{flex:1;padding-left:12px;padding-right:12px;white-space:nowrap}
 .vn-horas{grid-template-columns:repeat(3,1fr);gap:2px 14px}
 }
-/* 30-dic: en portátiles (pantallas de poca altura) el texto de arriba y la ficha de abajo se pisaban o se cortaban. Aquí va todo más recogido. */
-@media(min-width:861px) and (max-height:920px){
-.vn{min-height:580px}
-.vn-txt{top:clamp(106px,16.5vh,150px)}
-.vn-txt h2{font-size:clamp(32px,6.1vh,54px);margin-bottom:12px;text-wrap:balance}
-.vn-txt p{font-size:15px;line-height:1.45;max-width:42ch;text-wrap:pretty}
-.vn-ficha{bottom:clamp(14px,2.8vh,34px)}
-.vn-nombre{font-size:clamp(23px,3.6vh,32px)}
-.vn-uso{font-size:15px;line-height:1.4;margin-top:5px}
-.vn-precio{font-size:18px;margin:4px 0 clamp(8px,1.6vh,14px)}
-.vn-mandos{gap:8px;margin-bottom:clamp(6px,1.4vh,14px)}.vn-mandos .btn{min-height:42px;font-size:14px}
-.vn-horas button{font-size:14px;padding:7px 0 6px}
-}
+@media(min-width:861px) and (max-height:820px){.vn-txt{top:112px;width:min(460px,38vw)}.vn-txt h2{font-size:clamp(32px,3vw,42px);margin-bottom:10px}.vn-txt p{font-size:16px}.vn-ficha{bottom:24px}.vn-nombre{font-size:28px}.vn-precio{margin:4px 0 12px}.vn-mandos{margin-bottom:10px}.vn-horas button{padding:7px 0 6px}}
