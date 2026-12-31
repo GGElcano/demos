@@ -1,5 +1,3 @@
-/* Paso suave entre hojas. Sergio, 28-dic-2026: «las transiciones entre hojas tiene que ser más smooth, eso siempre».
-   Va en la cabecera, antes de pintar. Se para con html.quieto (botón «Reducir animaciones»), nunca con la preferencia del sistema. */
 (function(){
   'use strict';
   var H=document.documentElement,BASE=(document.currentScript.src||'').replace(/paso\.js.*$/,''),K='gg-paso';
