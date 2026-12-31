@@ -1,0 +1,32 @@
+.pieza3d{background:#08201f;color:#f4f9f9}
+.sd{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
+.sd-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#7f9a9c}
+.sd-escena.agarrada{cursor:grabbing}
+.sd-escena:focus-visible{outline:2px solid #e0a42c;outline-offset:-4px}
+.sd-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.sd::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,32,35,.9) 0%,rgba(8,32,35,.76) 22%,rgba(8,32,35,.3) 38%,rgba(8,32,35,0) 52%)}
+.sd-txt,.sd-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
+.sd-txt{top:clamp(112px,17vh,170px);pointer-events:none}
+.sd-txt h2{font-family:var(--f-marca);font-weight:400;font-size:clamp(28px,2.7vw,44px);line-height:1.16;letter-spacing:-.03em;margin-bottom:18px}
+.sd-txt p{font-size:17px;line-height:1.5;color:#d6e4e5;max-width:34ch}
+.sd-ficha{bottom:clamp(30px,6vh,64px)}
+.sd-nombre{font-family:var(--f-marca);font-size:clamp(20px,1.65vw,26px);line-height:1.25;letter-spacing:-.02em}
+.sd-uso{font-size:16px;line-height:1.45;margin-bottom:18px;color:#d6e4e5;margin-top:8px;max-width:36ch;min-height:2.9em}
+
+.sd-mandos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.sd-mas{background:#e0a42c;color:#08201f}.sd-mas:hover{background:#efb94a}
+.sd-nombre a{color:inherit;text-decoration:underline transparent 1px;text-underline-offset:.16em;transition:text-decoration-color .2s}.sd-nombre a:hover{text-decoration-color:currentColor}
+.sd-tramos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
+.sd-tramos button{background:none;border:0;color:#b9cfd1;font:inherit;font-size:15px;text-align:left;padding:10px 0 8px;border-bottom:2px solid transparent;cursor:pointer}
+.sd-tramos button:hover{color:#fff}.sd-tramos button[aria-pressed=true]{color:#fff;border-color:#e0a42c}
+.sd button:focus-visible,.sd a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){
+.sd{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.sd::after{display:none}
+.sd-txt,.sd-ficha{position:static;width:auto;padding:0 18px}
+.sd-txt{order:1;padding-top:104px;padding-bottom:22px}.sd-txt h2{font-size:28px;margin-bottom:12px}.sd-txt p{font-size:16px}
+.sd-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.sd-ficha{order:3;padding-top:22px;padding-bottom:48px}
+.sd-mandos .btn{flex:1;padding-left:12px;padding-right:12px;white-space:nowrap}
+.sd-tramos{grid-template-columns:repeat(3,1fr);gap:2px 14px}
+}
+@media(min-width:861px) and (max-height:820px){.sd-txt{top:112px;width:min(460px,38vw)}.sd-txt h2{font-size:clamp(26px,2.5vw,34px);margin-bottom:10px}.sd-txt p{font-size:16px}.sd-ficha{bottom:24px}.sd-nombre{font-size:20px}.sd-mandos{margin-bottom:10px}.sd-tramos button{padding:7px 0 6px}}
