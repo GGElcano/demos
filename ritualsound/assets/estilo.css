@@ -76,7 +76,6 @@ html.quieto .figura img,html.quieto .figura::after{animation:none}html.quieto .f
 .ficha-info .modelo{font-size:15px;color:var(--suave)}.ficha-info h1{font-family:var(--f-marca);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.02}
 .ficha-precio{font-size:20px}
 .ficha-desc{color:var(--suave);max-width:48ch}
-/* Botones con las esquinas de Apple: poco redondas y de curva continua (Sergio, 30-dic-2026: «no tan redondeadas, igual que Apple»). Donde el navegador no sabe hacer la curva continua, esquina normal de 12 px */
 :root{--r-btn:12px}@supports(corner-shape:squircle){:root{--r-btn:18px}.btn,.pieza-rapido,.cant button,.perso input[type=file]::file-selector-button{corner-shape:squircle}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:var(--r-btn);font-size:15px;font-weight:500;transition:background .2s,color .2s}
 .btn-negro{background:var(--tinta);color:#fff}.btn-negro:hover{background:#333}
@@ -160,7 +159,6 @@ html.quieto .perso-vista canvas{animation:none}
 .cant{display:flex;align-items:center;gap:14px;font-size:14px}
 .cant span{color:var(--suave);margin-right:4px}.cant button{width:42px;height:42px;border-radius:var(--r-btn);border:1px solid var(--linea);font-size:20px;background:#fff}.cant button:hover{border-color:var(--tinta)}
 .cant input{width:54px;text-align:center;font:inherit;font-size:18px;border:0;background:transparent}
-/* 30-dic-2026 (Sergio): la barra de progreso solo sale al pagar, encima del total */
 .bolsa-meta{border-top:1px solid var(--linea);padding:16px 0 30px;display:grid;gap:14px}
 .bolsa-meta[hidden]{display:none}
 .meta-txt{font-size:15px;line-height:1.4;margin:0}.meta-txt b{font-weight:600}
@@ -179,7 +177,6 @@ html.quieto .perso-vista canvas{animation:none}
 .promo .hito-et{color:#fff;font-size:13px;top:28px}
 .ficha-promo p{margin:0}.ficha-promo .meta-viva{padding-bottom:26px}
 
-/* 28-dic-2026, paso suave entre hojas (Sergio: «las transiciones entre hojas tiene que ser más smooth, eso siempre»). Lo mueve paso.js */
 @view-transition{navigation:auto}
 html{background:var(--fondo)}
 .barra{view-transition-name:barra}/* la barra no se mueve ni parpadea: solo cambia lo de debajo */
@@ -205,7 +202,10 @@ main>section{position:relative;z-index:1}.pie{position:relative;z-index:2}
 @supports (animation-timeline:view()){
 .portada,.portada~section{overflow-anchor:none}/* si no, al volver atrás la página queda descolocada lo que se ha movido la hoja */
 html:not(.quieto) .portada,html:not(.quieto) .portada~section:not(.promo){animation:hoja linear both;animation-timeline:view();animation-range:exit}
+/* la escena 3D lleva sus botones abajo: la hoja siguiente no los tapa hasta que ya han pasado de media pantalla */
+html:not(.quieto) .portada~section.pieza3d{animation-name:hoja-mandos;animation-range:exit 45% exit 100%}
 }
+@keyframes hoja-mandos{to{transform:translateY(min(13%,13vh))}}
 @keyframes hoja{to{transform:translateY(min(24%,24vh))}}
 /* en el móvil, las fotos de la ficha se pasan con el dedo y el nombre y el precio quedan a la vista */
 /* elegir día: cursos, talleres y visitas que se venden por fecha */
