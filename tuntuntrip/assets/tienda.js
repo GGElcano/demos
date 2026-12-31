@@ -86,6 +86,31 @@
     var p=dias.map(function(d){return d.querySelector('input')}).find(function(i){return !i.disabled});
     mes(p?p.value.slice(0,7):dias[0].dataset.mes);if(p)elige(p);else if(btn)btn.disabled=true;
   });
+  // pedir día y cuántos son sin enseñar plazas (salidas, visitas, clases): va escrito en el WhatsApp
+  document.querySelectorAll('[data-pide]').forEach(function(f){
+    var caja=f.closest('.ficha-info'),wa=caja.querySelector('.ficha-botones a[href*="wa.me"]'),cv=f.querySelector('[data-cant-v]'),tit=f.querySelector('[data-pide-t]'),rej2=f.querySelector('[data-pide-d]'),bm=f.querySelectorAll('[data-pide-m]');
+    if(!wa){f.remove();return}
+    var M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),D='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
+    var w0=wa.href.split('?')[0],h=new Date(),man=new Date(h.getFullYear(),h.getMonth(),h.getDate()+1),mes=new Date(man.getFullYear(),man.getMonth(),1),tope=new Date(man.getFullYear(),man.getMonth()+11,1),sel=null;
+    function dice(d){return D[d.getDay()]+' '+d.getDate()+' de '+M[d.getMonth()]}
+    function escribe(){var n=Math.max(1,Math.min(99,parseInt(cv.value,10)||1)),q=n===1?'1 persona':n+' personas';wa.href=w0+'?text='+encodeURIComponent(f.dataset.txt+'. Para '+q+(sel?', el '+dice(sel)+'.':'. ¿Qué días hay?'))}
+    function pinta(suave){
+      tit.textContent=M[mes.getMonth()].charAt(0).toUpperCase()+M[mes.getMonth()].slice(1)+' de '+mes.getFullYear();bm[0].disabled=+mes<=+new Date(man.getFullYear(),man.getMonth(),1);bm[1].disabled=+mes>=+tope;
+      var s='LMXJVSD'.split('').map(function(x){return '<i aria-hidden="true">'+x+'</i>'}).join(''),v=(mes.getDay()+6)%7,u=new Date(mes.getFullYear(),mes.getMonth()+1,0).getDate(),i;
+      for(i=0;i<v;i++)s+='<span></span>';
+      for(i=1;i<=u;i++){var d=new Date(mes.getFullYear(),mes.getMonth(),i);s+='<button type="button" data-pide-dia="'+i+'" aria-label="'+dice(d)+'" aria-pressed="'+(!!sel&&+sel===+d)+'"'+(d<man?' disabled':'')+'>'+i+'</button>'}
+      rej2.innerHTML=s;rej2.classList.remove('entra');if(suave){void rej2.offsetWidth;rej2.classList.add('entra')}
+    }
+    f.addEventListener('click',function(e){var b;
+      if((b=e.target.closest('[data-pide-m]'))){mes=new Date(mes.getFullYear(),mes.getMonth()+(+b.dataset.pideM),1);pinta(true);return}
+      if((b=e.target.closest('[data-pide-dia]'))){var a=rej2.querySelector('[aria-pressed=true]');if(a)a.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');sel=new Date(mes.getFullYear(),mes.getMonth(),+b.dataset.pideDia);escribe();return}
+      if(e.target.closest('[data-cant-d]'))setTimeout(escribe,0)});
+    cv.addEventListener('input',escribe);cv.addEventListener('change',function(){cv.value=Math.max(1,Math.min(99,parseInt(cv.value,10)||1));escribe()});
+    pinta();escribe();
+  });
+  // la columna de la ficha, si es más alta que la pantalla, se pega por abajo: se llega al botón y al texto sin tener que pasar antes todas las fotos
+  var col=document.querySelector('.ficha-info');
+  if(col){var alto0=parseFloat(getComputedStyle(col).top)||110,pega=function(){col.style.top=Math.min(alto0,innerHeight-col.offsetHeight-24)+'px'};pega();addEventListener('resize',pega);if(window.ResizeObserver)new ResizeObserver(pega).observe(col)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bolsa)bolsa.classList.remove('abierta')});
   function porHash(){var h=location.hash.slice(1),bt=h&&document.querySelector('[data-filtro="'+h+'"]');if(bt){bt.click();var c=document.getElementById('tienda');if(c)c.scrollIntoView();}}
   addEventListener('hashchange',porHash);

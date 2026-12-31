@@ -15,7 +15,7 @@ let actual = 1, visor = null;
 function pinta(i) {
   actual = i; const c = COSAS[i], a = q$('[data-sd-nombre]');
   a.textContent = c.n; a.href = 'producto/' + c.s + '.html'; q$('[data-sd-uso]').textContent = c.u;
-  q$('[data-sd-mas]').href = 'mailto:info@tuntuntrip.com?subject=' + encodeURIComponent(c.n);
+  q$('[data-sd-mas]').href = 'producto/' + c.s + '.html';
   raiz.querySelectorAll('[data-sd-ir]').forEach((x, k) => x.setAttribute('aria-pressed', k === i));
 }
 const irA = i => { i = lim(i, 0, COSAS.length - 1); if (visor) visor.ir(i); else pinta(i); };

@@ -76,7 +76,7 @@ html.quieto .figura img,html.quieto .figura::after{animation:none}html.quieto .f
 .ficha-info .modelo{font-size:15px;color:var(--suave)}.ficha-info h1{font-family:var(--f-marca);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.02}
 .ficha-precio{font-size:20px}
 .ficha-desc{color:var(--suave);max-width:48ch}
-/* Botones con las esquinas de Apple: poco redondas y de curva continua (Sergio, 30-dic-2026: «no tan redondeadas, igual que Apple»). Donde el navegador no sabe hacer la curva continua, esquina normal de 12 px */
+/* Botones con las esquinas de Apple: poco redondas y de curva continua. Donde el navegador no sabe hacer la curva continua, esquina normal de 12 px */
 :root{--r-btn:12px}@supports(corner-shape:squircle){:root{--r-btn:18px}.btn,.pieza-rapido,.cant button,.perso input[type=file]::file-selector-button{corner-shape:squircle}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:var(--r-btn);font-size:15px;font-weight:500;transition:background .2s,color .2s}
 .btn-negro{background:var(--tinta);color:#fff}.btn-negro:hover{background:#333}
@@ -160,7 +160,7 @@ html.quieto .perso-vista canvas{animation:none}
 .cant{display:flex;align-items:center;gap:14px;font-size:14px}
 .cant span{color:var(--suave);margin-right:4px}.cant button{width:42px;height:42px;border-radius:var(--r-btn);border:1px solid var(--linea);font-size:20px;background:#fff}.cant button:hover{border-color:var(--tinta)}
 .cant input{width:54px;text-align:center;font:inherit;font-size:18px;border:0;background:transparent}
-/* 30-dic-2026 (Sergio): la barra de progreso solo sale al pagar, encima del total */
+/* la barra de progreso solo sale al pagar, encima del total */
 .bolsa-meta{border-top:1px solid var(--linea);padding:16px 0 30px;display:grid;gap:14px}
 .bolsa-meta[hidden]{display:none}
 .meta-txt{font-size:15px;line-height:1.4;margin:0}.meta-txt b{font-weight:600}
@@ -179,7 +179,7 @@ html.quieto .perso-vista canvas{animation:none}
 .promo .hito-et{color:#fff;font-size:13px;top:28px}
 .ficha-promo p{margin:0}.ficha-promo .meta-viva{padding-bottom:26px}
 
-/* 28-dic-2026, paso suave entre hojas (Sergio: «las transiciones entre hojas tiene que ser más smooth, eso siempre»). Lo mueve paso.js */
+/* paso suave entre hojas. Lo mueve paso.js */
 @view-transition{navigation:auto}
 html{background:var(--fondo)}
 .barra{view-transition-name:barra}/* la barra no se mueve ni parpadea: solo cambia lo de debajo */
@@ -224,6 +224,14 @@ html:not(.quieto) .dia.entra{animation:dia .35s cubic-bezier(.2,.7,.2,1) both}@k
 .ficha-fotos::-webkit-scrollbar{display:none}
 .ficha-fotos img{flex:0 0 auto;width:auto;height:auto;min-width:min(56vw,240px);max-width:86vw;max-height:min(54svh,104vw);object-fit:contain;scroll-snap-align:start}/* cada foto con su forma: nunca se le cortan los lados al producto */
 .ficha-fotos img:only-child{width:100%;height:auto;max-width:100%;max-height:none}}
+.pide{border:0;margin:0 0 26px;padding:0;min-width:0;max-width:400px}.pide legend{padding:0;font-size:14px;color:var(--suave);margin-bottom:12px}.pide .cant{margin-top:22px}
+.pide-mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.pide-mes b{font-weight:500;font-size:16px}.pide-mes button{width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:var(--r-btn);border:1px solid var(--linea);background:#fff;color:var(--tinta);cursor:pointer;transition:border-color .2s,opacity .2s}
+.pide-mes button:hover:not(:disabled){border-color:var(--tinta)}.pide-mes button:disabled{opacity:.35;cursor:default}
+.pide-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.pide-dias i{font-style:normal;font-size:13px;color:var(--suave);text-align:center;padding:6px 0 4px}
+.pide-dias button{height:42px;padding:0;border:0;border-radius:10px;background:#fff;color:var(--tinta);font:inherit;font-size:15px;cursor:pointer;transition:background .25s,color .25s}.pide-dias button:hover:not(:disabled){background:var(--fondo-2)}
+.pide-dias button[aria-pressed=true],.pide-dias button[aria-pressed=true]:hover{background:var(--tinta);color:#fff}.pide-dias button:disabled{background:transparent;color:var(--suave);opacity:.55;cursor:default}.pide button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+@media(min-width:861px) and (max-height:820px){.ficha-info:has(.pide){gap:16px}.pide{margin-bottom:12px}.pide legend{margin-bottom:6px}.pide-mes{margin-bottom:0}.pide-mes button{width:36px;height:36px}.pide-dias{gap:3px}.pide-dias button{height:34px}.pide .cant{margin-top:14px}}
+@supports(corner-shape:squircle){.pide-mes button{corner-shape:squircle}}html:not(.quieto) .pide-dias.entra{animation:dia .35s cubic-bezier(.2,.7,.2,1) both}
 
 :root{--fondo:#e2e9ea;--fondo-2:#c3d1d3;--tinta:#10272a;--suave:#4c6265;--f-marca:'Michroma','Arial Black',system-ui,sans-serif;--f-texto:'Roboto',system-ui,sans-serif}
 .portada{background:radial-gradient(120% 75% at 50% 18%,#f6f9f9 0%,var(--fondo) 46%,var(--fondo-2) 100%)}
