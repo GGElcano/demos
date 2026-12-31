@@ -205,7 +205,10 @@ main>section{position:relative;z-index:1}.pie{position:relative;z-index:2}
 @supports (animation-timeline:view()){
 .portada,.portada~section{overflow-anchor:none}/* si no, al volver atrás la página queda descolocada lo que se ha movido la hoja */
 html:not(.quieto) .portada,html:not(.quieto) .portada~section:not(.promo){animation:hoja linear both;animation-timeline:view();animation-range:exit}
+/* la escena 3D lleva sus botones abajo: la hoja siguiente no los tapa hasta que ya han pasado de media pantalla */
+html:not(.quieto) .portada~section.pieza3d{animation-name:hoja-mandos;animation-range:exit 45% exit 100%}
 }
+@keyframes hoja-mandos{to{transform:translateY(min(13%,13vh))}}
 @keyframes hoja{to{transform:translateY(min(24%,24vh))}}
 /* en el móvil, las fotos de la ficha se pasan con el dedo y el nombre y el precio quedan a la vista */
 /* elegir día: cursos, talleres y visitas que se venden por fecha */
