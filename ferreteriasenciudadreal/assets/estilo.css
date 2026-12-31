@@ -183,7 +183,10 @@ main>section{position:relative;z-index:1}.pie{position:relative;z-index:2}
 .portada~section,.portada~section~section{box-shadow:0 -22px 60px -18px rgba(0,0,0,.2)}
 @supports (animation-timeline:view()){
 .portada,.portada~section{overflow-anchor:none}html:not(.quieto) .portada,html:not(.quieto) .portada~section:not(.promo){animation:hoja linear both;animation-timeline:view();animation-range:exit}
+/* la escena 3D lleva sus botones abajo: la hoja siguiente no los tapa hasta que ya han pasado de media pantalla */
+html:not(.quieto) .portada~section.pieza3d{animation-name:hoja-mandos;animation-range:exit 45% exit 100%}
 }
+@keyframes hoja-mandos{to{transform:translateY(min(13%,13vh))}}
 @keyframes hoja{to{transform:translateY(min(24%,24vh))}}
 .fechas{border:0;margin:0 0 26px;padding:0;min-width:0}.fechas legend{padding:0;font-size:14px;color:var(--suave);margin-bottom:10px}
 .fechas-meses{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:14px}.fechas-meses button{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--suave);cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
