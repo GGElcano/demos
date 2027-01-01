@@ -5,11 +5,12 @@
   var guardar=function(b){try{localStorage.setItem(CLAVE,JSON.stringify(b))}catch(e){}pintar()};
   var euro=function(n){var p=n.toFixed(2).split('.'),e=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return e+(p[1]!=='00'?','+p[1]:'')+' €'};
   var pref=document.body.getAttribute('data-pref')||'';
+  var TU=((document.querySelector('.bolsa[aria-label]')||document.body).getAttribute('aria-label')||'Tu bolsa');TU=TU.charAt(0).toLowerCase()+TU.slice(1); // «tu bolsa», «tu reserva»…
   function pintar(){
     var b=leer(),n=b.reduce(function(a,x){return a+x.c},0),t=b.reduce(function(a,x){return a+x.c*x.p},0);
     document.querySelectorAll('[data-n-bolsa]').forEach(function(e){e.textContent=n});
     var l=document.querySelector('[data-bolsa-lista]'); if(!l){return}
-    l.innerHTML=b.length?b.map(function(x,i){return '<div class="bolsa-item"><img src="'+(x.img.indexOf('data:')===0?x.img:pref+x.img)+'" alt=""><div>'+x.n+'<br><span style="color:#5d6063">'+x.c+' × '+euro(x.p)+'</span></div><button type="button" data-quitar="'+i+'" aria-label="Quitar '+x.n+'">Quitar</button></div>'}).join(''):'<p style="color:#5d6063">Tu bolsa está vacía.</p>';
+    l.innerHTML=b.length?b.map(function(x,i){return '<div class="bolsa-item"><img src="'+(x.img.indexOf('data:')===0?x.img:pref+x.img)+'" alt=""><div>'+x.n+'<br><span style="color:#5d6063">'+x.c+' × '+euro(x.p)+'</span></div><button type="button" data-quitar="'+i+'" aria-label="Quitar '+x.n+'">Quitar</button></div>'}).join(''):'<p style="color:#5d6063">Todavía no hay nada en '+TU+'.</p>';
     document.querySelector('[data-bolsa-total]').textContent=euro(t);
     meta(t,l);
   }
@@ -38,7 +39,7 @@
     if(g&&lista)lista.insertAdjacentHTML('beforeend','<div class="bolsa-item regalo"><img src="'+pref+g.img+'" alt=""><div>Regalo sorpresa<br><span style="color:#5d6063">'+g.n+'</span></div><b>Gratis</b></div>');
   }
   function aviso(txt){var a=document.querySelector('.aviso');if(!a)return;a.textContent=txt;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.classList.remove('ver')},2200)}
-  function anadir(it){var c=Math.max(1,Math.min(99,parseInt(it.c,10)||1)),b=leer(),ya=b.find(function(y){return y.s===it.s});if(ya)ya.c=Math.min(+it.m||99,ya.c+c);else b.push({s:it.s,n:it.n,p:+it.p,img:it.img,c:c});guardar(b);aviso(c>1?'Añadidas '+c+' '+(it.u||'unidades')+' a tu bolsa':'Añadido a tu bolsa')}
+  function anadir(it){var c=Math.max(1,Math.min(99,parseInt(it.c,10)||1)),b=leer(),ya=b.find(function(y){return y.s===it.s});if(ya)ya.c=Math.min(+it.m||99,ya.c+c);else b.push({s:it.s,n:it.n,p:+it.p,img:it.img,c:c});guardar(b);aviso(c>1?'Añadidas '+c+' '+(it.u||'unidades')+' a '+TU:'Añadido a '+TU)}
   window.GGanadir=anadir;
   var bolsa=document.querySelector('.bolsa');
   // filtro: en la portada se ven como mucho data-max piezas
@@ -72,15 +73,16 @@
   });
   // elegir día (cursos y talleres): el día va con el producto a la bolsa y al WhatsApp, y no se piden más plazas de las que quedan
   document.querySelectorAll('[data-fechas]').forEach(function(f){
-    var caja=f.closest('.ficha-info'),btn=caja.querySelector('[data-anadir]'),wa=caja.querySelector('.ficha-botones a[href*="wa.me"]'),cv=caja.querySelector('[data-cant-v]'),el=f.querySelector('[data-elegida]');
+    var caja=f.closest('.ficha-info'),btn=caja.querySelector('[data-anadir]'),wa=caja.querySelector('.ficha-botones a[href*="wa.me"]'),cv=caja.querySelector('[data-cant-v]'),el=f.querySelector('[data-elegida]'),hs=f.querySelector('[data-horas-dia]');
     var s0=btn&&btn.dataset.s,n0=btn&&btn.dataset.n,w0=wa&&wa.href,h=new Date(),hoy=h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2)+'-'+('0'+h.getDate()).slice(-2);
-    var dias=[].filter.call(f.querySelectorAll('.dia'),function(d){if(d.querySelector('input').value<=hoy){d.remove();return false}return true}),bm=[].filter.call(f.querySelectorAll('[data-ir-mes]'),function(b){var q=dias.some(function(d){return d.dataset.mes===b.dataset.irMes});if(!q)b.remove();return q});
+    var dias=[].filter.call(f.querySelectorAll('.fechas-dias .dia'),function(d){if(d.querySelector('input').value<=hoy){d.remove();return false}return true}),bm=[].filter.call(f.querySelectorAll('[data-ir-mes]'),function(b){var q=dias.some(function(d){return d.dataset.mes===b.dataset.irMes});if(!q)b.remove();return q});
     if(!dias.length){f.remove();return}
     function mes(m,suave){bm.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.irMes===m)});dias.forEach(function(d,i){var v=d.dataset.mes===m;d.hidden=!v;d.classList.toggle('entra',!!suave&&v)})}
     function tope(){if(!cv)return;var c=f.querySelector('input:checked'),t=c?+c.dataset.libres:99,v=Math.max(1,Math.min(t,parseInt(cv.value,10)||1));if(String(v)!==cv.value)cv.value=v}
-    function elige(i){i.checked=true;var t=i.dataset.t,l=+i.dataset.libres;el.textContent=t.charAt(0).toUpperCase()+t.slice(1)+(l===1?', queda 1 plaza':', quedan '+l+' plazas');
-      if(btn){btn.dataset.s=s0+'@'+i.value;btn.dataset.n=n0+', '+t;btn.dataset.max=l;btn.dataset.u='plazas'}if(wa)wa.href=w0+encodeURIComponent(', el '+t);tope()}
-    f.addEventListener('change',function(e){if(e.target.name==='dia')elige(e.target)});
+    function hora(i){if(!hs)return '';var L=(i.dataset.horas||'').split(',').filter(Boolean),v='';hs.hidden=!L.length;[].forEach.call(hs.querySelectorAll('.hora'),function(x){var r=x.querySelector('input'),ok=L.indexOf(r.value)>=0;r.disabled=!ok;if(!ok)r.checked=false;if(r.checked)v=r.value});if(!v&&L.length){v=L[0];[].forEach.call(hs.querySelectorAll('input'),function(r){r.checked=r.value===v})}return v}
+    function elige(i){i.checked=true;var t=i.dataset.t,l=+i.dataset.libres,hh=hora(i);if(hh)t+=' a las '+hh;el.textContent=t.charAt(0).toUpperCase()+t.slice(1)+(l===1?', queda 1 plaza':', quedan '+l+' plazas');
+      if(btn){btn.dataset.s=s0+'@'+i.value+(hh?'T'+hh:'');btn.dataset.n=n0+', '+t;btn.dataset.max=hs&&!cv?1:l;btn.dataset.u=hs?'sesiones':'plazas'}if(wa)wa.href=w0+encodeURIComponent(', el '+t);tope()}
+    f.addEventListener('change',function(e){if(e.target.name==='dia')elige(e.target);if(e.target.name==='hora')elige(f.querySelector('input[name=dia]:checked'))});
     f.addEventListener('click',function(e){var b=e.target.closest('[data-ir-mes]');if(b)mes(b.dataset.irMes,true)});
     caja.addEventListener('click',function(e){if(e.target.closest('[data-cant-d]'))setTimeout(tope,0)});if(cv)cv.addEventListener('change',tope);
     var p=dias.map(function(d){return d.querySelector('input')}).find(function(i){return !i.disabled});
