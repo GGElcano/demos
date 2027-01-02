@@ -1,0 +1,33 @@
+.pieza3d{background:#171d0c;color:#f4f7ea}
+.ob{position:relative;height:min(100vh,940px);height:min(100svh,940px);min-height:660px;overflow:hidden}
+.ob-escena{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#4b5a2c}
+.ob-escena.agarrada{cursor:grabbing}
+.ob-escena:focus-visible{outline:2px solid #b1c22b;outline-offset:-4px}
+.ob-escena canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ob::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,26,10,.9) 0%,rgba(20,26,10,.8) 24%,rgba(20,26,10,.36) 40%,rgba(20,26,10,0) 53%)}
+.ob-txt,.ob-ficha{position:absolute;z-index:2;left:clamp(18px,4vw,56px);width:min(410px,34vw)}
+.ob-txt{top:clamp(112px,17vh,170px);pointer-events:none}
+.ob-txt h2{font-family:"Gentium Book Plus",Georgia,serif;font-weight:400;font-size:clamp(34px,3.5vw,56px);line-height:1.06;letter-spacing:-.01em;margin-bottom:18px}
+.ob-txt p{font-size:17px;line-height:1.5;color:#dde3cd;max-width:34ch}
+.ob-ficha{bottom:clamp(30px,6vh,64px)}
+.ob-nombre{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(28px,2.5vw,38px);line-height:1.08}
+.ob-uso{font-size:16px;line-height:1.45;color:#dde3cd;margin-top:8px;max-width:36ch;min-height:2.9em}
+.ob-precio{font-size:21px;margin:8px 0 18px}
+.ob-mandos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.ob-mas{background:#b1c22b;color:#171d0c}.ob-mas:hover{background:#c7d74a}
+.ob-nombre a{color:inherit;text-decoration:underline transparent 1px;text-underline-offset:.16em;transition:text-decoration-color .2s}.ob-nombre a:hover{text-decoration-color:currentColor}
+.ob-horas{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
+.ob-horas button{background:none;border:0;color:#dde3cd;font:inherit;font-size:15px;text-align:left;padding:10px 0 8px;border-bottom:2px solid transparent;cursor:pointer}
+.ob-horas button:hover{color:#fff}.ob-horas button[aria-pressed=true]{color:#fff;border-color:#b1c22b}
+.ob button:focus-visible,.ob a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:860px){
+.ob{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.ob::after{display:none}
+.ob-txt,.ob-ficha{position:static;width:auto;padding:0 18px}
+.ob-txt{order:1;padding-top:104px;padding-bottom:22px}.ob-txt h2{font-size:38px;margin-bottom:12px}.ob-txt p{font-size:16px}
+.ob-escena{order:2;position:relative;inset:auto;height:min(64svh,540px);min-height:430px}
+.ob-ficha{order:3;padding-top:22px;padding-bottom:48px}
+.ob-mandos .btn{flex:1;padding-left:12px;padding-right:12px;white-space:nowrap}
+.ob-horas{grid-template-columns:repeat(3,1fr);gap:2px 14px}
+}
+@media(min-width:861px) and (max-height:820px){.ob-txt{top:112px;width:min(460px,38vw)}.ob-txt h2{font-size:clamp(32px,3vw,42px);margin-bottom:10px}.ob-txt p{font-size:16px}.ob-ficha{bottom:24px}.ob-nombre{font-size:28px}.ob-precio{margin:4px 0 12px}.ob-mandos{margin-bottom:10px}.ob-horas button{padding:7px 0 6px}}
+@media(min-width:1040px){.ob-horas{grid-template-columns:repeat(5,auto)}}
